@@ -963,7 +963,7 @@
         <div class="h-[50vh]"></div>
 
         <!-- Card 1 - Organisation technique (gauche) -->
-        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
+        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
@@ -986,7 +986,7 @@
         <div class="h-[33vh]"></div>
 
         <!-- Card 2 - Création de process (droite) -->
-        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
+        <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
@@ -1009,7 +1009,7 @@
         <div class="h-[75vh]"></div>
 
         <!-- Card 3 - Design System (gauche) -->
-        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
+        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
@@ -1032,7 +1032,7 @@
         <div class="h-[50vh]"></div>
 
         <!-- Card 4 - Intégration Front (droite) -->
-        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
+        <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
@@ -1056,7 +1056,7 @@
         <div class="h-[33vh]"></div>
 
         <!-- Card 5 - No pain, no gain (gauche) -->
-        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
+        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <img src="./assets/card-rainbow.png" alt="" class="absolute inset-0 w-full h-full" aria-hidden="true">
@@ -3542,6 +3542,82 @@
       });
 
       steps.forEach((step) => observer.observe(step));
+    })();
+  </script>
+
+  <!-- Script : inertie des cartes « Ce que je fais concrètement » (retard et rotation selon la vitesse du scroll) -->
+  <script>
+    (function() {
+      const section = document.getElementById('etat-des-lieux');
+      const cards = section ? Array.from(section.querySelectorAll('.etat-card')) : [];
+      if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // Plus on scrolle vite, plus chaque carte traîne derrière le flux (retard vertical) et pivote un peu.
+      // Chaque carte a ses propres réglages et suit sa cible avec un ressort amorti (léger rebond au retour),
+      // pour qu'elles ne bougent pas d'un bloc. Rotation de sens opposé pour les cartes de gauche et de droite.
+      // translate et rotate (propriétés CSS individuelles) s'ajoutent à l'inclinaison Tailwind des cartes en mobile.
+      // lag : px de retard par px/image de vitesse ; tilt : degrés par px/image ; maxY/maxR : plafonds
+      // (atteints en douceur, différents d'une carte à l'autre pour qu'elles restent décalées même très vite) ;
+      // k et damp : raideur et amortissement du ressort.
+      const SETTINGS = [
+        { lag: 1.6, tilt: 0.05, maxY: 70, maxR: 3, k: 0.07, damp: 0.82 },
+        { lag: 1.2, tilt: 0.065, maxY: 55, maxR: 3.5, k: 0.09, damp: 0.8 },
+        { lag: 1.8, tilt: 0.04, maxY: 85, maxR: 2.5, k: 0.06, damp: 0.84 },
+        { lag: 1.4, tilt: 0.06, maxY: 62, maxR: 3.2, k: 0.08, damp: 0.81 },
+        { lag: 1.5, tilt: 0.055, maxY: 76, maxR: 2.8, k: 0.075, damp: 0.83 },
+      ];
+      const soft = (v, max) => max * Math.tanh(v / max); // ≈ v quand c'est lent, plafonné à max quand c'est rapide
+      const state = cards.map((card, i) => ({
+        ...SETTINGS[i % SETTINGS.length],
+        dir: card.classList.contains('self-end') ? -1 : 1,
+        y: 0, vy: 0, r: 0, vr: 0,
+      }));
+
+      let visible = false, running = false, lastY = 0, lastT = 0, speed = 0;
+
+      function frame(t) {
+        // Pas fixe de 60 i/s : même comportement sur un écran à 120 Hz
+        const steps = Math.min(4, Math.max(1, Math.round((t - lastT) / 16.7)));
+        lastT = t;
+        const dy = (window.scrollY - lastY) / steps;
+        lastY = window.scrollY;
+        let moving = false;
+        for (let n = 0; n < steps; n++) {
+          speed += (dy - speed) * 0.2; // vitesse lissée, en px par image
+          state.forEach((s) => {
+            s.vy = (s.vy + (soft(speed * s.lag, s.maxY) - s.y) * s.k) * s.damp;
+            s.vr = (s.vr + (soft(speed * s.tilt * s.dir, s.maxR) - s.r) * s.k) * s.damp;
+            s.y += s.vy;
+            s.r += s.vr;
+          });
+        }
+        state.forEach((s, i) => {
+          if (Math.abs(s.y) > 0.05 || Math.abs(s.vy) > 0.05 || Math.abs(s.r) > 0.005) moving = true;
+          cards[i].style.translate = `0 ${s.y.toFixed(2)}px`;
+          cards[i].style.rotate = `${s.r.toFixed(3)}deg`;
+        });
+        // La boucle s'arrête au repos ou hors de l'écran, et repart au prochain scroll
+        if (visible && (moving || Math.abs(speed) > 0.05)) requestAnimationFrame(frame);
+        else running = false;
+      }
+
+      // Pas de remise à zéro de lastY ici : l'événement scroll arrive juste avant l'image suivante, la
+      // vitesse serait toujours lue nulle. La position de référence n'est reprise qu'à l'entrée dans l'écran.
+      function start() {
+        if (running || !visible) return;
+        running = true;
+        lastT = performance.now();
+        requestAnimationFrame(frame);
+      }
+
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) {
+          lastY = window.scrollY;
+          start();
+        }
+      }).observe(section);
+      window.addEventListener('scroll', start, { passive: true });
     })();
   </script>
 
