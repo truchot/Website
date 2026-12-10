@@ -155,16 +155,19 @@
     @media (min-width: 1280px) {
       .hero-grid { --cell: 90px; --grid-y: -20px; }
     }
-    /* Reflet lumineux qui parcourt les lignes de la grille, puis une pause */
+    /* Reflet qui parcourt le treillis sur toute la largeur du cartouche (depuis le bord gauche), puis une pause.
+       Au plus fort, les lignes prennent la couleur de la bordure du cartouche (neutral-400), jamais plus claire,
+       pour ne pas gêner la lecture. */
     .hero-grid-sweep {
-      --line: rgba(255, 255, 255, 0.22);
-      -webkit-mask: linear-gradient(120deg, transparent 40%, #000 50%, transparent 60%) no-repeat 100% 0 / 300% 100%;
-      mask: linear-gradient(120deg, transparent 40%, #000 50%, transparent 60%) no-repeat 100% 0 / 300% 100%;
-      animation: hero-grid-sweep 8s ease-in-out infinite;
+      --line: #232323; /* neutral-400 */
+      background-position: 0 var(--grid-y);
+      -webkit-mask: linear-gradient(120deg, transparent 43%, #000 50%, transparent 57%) no-repeat 100% 0 / 300% 100%;
+      mask: linear-gradient(120deg, transparent 43%, #000 50%, transparent 57%) no-repeat 100% 0 / 300% 100%;
+      animation: hero-grid-sweep 10s ease-in-out infinite;
     }
     @keyframes hero-grid-sweep {
       0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-      55%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0; }
+      60%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-grid-sweep { display: none !important; }
@@ -346,8 +349,8 @@
 
         <!-- Grille de fond (zone de la maquette : 922×850, calée à droite), cases de la frise de gauche -->
         <div class="hero-grid hidden lg:block absolute top-px right-px w-[922px] h-[850px] pointer-events-none"></div>
-        <!-- Reflet qui balaie la grille dans le sens de son dégradé (post-it « animer les gradients pour donner du rythme ») -->
-        <div class="hero-grid hero-grid-sweep hidden lg:block absolute top-px right-px w-[922px] h-[850px] pointer-events-none"></div>
+        <!-- Reflet qui balaie le treillis depuis le bord gauche, dans le sens du dégradé (post-it « animer les gradients pour donner du rythme ») -->
+        <div class="hero-grid hero-grid-sweep hidden lg:block absolute inset-0 pointer-events-none"></div>
 
         <!-- Bordure du cartouche -->
         <div class="absolute inset-0 border border-neutral-400 rounded-3xl lg:rounded-[64px] pointer-events-none"></div>
