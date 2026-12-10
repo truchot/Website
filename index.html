@@ -172,6 +172,11 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-grid-sweep { display: none !important; }
     }
+    /* Footer « Fais passer le mot » : même treillis et même reflet que le hero, aux cases de sa frise
+       (270px de large en desktop → cases de 90px, 1re rangée à -83px), alignés sur ses lignes */
+    .footer-decor { container-type: inline-size; }
+    .footer-decor .hero-grid { --cell: 90px; --grid-y: -83px; background-position: calc(922px - 100cqw) var(--grid-y); }
+    .footer-decor .hero-grid-sweep { background-position: 0 var(--grid-y); }
 
     /* Marquee animations */
     @keyframes marquee-left {
@@ -3508,10 +3513,12 @@
     <div class="relative flex flex-col justify-center min-h-[61.8vh] overflow-hidden border border-neutral-400 rounded-3xl lg:rounded-[64px]">
 
       <!-- Illustration de fond -->
-      <div class="absolute inset-0" aria-hidden="true">
+      <div class="footer-decor absolute inset-0" aria-hidden="true">
 
-        <!-- Grille de fond (droite) : 565px de haut comme la maquette, étirée si le bloc est plus haut (hauteur minimale 61,8vh) -->
-        <img src="./assets/footer-grid.svg" alt="" class="hidden lg:block absolute top-0 right-0 w-[922px] h-full max-w-none">
+        <!-- Grille de fond (zone de la maquette : 922px de large, calée à droite), cases de la frise de gauche, comme le hero -->
+        <div class="hero-grid hidden lg:block absolute top-0 right-0 w-[922px] h-full pointer-events-none"></div>
+        <!-- Reflet qui balaie le treillis depuis le bord gauche, comme le hero -->
+        <div class="hero-grid hero-grid-sweep hidden lg:block absolute inset-0 pointer-events-none"></div>
 
         <!-- Pattern de gauche - Grille identique au header -->
         <div class="hidden lg:grid absolute left-0 top-[-83px] bottom-0 w-[270px] grid-cols-3 overflow-hidden">
