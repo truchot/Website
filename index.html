@@ -326,30 +326,33 @@
       position: absolute;
       inset: 0.15em 0; /* maquette : fond de 1,32 em (58 px pour un titre de 44 px) */
       z-index: -1;
+      background-color: var(--hl);
     }
-    mark.highlight-vert::before {
-      background-color: #22612c;
-    }
-    mark.highlight-bleu::before {
-      background-color: #1180e1;
-    }
-    mark.highlight-rouge::before {
-      background-color: #f64710;
-    }
-    mark.highlight-violet::before {
-      background-color: #bd86eb;
-    }
+    mark.highlight-vert { --hl: #22612c; }
+    mark.highlight-bleu { --hl: #1180e1; }
+    mark.highlight-rouge { --hl: #f64710; }
+    mark.highlight-violet { --hl: #bd86eb; }
     /* Surlignage qui se déroule de gauche à droite quand le titre arrive à l'écran. Classe hl-anim posée par
-       le script (animations autorisées) : sans elle, le surlignage est affiché d'emblée. En attendant son
-       fond, le mot garde la couleur du titre (sinon « ensemble », en blanc, disparaît sur fond blanc). */
-    .hl-anim mark.highlight { transition: color .2s .5s; } /* le mot change de couleur une fois le fond passé */
-    .hl-anim mark.highlight:not(.is-in) { color: inherit; }
-    .hl-anim mark.highlight::before {
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .6s cubic-bezier(.65, 0, .35, 1);
+       le script (animations autorisées) : sans elle, le surlignage est affiché d'emblée (pseudo-élément ci-dessus).
+       Le fond passe dans l'arrière-plan du mot, en 2 calques qui avancent ensemble :
+       - dessous, le pavé de couleur (même hauteur que le pseudo-élément), dont la largeur passe de 0 à 100 % ;
+       - dessus, découpé dans le texte (masque), un dégradé net couleur finale | couleur du titre qui glisse
+         au même rythme : le mot change de couleur exactement là où le fond est passé.
+       Couleurs --hl-to (celle du mot) et --hl-from (celle du titre) posées par le script. */
+    .hl-anim mark.highlight::before { content: none; }
+    .hl-anim mark.highlight {
+      background:
+        linear-gradient(to right, var(--hl-to) 50%, var(--hl-from) 50%) 100% 0 / 200% 100% no-repeat,
+        linear-gradient(var(--hl), var(--hl)) 0 50% / 0 calc(100% - 0.3em) no-repeat;
+      -webkit-background-clip: text, padding-box;
+      background-clip: text, padding-box;
+      -webkit-text-fill-color: transparent;
+      transition: background-position .6s cubic-bezier(.65, 0, .35, 1), background-size .6s cubic-bezier(.65, 0, .35, 1);
     }
-    .hl-anim mark.highlight.is-in::before { transform: none; }
+    .hl-anim mark.highlight.is-in {
+      background-position: 0 0, 0 50%;
+      background-size: 200% 100%, 100% calc(100% - 0.3em);
+    }
   </style>
 </head>
 <body class="bg-neutral-700 text-neutral-50 antialiased overflow-x-hidden">
@@ -3547,6 +3550,11 @@
     (function() {
       const marks = document.querySelectorAll('mark.highlight');
       if (!marks.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Couleurs du masque de texte : celle du mot une fois surligné, celle du titre avant
+      marks.forEach((mark) => {
+        mark.style.setProperty('--hl-to', getComputedStyle(mark).color);
+        mark.style.setProperty('--hl-from', getComputedStyle(mark.parentElement).color);
+      });
       document.documentElement.classList.add('hl-anim');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
