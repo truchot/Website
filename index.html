@@ -966,7 +966,7 @@
         <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-primary-rouge"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
@@ -989,7 +989,7 @@
         <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-primary-violet"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
@@ -1012,7 +1012,7 @@
         <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-primary-bleu"></div>
@@ -1035,7 +1035,7 @@
         <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
@@ -3618,6 +3618,62 @@
         }
       }).observe(section);
       window.addEventListener('scroll', start, { passive: true });
+    })();
+  </script>
+
+  <!-- Script : carrés de couleur des cartes « Ce que je fais concrètement » (passage de relais d'une carte à l'autre) -->
+  <script>
+    (function() {
+      const cards = Array.from(document.querySelectorAll('#etat-des-lieux .etat-card'))
+        .filter((card) => card.querySelector('.etat-leds'));
+      if (!cards.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // Chaque carte arrive avec le carré allumé de la précédente (même place, même couleur). Quand elle est
+      // entrée de 25 % dans l'écran, ce carré glisse jusqu'à sa propre place et prend sa couleur
+      // (rouge 1 → violet 2 → bleu 3 → vert 4). La 1re carte arrive tout en gris et s'allume en rouge.
+      // Si on remonte, la carte repasse à son état d'arrivée pour rejouer le relais.
+      const leds = cards.map((card) => {
+        const dots = Array.from(card.querySelector('.etat-leds').children);
+        const lit = dots.findIndex((dot) => /bg-primary-/.test(dot.className));
+        return { dots, lit, color: getComputedStyle(dots[lit]).backgroundColor };
+      });
+      const gray = getComputedStyle(leds[0].dots[(leds[0].lit + 1) % 4]).backgroundColor;
+
+      leds.forEach((led, k) => {
+        const prev = leds[k - 1];
+        led.from = prev ? prev.lit : led.lit;
+        led.fromColor = prev ? prev.color : gray;
+        // La case allumée reste grise sous le carré qui se déplace
+        led.dots[led.lit].style.backgroundColor = gray;
+        led.mover = document.createElement('div');
+        led.mover.setAttribute('aria-hidden', 'true');
+        Object.assign(led.mover.style, { position: 'absolute', width: '10px', height: '10px', pointerEvents: 'none' });
+        led.dots[0].parentElement.appendChild(led.mover);
+        led.on = false;
+        place(led, false);
+      });
+
+      // Place le carré sur la case d'arrivée (on = false) ou sur la sienne (on = true)
+      function place(led, animate) {
+        const dot = led.dots[led.on ? led.lit : led.from];
+        led.mover.style.transition = animate ? 'top .6s cubic-bezier(.65, 0, .35, 1), background-color .6s ease' : 'none';
+        led.mover.style.left = dot.offsetLeft + 'px';
+        led.mover.style.top = dot.offsetTop + 'px';
+        led.mover.style.backgroundColor = led.on ? led.color : led.fromColor;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const led = leds[cards.indexOf(entry.target)];
+          // Allumée dès qu'elle dépasse la ligne des 75 % de l'écran ; éteinte seulement si elle repasse dessous
+          const on = entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.75;
+          if (on !== led.on) { led.on = on; place(led, true); }
+        });
+      }, { rootMargin: '0px 0px -25% 0px', threshold: 0 });
+      cards.forEach((card) => observer.observe(card));
+
+      // Les cases sont placées en % de la carte : on recale le carré si la taille change
+      window.addEventListener('resize', () => leds.forEach((led) => place(led, false)));
     })();
   </script>
 
