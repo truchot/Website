@@ -135,17 +135,36 @@
     .slider-pinned #usecase-slider { overflow: visible; scroll-snap-type: none; will-change: transform; }
     .slider-pinned .slider-nav { display: none; }
 
-    /* Hero : reflet lumineux qui parcourt les lignes de la grille de fond (masque = grid.svg), puis une pause */
+    /* Hero : grille de fond aux cases de la frise de gauche (3 cases sur 19 % de large en lg, 90px en xl),
+       alignée sur ses lignes. Le calque décoratif sert de conteneur pour l'unité cqw (sa largeur). */
+    .hero-decor { container-type: inline-size; }
+    .hero-grid {
+      --cell: calc(19cqw / 3);
+      --grid-y: 0px;
+      --line: #232323;
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+      /* Calque calé à 1px du bord droit et du haut : on décale le motif pour retomber sur les lignes de la frise */
+      background-position: calc(923px - 100cqw) calc(var(--grid-y) - 1px);
+      /* Dégradé de la maquette : invisible en haut à gauche, 50 % en bas à droite */
+      -webkit-mask-image: linear-gradient(to bottom right, transparent, rgba(0, 0, 0, 0.5));
+      mask-image: linear-gradient(to bottom right, transparent, rgba(0, 0, 0, 0.5));
+    }
+    @media (min-width: 1280px) {
+      .hero-grid { --cell: 90px; --grid-y: -20px; }
+    }
+    /* Reflet lumineux qui parcourt les lignes de la grille, puis une pause */
     .hero-grid-sweep {
-      -webkit-mask: url('./assets/grid.svg') no-repeat 0 0 / 100% 100%;
-      mask: url('./assets/grid.svg') no-repeat 0 0 / 100% 100%;
-      background: linear-gradient(120deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%) no-repeat;
-      background-size: 300% 100%;
+      --line: rgba(255, 255, 255, 0.22);
+      -webkit-mask: linear-gradient(120deg, transparent 40%, #000 50%, transparent 60%) no-repeat 100% 0 / 300% 100%;
+      mask: linear-gradient(120deg, transparent 40%, #000 50%, transparent 60%) no-repeat 100% 0 / 300% 100%;
       animation: hero-grid-sweep 8s ease-in-out infinite;
     }
     @keyframes hero-grid-sweep {
-      0% { background-position: 100% 0; }
-      55%, 100% { background-position: 0 0; }
+      0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+      55%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-grid-sweep { display: none !important; }
@@ -323,12 +342,12 @@
     <div class="relative overflow-hidden rounded-3xl lg:rounded-[64px]">
 
       <!-- ========== ÉLÉMENTS DÉCORATIFS (Background) ========== -->
-      <div class="absolute inset-0" aria-hidden="true">
+      <div class="hero-decor absolute inset-0" aria-hidden="true">
 
-        <!-- Grille de fond (maquette : 922×850, calée à droite) -->
-        <img src="./assets/grid.svg" alt="" class="hidden lg:block absolute top-px right-px w-[922px] h-[850px] pointer-events-none">
+        <!-- Grille de fond (zone de la maquette : 922×850, calée à droite), cases de la frise de gauche -->
+        <div class="hero-grid hidden lg:block absolute top-px right-px w-[922px] h-[850px] pointer-events-none"></div>
         <!-- Reflet qui balaie la grille dans le sens de son dégradé (post-it « animer les gradients pour donner du rythme ») -->
-        <div class="hero-grid-sweep hidden lg:block absolute top-px right-px w-[922px] h-[850px] pointer-events-none"></div>
+        <div class="hero-grid hero-grid-sweep hidden lg:block absolute top-px right-px w-[922px] h-[850px] pointer-events-none"></div>
 
         <!-- Bordure du cartouche -->
         <div class="absolute inset-0 border border-neutral-400 rounded-3xl lg:rounded-[64px] pointer-events-none"></div>
