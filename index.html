@@ -151,7 +151,7 @@
       transform: translate(-50%, -50%);
       width: 109%;
       height: 90%;
-      opacity: 0.5;
+      opacity: 1;
       pointer-events: none;
     }
     /* Triangle en haut à gauche */
@@ -1571,10 +1571,10 @@
   </section>
 
   <!-- Section Uses Cases -->
-  <section id="uses-cases" class="relative bg-neutral-700 min-h-screen overflow-hidden">
+  <section id="uses-cases" class="relative bg-neutral-700 min-h-screen overflow-clip lg:px-6 lg:pt-6 lg:pb-[124px]">
 
     <!-- Pattern de fond - grille 16 colonnes x 16 rangées = 100vw x 100vw, hover only -->
-    <div class="absolute inset-0 grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
+    <div class="absolute inset-0 grid lg:hidden grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
       <!-- Rangée 1 -->
       <div class="border border-neutral-400 -m-[0.5px]"></div>
       <div class="border border-neutral-400 -m-[0.5px]"></div>
@@ -1849,11 +1849,101 @@
       <div class="border border-neutral-400 -m-[0.5px] hover:bg-primary-bleu transition-colors cursor-pointer"></div>
     </div>
 
+    <!-- Pattern desktop (maquette) : escalier de cases 90px + pixels de couleur, ancré en bas -->
+    <div class="absolute inset-x-0 bottom-[-0.35vw] hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
+      <!-- Rangée 1 -->
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <!-- Rangée 2 -->
+      <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <!-- Rangée 3 -->
+      <div></div>
+      <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <!-- Rangée 4 -->
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <!-- Rangée 5 -->
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
+      <div class="border border-neutral-400 -m-[0.5px]"></div>
+    </div>
+
+
     <!-- Contenu de la section (au-dessus du pattern) -->
-    <div class="relative z-10 flex flex-col gap-12 md:gap-20 items-center px-6 pt-6 pb-20 md:pb-32">
+    <div class="relative z-10 flex flex-col gap-12 md:gap-20 items-center px-6 pt-6 pb-20 md:pb-32 lg:p-20 lg:border lg:border-neutral-400 lg:rounded-[64px]">
 
       <!-- Bloc Titre avec coins décoratifs -->
-      <div class="relative flex flex-col gap-10 items-center w-full p-4 max-w-5xl">
+      <div class="relative flex flex-col gap-10 items-center w-full p-4 max-w-5xl lg:p-0 lg:max-w-[1192px]">
 
         <!-- Coins décoratifs blancs -->
         <div class="absolute top-0 left-0 w-3 h-3" aria-hidden="true">
@@ -1874,14 +1964,14 @@
         </div>
 
         <!-- Pattern de fond derrière le titre -->
-        <div class="absolute inset-0 opacity-30 pointer-events-none bg-[url('./assets/pattern-comment.png')] bg-[length:64rem] bg-top" aria-hidden="true"></div>
+        <div class="absolute inset-0 opacity-[0.32] pointer-events-none" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0%, #0e0e0e 100%), url('./assets/pattern-usecase.png') repeat left top / 1024px 1024px;" aria-hidden="true"></div>
 
         <!-- Petit titre USE CASES -->
         <div class="relative flex gap-1 items-center justify-center w-full">
           <div class="w-6 h-6 flex items-center justify-center">
             <div class="w-1.5 h-1.5 bg-primary-rouge"></div>
           </div>
-          <p class="font-mono text-body-sm leading-normal text-neutral-400">USE CASES</p>
+          <p class="font-mono text-body-sm leading-normal text-neutral-300">USE CASES</p>
         </div>
 
         <!-- Titre principal 44px Boldonse -->
@@ -1891,8 +1981,11 @@
         </h2>
       </div>
 
+      <!-- Pile de cartes Use Case (sticky au scroll en desktop) -->
+      <div class="flex flex-col items-center gap-6 w-full">
+
       <!-- Carte Use Case -->
-      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden">
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-24">
 
         <!-- Partie gauche - Contenu -->
         <div class="flex-[2] flex flex-col min-w-0">
@@ -1920,7 +2013,7 @@
             </p>
             <div class="flex flex-col">
               <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-400">CTO @lapetitetouche</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
             </div>
           </div>
 
@@ -1939,7 +2032,7 @@
                 <span class="font-mono text-h6 leading-normal text-neutral-50">001 //</span>
               </div>
               <div class="pl-[2.125rem]">
-                <span class="font-mono text-h6 leading-normal text-neutral-50">USE CASE</span>
+                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
               </div>
             </div>
           </div>
@@ -1947,7 +2040,7 @@
         </div>
 
         <!-- Partie droite - Visuel (330px sur 990px = ~33%) -->
-        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
+        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
           <!-- Pattern de fond (lignes diagonales) -->
           <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
             <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
@@ -1960,12 +2053,157 @@
 
       </div>
 
+      <!-- Carte Use Case 002 -->
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-28">
+        <div class="flex-[2] flex flex-col min-w-0">
+          <div class="flex items-stretch">
+            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN SYSTEM</span>
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">FULL SITE EDITING</span>
+            </div>
+            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
+              <img src="./assets/icon-star-line.svg" alt="" class="w-8 h-8">
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
+            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
+            </p>
+            <div class="flex flex-col">
+              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
+            </div>
+          </div>
+          <div class="flex items-stretch">
+            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
+              <span class="font-display text-h3 leading-[1.44] text-neutral-50">Plus que Pro</span>
+            </div>
+            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-primary-vert"></div>
+                </div>
+                <span class="font-mono text-h6 leading-normal text-neutral-50">002 //</span>
+              </div>
+              <div class="pl-[2.125rem]">
+                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
+          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
+            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
+          </div>
+          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-vert">
+            <img src="./assets/usecase-portrait-plusquepro.png" alt="Ludovic André" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[1.69%] md:top-[4.01%] md:w-[96.62%] md:h-[98.08%]">
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte Use Case 003 -->
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-32">
+        <div class="flex-[2] flex flex-col min-w-0">
+          <div class="flex items-stretch">
+            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">MULTISITE</span>
+            </div>
+            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
+              <img src="./assets/icon-book-mark-line.svg" alt="" class="w-8 h-8">
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
+            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
+            </p>
+            <div class="flex flex-col">
+              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
+            </div>
+          </div>
+          <div class="flex items-stretch">
+            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
+              <span class="font-display text-h3 leading-[1.44] text-neutral-50">Diploma Education</span>
+            </div>
+            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-primary-rouge"></div>
+                </div>
+                <span class="font-mono text-h6 leading-normal text-neutral-50">003 //</span>
+              </div>
+              <div class="pl-[2.125rem]">
+                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
+          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
+            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
+          </div>
+          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-rouge">
+            <img src="./assets/usecase-portrait-diploma.png" alt="Ludovic André" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-1.91%] md:top-[6.2%] md:w-[111.45%] md:h-[138.18%]">
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte Use Case 004 -->
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-36">
+        <div class="flex-[2] flex flex-col min-w-0">
+          <div class="flex items-stretch">
+            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN</span>
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">DIRECTION TECHNIQUE</span>
+            </div>
+            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
+              <img src="./assets/icon-hand-heart-line.svg" alt="" class="w-8 h-8">
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
+            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
+            </p>
+            <div class="flex flex-col">
+              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
+            </div>
+          </div>
+          <div class="flex items-stretch">
+            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
+              <span class="font-display text-h3 leading-[1.44] text-neutral-50">HOVTA</span>
+            </div>
+            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-primary-bleu"></div>
+                </div>
+                <span class="font-mono text-h6 leading-normal text-neutral-50">004 //</span>
+              </div>
+              <div class="pl-[2.125rem]">
+                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
+          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
+            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
+          </div>
+          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-bleu">
+            <img src="./assets/usecase-portrait-hovta.png" alt="Ludovic André" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-12.34%] md:top-[6.57%] md:w-[117.04%] md:h-[120.43%]">
+          </div>
+        </div>
+      </div>
+
+      </div>
+
     </div>
   </section>
 
   <!-- Section Témoignages -->
   <section class="bg-neutral-500 py-fluid-section">
-    <div class="max-w-[1200px] mx-auto px-6 flex flex-col items-center" style="gap: clamp(3rem, 1rem + 8.5vw, 7.75rem);">
+    <div class="max-w-[1240px] mx-auto px-6 flex flex-col items-center" style="gap: clamp(3rem, 1rem + 8.5vw, 7.75rem);">
 
       <!-- Bloc Titre -->
       <div class="relative w-full flex flex-col items-center" style="gap: clamp(1.5rem, 0.75rem + 3.2vw, 2.5rem);">
@@ -1991,30 +2229,30 @@
         </div>
 
         <!-- Titre -->
-        <h2 class="font-display text-h1 text-neutral-50 text-center relative z-10 py-6">
-          <span class="relative">Les gens parlent <span class="relative"><span class="absolute -inset-x-1 inset-y-0 bg-primary-vert -z-10 -skew-x-1"></span>mieux</span></span><br>
+        <h2 class="font-display text-h1 leading-[1.52] text-neutral-50 text-center relative z-10 py-6 lg:py-0">
+          Les gens parlent <mark class="highlight highlight-vert text-neutral-50 px-1 py-0.5 box-decoration-clone">mieux</mark><br>
           de moi que moi
         </h2>
 
         <!-- Bouton CTA -->
         <a href="#contact" class="inline-flex relative h-12 w-fit z-10 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
-          <span class="absolute inset-0 bg-neutral-400"></span>
-          <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-            <span class="w-1.5 h-1.5 bg-primary-vert shrink-0" aria-hidden="true"></span>
+          <span class="absolute inset-0 bg-neutral-600"></span>
+          <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-600 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+            <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
             TRAVAILLONS ENSEMBLE
           </span>
         </a>
       </div>
 
       <!-- Grille de témoignages avec défilement -->
-      <div id="testimonials-grid" class="relative w-full overflow-hidden" style="height: clamp(500px, 40vw + 300px, 800px);">
+      <div id="testimonials-grid" class="relative w-full overflow-hidden lg:rounded-3xl" style="height: clamp(500px, 40vw + 300px, 730px);">
         <!-- Dégradé du haut -->
-        <div class="absolute top-0 inset-x-0 h-[120px] bg-gradient-to-b from-neutral-500 to-transparent z-20 pointer-events-none"></div>
+        <div class="absolute top-0 inset-x-0 h-[120px] lg:h-[140px] bg-gradient-to-b from-neutral-500 to-transparent z-20 pointer-events-none"></div>
         <!-- Dégradé du bas -->
-        <div class="absolute bottom-0 inset-x-0 h-[120px] bg-gradient-to-t from-neutral-500 to-transparent z-20 pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-[120px] lg:h-[140px] bg-gradient-to-t from-neutral-500 to-transparent z-20 pointer-events-none"></div>
 
         <!-- Conteneur flex des colonnes -->
-        <div class="absolute inset-0 flex gap-4">
+        <div class="absolute inset-0 flex gap-4 lg:gap-6">
 
           <!-- Colonne 1 - défile vers le haut -->
           <div class="flex-1 overflow-hidden">
