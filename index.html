@@ -184,6 +184,19 @@
       z-index: 1;
     }
 
+    /* Desktop (maquette) : cartes de 446px minimum, auteur calé en bas, 40px entre le texte et l'auteur */
+    @media (min-width: 1024px) {
+      .testimonial-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 446px;
+      }
+      .testimonial-card-content {
+        flex: 1;
+        gap: 40px;
+      }
+    }
+
     /* Animation défilement témoignages */
     @keyframes scroll-up {
       0% { transform: translateY(0); }
@@ -2280,7 +2293,7 @@
               <!-- Carte 1.1 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2337,7 +2350,7 @@
               <!-- Duplication complète pour boucle infinie -->
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2368,7 +2381,7 @@
               <!-- Carte 2.1 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2425,7 +2438,7 @@
               <!-- Duplication complète -->
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2456,7 +2469,7 @@
               <!-- Carte 3.1 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2475,7 +2488,7 @@
               <!-- Carte 3.2 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2494,7 +2507,7 @@
               <!-- Carte 3.3 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2513,7 +2526,7 @@
               <!-- Duplication complète -->
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2521,7 +2534,7 @@
               </article>
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2529,7 +2542,7 @@
               </article>
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
