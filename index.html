@@ -3504,14 +3504,14 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="flex flex-col gap-6 p-6 bg-neutral-500 lg:bg-transparent">
 
-    <!-- CTA Affiliation -->
-    <div class="relative lg:h-[566px] overflow-hidden border border-neutral-400 rounded-3xl lg:rounded-[64px]">
+    <!-- CTA Affiliation (hauteur minimale : 61,8 % de l'écran ; contenu centré verticalement) -->
+    <div class="relative flex flex-col justify-center min-h-[61.8vh] overflow-hidden border border-neutral-400 rounded-3xl lg:rounded-[64px]">
 
       <!-- Illustration de fond -->
       <div class="absolute inset-0" aria-hidden="true">
 
-        <!-- Grille de fond (droite) -->
-        <img src="./assets/footer-grid.svg" alt="" class="hidden lg:block absolute top-0 right-0 w-[922px] h-[565px] max-w-none">
+        <!-- Grille de fond (droite) : 565px de haut comme la maquette, étirée si le bloc est plus haut (hauteur minimale 61,8vh) -->
+        <img src="./assets/footer-grid.svg" alt="" class="hidden lg:block absolute top-0 right-0 w-[922px] h-full max-w-none">
 
         <!-- Pattern de gauche - Grille identique au header -->
         <div class="hidden lg:grid absolute left-0 top-[-83px] bottom-0 w-[270px] grid-cols-3 overflow-hidden">
@@ -3547,6 +3547,13 @@
           <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="aspect-square -m-[0.5px]"></div>
+          <!-- Lignes 9 et 10 : visibles seulement quand le bloc dépasse la hauteur de la maquette -->
+          <div class="aspect-square -m-[0.5px]"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
+          <div class="aspect-square -m-[0.5px]"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
+          <div class="aspect-square -m-[0.5px]"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
         </div>
 
         <!-- Ligne verticale séparatrice -->
@@ -3568,7 +3575,8 @@
       </div>
 
       <!-- Contenu CTA -->
-      <div class="relative px-6 pt-16 pb-24 lg:absolute lg:left-[329px] lg:right-0 lg:max-w-[763px] lg:top-[114px] lg:p-0 lg:pr-6 flex flex-col gap-12">
+      <!-- Desktop : marges de la maquette (114px en haut, 66px en bas → 566px de haut), le surplus se répartit autour -->
+      <div class="relative px-6 pt-16 pb-24 lg:ml-[329px] lg:max-w-[763px] lg:pt-[114px] lg:pb-[66px] lg:pl-0 lg:pr-6 flex flex-col gap-12">
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
             <h2 class="font-display text-display text-neutral-50">Fais passer le mot</h2>
