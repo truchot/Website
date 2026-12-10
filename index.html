@@ -3631,11 +3631,21 @@
       // Chaque carte arrive avec le carré allumé de la précédente (même place, même couleur). Quand elle est
       // entrée de 25 % dans l'écran, ce carré glisse jusqu'à sa propre place et prend sa couleur
       // (rouge 1 → violet 2 → bleu 3 → vert 4). La 1re carte arrive tout en gris et s'allume en rouge.
+      // Le triangle en bas à droite prend toujours la couleur du carré : il change en même temps.
       // Si on remonte, la carte repasse à son état d'arrivée pour rejouer le relais.
       const leds = cards.map((card) => {
         const dots = Array.from(card.querySelector('.etat-leds').children);
         const lit = dots.findIndex((dot) => /bg-primary-/.test(dot.className));
-        return { dots, lit, color: getComputedStyle(dots[lit]).backgroundColor };
+        // Triangle : même forme pour toutes les couleurs → l'image sert de masque à un aplat recolorable
+        const img = card.querySelector('img[src*="triangle-"]');
+        const tri = document.createElement('div');
+        tri.className = img.className;
+        tri.setAttribute('aria-hidden', 'true');
+        const mask = `url("${img.getAttribute('src')}") center / 100% 100% no-repeat`;
+        tri.style.webkitMask = mask;
+        tri.style.mask = mask;
+        img.replaceWith(tri);
+        return { dots, lit, tri, color: getComputedStyle(dots[lit]).backgroundColor };
       });
       const gray = getComputedStyle(leds[0].dots[(leds[0].lit + 1) % 4]).backgroundColor;
 
@@ -3653,13 +3663,16 @@
         place(led, false);
       });
 
-      // Place le carré sur la case d'arrivée (on = false) ou sur la sienne (on = true)
+      // Place le carré sur la case d'arrivée (on = false) ou sur la sienne (on = true) ; le triangle suit sa couleur
       function place(led, animate) {
         const dot = led.dots[led.on ? led.lit : led.from];
+        const color = led.on ? led.color : led.fromColor;
         led.mover.style.transition = animate ? 'top .6s cubic-bezier(.65, 0, .35, 1), background-color .6s ease' : 'none';
         led.mover.style.left = dot.offsetLeft + 'px';
         led.mover.style.top = dot.offsetTop + 'px';
-        led.mover.style.backgroundColor = led.on ? led.color : led.fromColor;
+        led.mover.style.backgroundColor = color;
+        led.tri.style.transition = animate ? 'background-color .6s ease' : 'none';
+        led.tri.style.backgroundColor = color;
       }
 
       const observer = new IntersectionObserver((entries) => {
