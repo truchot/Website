@@ -3593,8 +3593,19 @@
         <!-- Ligne verticale séparatrice -->
         <div class="hidden lg:block absolute left-[270px] top-0 bottom-0 w-px bg-neutral-400"></div>
 
-        <!-- Graphique barres à droite -->
-        <img src="./assets/footer-bars.svg" alt="" class="hidden xl:block absolute top-[39px] right-[142.5px] w-[131.5px] h-[486px] max-w-none">
+        <!-- Graphique barres à droite (dessin de assets/footer-bars.svg, 131,5×486), du haut du bloc jusqu'à 41px du bas :
+             le haut (barres et trait vertical) s'étire avec la hauteur du bloc, le bas (biseaux et diagonale, 132px)
+             garde ses proportions. Les deux parties se chevauchent d'1px pour éviter un liseré à la jonction. -->
+        <div class="hidden xl:block absolute top-0 bottom-[41px] right-[142.5px] w-[131.5px]">
+          <svg class="absolute top-0 left-0 w-full h-[calc(100%-131px)]" viewBox="0 0 131.5 355" preserveAspectRatio="none" fill="none">
+            <path d="M131 0V355" stroke="#464645" vector-effect="non-scaling-stroke"/>
+            <path d="M0 291H20V355H0ZM37 129H57V355H37ZM81 38H101V355H81Z" fill="#232323"/>
+          </svg>
+          <svg class="absolute bottom-0 left-0 w-full h-[132px]" viewBox="0 354 131.5 132" fill="none">
+            <path d="M131 354V354.5L0.5 485" stroke="#464645"/>
+            <path d="M20 466L0 486V354H20V466ZM57 429L37 449V354H57V429ZM101 385L81 405V354H101V385Z" fill="#232323"/>
+          </svg>
+        </div>
 
         <!-- Points colorés verticaux -->
         <div class="hidden xl:flex absolute right-[65px] top-1/2 -translate-y-1/2 flex-col gap-[84px]">
