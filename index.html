@@ -232,7 +232,7 @@
     mark.highlight::before {
       content: '';
       position: absolute;
-      inset: 0;
+      inset: 0.15em 0; /* maquette : fond de 1,32 em (58 px pour un titre de 44 px) */
       z-index: -1;
     }
     mark.highlight-vert::before {
@@ -490,7 +490,10 @@
   <section id="realisations" class="relative flex flex-col gap-fluid-section items-center p-fluid-section">
 
     <!-- Bloc Titre -->
-    <div class="relative flex flex-col gap-10 items-center w-full p-4">
+    <div class="relative isolate flex flex-col gap-10 items-center w-full p-4 lg:p-0">
+
+      <!-- Texture (pattern Figma, opacité 32 %) -->
+      <div class="absolute inset-0 -z-10 opacity-[0.32] pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0%, #0e0e0e 100%), url('./assets/pattern-usecase.png') repeat left top / 1024px 1024px;"></div>
 
       <!-- Coins décoratifs -->
       <div class="absolute top-0 left-0 w-[12px] h-[12px]" aria-hidden="true">
@@ -515,7 +518,7 @@
         <div class="relative w-[24px] h-[24px] flex items-center justify-center">
           <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
         </div>
-        <p class="font-mono text-body-sm leading-[1.5] text-neutral-200">ILS NOUS FONT CONFIANCE</p>
+        <p class="font-mono text-body-sm leading-[1.5] text-neutral-300">ILS NOUS FONT CONFIANCE</p>
       </div>
 
       <!-- Contenu titre -->
@@ -539,7 +542,7 @@
         <a href="/case-study/wp-umbrella.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="WP Umbrella screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             </div>
@@ -557,7 +560,7 @@
           </div>
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
               <span class="font-display text-h4 leading-[1.44] text-neutral-50">WP Umbrella</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
@@ -567,7 +570,7 @@
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">001 //</span>
               </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px]">USE CASE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
         </a>
@@ -576,7 +579,7 @@
         <a href="/case-study/plus-que-pro.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Plus que Pro screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             </div>
@@ -593,7 +596,7 @@
           </div>
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
               <span class="font-display text-h4 leading-[1.44] text-neutral-50">Plus que Pro</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
@@ -603,7 +606,7 @@
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">002 //</span>
               </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px]">USE CASE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
         </a>
@@ -612,7 +615,7 @@
         <a href="/case-study/diploma-education.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Diploma Education screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             </div>
@@ -628,7 +631,7 @@
           </div>
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
               <span class="font-display text-h4 leading-[1.44] text-neutral-50">Diploma Education</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
@@ -638,7 +641,7 @@
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">003 //</span>
               </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px]">USE CASE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
         </a>
@@ -647,7 +650,7 @@
         <a href="/case-study/enki.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Enki screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             </div>
@@ -664,7 +667,7 @@
           </div>
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
               <span class="font-display text-h4 leading-[1.44] text-neutral-50">Enki</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
@@ -674,7 +677,7 @@
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">004 //</span>
               </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px]">USE CASE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
         </a>
@@ -683,7 +686,7 @@
         <a href="/case-study/cic.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="CIC screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             </div>
@@ -700,7 +703,7 @@
           </div>
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
               <span class="font-display text-h4 leading-[1.44] text-neutral-50">CIC</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
@@ -710,7 +713,7 @@
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">005 //</span>
               </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px]">USE CASE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
         </a>
@@ -719,7 +722,7 @@
         <a href="/case-study/bioderma.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Bioderma screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             </div>
@@ -736,7 +739,7 @@
           </div>
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
               <span class="font-display text-h4 leading-[1.44] text-neutral-50">Bioderma</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
@@ -746,7 +749,7 @@
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">006 //</span>
               </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px]">USE CASE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
         </a>
@@ -773,7 +776,7 @@
   <section id="etat-des-lieux" class="relative bg-neutral-400 overflow-x-clip">
 
     <!-- Pattern de transition (barres grises) -->
-    <div class="relative h-[21px] w-full overflow-hidden" aria-hidden="true">
+    <div class="relative h-[21px] w-full overflow-hidden lg:bg-neutral-700" aria-hidden="true">
       <div class="absolute bg-neutral-400 h-[46px] left-[137px] top-0 w-[85px]"></div>
       <div class="absolute bg-neutral-400 h-[46px] left-[1217px] top-0 w-[85px]"></div>
       <div class="absolute bg-neutral-400 h-[46px] left-[500px] top-0 w-[63px]"></div>
@@ -787,14 +790,18 @@
     <div class="relative px-fluid-section">
 
       <!-- Pattern décoratif en fond -->
-      <img src="./assets/pattern-etat.svg" alt="" class="absolute right-[242px] top-1/2 -translate-y-1/2 w-[923px] h-[918px] opacity-30 pointer-events-none" aria-hidden="true">
+      <img src="./assets/pattern-etat.svg" alt="" class="absolute right-[242px] top-1/2 -translate-y-1/2 w-[923px] h-[918px] opacity-30 pointer-events-none lg:hidden" aria-hidden="true">
 
       <!-- Spacer pour le sticky -->
       <div class="h-[50vh]"></div>
 
       <!-- Bloc Titre STICKY (z-index bas) -->
       <div class="sticky top-1/2 -translate-y-1/2 z-0">
-        <div class="relative flex flex-col gap-10 items-center w-full p-4">
+        <div class="relative isolate flex flex-col gap-10 items-center w-full p-4 lg:p-0">
+
+          <!-- Grille décorative (desktop) + texture 16 % -->
+          <img src="./assets/pattern-etat.svg" alt="" class="hidden lg:block absolute -z-10 left-[calc(50%-445px)] -top-[73px] w-[923px] h-[918px] max-w-none pointer-events-none" aria-hidden="true">
+          <div class="absolute inset-0 -z-10 opacity-[0.16] pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0%, #232323 100%), url('./assets/pattern-usecase.png') repeat left top / 1024px 1024px;"></div>
 
           <!-- Coins décoratifs -->
           <div class="absolute top-0 left-0 w-[12px] h-[12px]" aria-hidden="true">
@@ -830,8 +837,8 @@
 
           <!-- Bouton CTA -->
           <a href="#contact" class="inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
-            <span class="absolute inset-0 bg-neutral-50"></span>
-            <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-700 group-hover:bg-neutral-50 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-100 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+            <span class="absolute inset-0 bg-neutral-600"></span>
+            <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-600 group-hover:bg-neutral-50 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
               <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
               TRAVAILLONS ENSEMBLE
             </span>
@@ -840,16 +847,16 @@
       </div>
 
       <!-- Cards qui scrollent par-dessus le titre (z-index haut) -->
-      <div class="relative z-10 flex flex-col pb-[15vh] -mx-fluid-section px-[24px]">
+      <div class="relative z-10 flex flex-col pb-[15vh] -mx-fluid-section px-[24px] lg:px-[51px]">
 
         <!-- Espace avant Card 1 : 50vh -->
         <div class="h-[50vh]"></div>
 
         <!-- Card 1 - Organisation technique (gauche) -->
-        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden -rotate-2 relative">
+        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
+          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-primary-rouge"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
@@ -857,19 +864,22 @@
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Organisation<br>technique</h3>
-            <p class="font-body text-body-sm leading-[1.42] text-neutral-200">Éviter les boulettes, les doublons,<br>et les "ça c'était pas prévu".</p>
+            <p class="font-body text-body-sm lg:text-[18px] leading-[1.42] text-neutral-200">Éviter les boulettes, les doublons,<br>et les "ça c'était pas prévu".</p>
           </div>
-          <img src="./assets/triangle-rouge.svg" alt="" class="absolute right-[8%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
+          <div class="absolute left-[19.4%] top-[36.25%] w-[76.4%] h-[55.5%] [container-type:size] flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <img src="./assets/card-lines.svg" alt="" class="shrink-0 max-w-none w-[100cqh] h-[100cqw] rotate-90">
+          </div>
+          <img src="./assets/triangle-rouge.svg" alt="" class="absolute right-[4.2%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
         </div>
 
         <!-- Espace entre Card 1 et Card 2 : 33vh -->
         <div class="h-[33vh]"></div>
 
         <!-- Card 2 - Création de process (droite) -->
-        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden rotate-3 relative">
+        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
+          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-primary-violet"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
@@ -877,19 +887,22 @@
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Création<br>de process</h3>
-            <p class="font-body text-body-sm leading-[1.42] text-neutral-200">Pour industrialiser tes projets<br>et leur donner une vraie cadence.</p>
+            <p class="font-body text-body-sm lg:text-[18px] leading-[1.42] text-neutral-200">Pour industrialiser tes projets<br>et leur donner une vraie cadence.</p>
           </div>
-          <img src="./assets/triangle-violet.svg" alt="" class="absolute right-[8%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
+          <div class="absolute left-[19.4%] top-[36.25%] w-[76.4%] h-[55.5%] [container-type:size] flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <img src="./assets/card-lines.svg" alt="" class="shrink-0 max-w-none w-[100cqh] h-[100cqw] rotate-90">
+          </div>
+          <img src="./assets/triangle-violet.svg" alt="" class="absolute right-[4.2%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
         </div>
 
         <!-- Espace entre Card 2 et Card 3 : 75vh -->
         <div class="h-[75vh]"></div>
 
         <!-- Card 3 - Design System (gauche) -->
-        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden rotate-2 relative">
+        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
+          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-primary-bleu"></div>
@@ -897,21 +910,22 @@
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Design<br>System</h3>
-            <p class="font-body text-body-sm leading-[1.42] text-neutral-200">Des composants réutilisables<br>pour scaler sans tout recoder.</p>
+            <p class="font-body text-body-sm lg:text-[18px] leading-[1.42] text-neutral-200">Des composants réutilisables<br>pour scaler sans tout recoder.</p>
           </div>
-          <svg class="absolute right-[8%] bottom-[8%] w-[25px] h-[25px]" viewBox="0 0 25 25" fill="none">
-            <path d="M25 22.5C25 23.88 23.88 25 22.5 25L2.5 25C1.12 25 0 23.88 0 22.5L0 2.5C0 1.12 1.12 0 2.5 0L22.5 0C23.88 0 25 1.12 25 2.5L25 22.5Z" fill="#1180E1"/>
-          </svg>
+          <div class="absolute left-[19.4%] top-[36.25%] w-[76.4%] h-[55.5%] [container-type:size] flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <img src="./assets/card-lines.svg" alt="" class="shrink-0 max-w-none w-[100cqh] h-[100cqw] rotate-90">
+          </div>
+          <img src="./assets/triangle-bleu.svg" alt="" class="absolute right-[4.2%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
         </div>
 
         <!-- Espace entre Card 3 et Card 4 : 50vh -->
         <div class="h-[50vh]"></div>
 
         <!-- Card 4 - Intégration Front (droite) -->
-        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden -rotate-3 relative">
+        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
+          <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
             <div class="w-[10px] h-[10px] bg-neutral-400"></div>
@@ -919,11 +933,31 @@
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Intégration<br>Front-End</h3>
-            <p class="font-body text-body-sm leading-[1.42] text-neutral-200">Du pixel-perfect qui tourne<br>sur tous les écrans.</p>
+            <p class="font-body text-body-sm lg:text-[18px] leading-[1.42] text-neutral-200">Du pixel-perfect qui tourne<br>sur tous les écrans.</p>
           </div>
-          <svg class="absolute right-[8%] bottom-[8%] w-[25px] h-[25px]" viewBox="0 0 25 25" fill="none">
-            <path d="M25 22.5C25 23.88 23.88 25 22.5 25L2.5 25C1.12 25 0 23.88 0 22.5L0 2.5C0 1.12 1.12 0 2.5 0L22.5 0C23.88 0 25 1.12 25 2.5L25 22.5Z" fill="#22612C"/>
-          </svg>
+          <div class="absolute left-[19.4%] top-[36.25%] w-[76.4%] h-[55.5%] [container-type:size] flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <img src="./assets/card-lines.svg" alt="" class="shrink-0 max-w-none w-[100cqh] h-[100cqw] rotate-90">
+          </div>
+          <img src="./assets/triangle-vert.svg" alt="" class="absolute right-[4.2%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
+        </div>
+
+
+        <!-- Espace entre Card 4 et Card 5 : 33vh -->
+        <div class="h-[33vh]"></div>
+
+        <!-- Card 5 - No pain, no gain (gauche) -->
+        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
+          <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
+          <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
+          <img src="./assets/card-rainbow.png" alt="" class="absolute inset-0 w-full h-full" aria-hidden="true">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
+            <h3 class="font-display text-h2 leading-[1.4] text-neutral-50">No pain, no gain</h3>
+            <p class="font-body text-body-sm lg:text-[18px] leading-[1.42] text-neutral-200">Je transforme les problèmes en process,<br>et je fais en sorte que tout roule.</p>
+          </div>
+          <div class="absolute left-[19.4%] top-[36.25%] w-[76.4%] h-[55.5%] [container-type:size] flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <img src="./assets/card-lines.svg" alt="" class="shrink-0 max-w-none w-[100cqh] h-[100cqw] rotate-90">
+          </div>
+          <img src="./assets/triangle-blanc.svg" alt="" class="absolute right-[4.2%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
         </div>
 
       </div>
@@ -937,7 +971,7 @@
     <!-- Conteneur sticky -->
     <div class="sticky top-0 h-screen min-h-[80vh] flex items-center justify-center overflow-hidden">
       <!-- Texte de la citation qui va zoomer -->
-      <p id="citation-text" class="font-display text-display leading-[1.8] text-neutral-50 text-center px-fluid-section">
+      <p id="citation-text" class="font-display text-display lg:text-[min(4.03vw,3.625rem)] leading-[1.8] text-neutral-50 text-center px-fluid-section">
         Fini les pro<span id="zoom-target">j</span>ets techniques<br>mal structurés ou chronophages.
       </p>
     </div>
