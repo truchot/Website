@@ -244,6 +244,15 @@
       animation-play-state: paused;
     }
 
+    /* Animations réduites (réglage système) : les défilements automatiques restent à l'arrêt */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee-left,
+      .animate-marquee-right,
+      .testimonial-col-up,
+      .testimonial-col-down,
+      ul[aria-label="Clients"] { animation: none !important; }
+    }
+
     /* Animation accordéons FAQ */
     details.faq-item .faq-content {
       overflow: hidden;
@@ -1027,7 +1036,7 @@
   </section>
 
   <!-- Section Citation avec effet de zoom -->
-  <section id="citation-zoom" class="relative bg-neutral-400 h-[300vh]">
+  <section id="citation-zoom" class="relative bg-neutral-400 h-[300vh] motion-reduce:h-auto">
     <!-- Conteneur sticky -->
     <div class="sticky top-0 h-screen min-h-[80vh] flex items-center justify-center overflow-hidden">
       <!-- Texte de la citation qui va zoomer -->
@@ -3326,6 +3335,9 @@
   <!-- Zoom Title Script -->
   <script>
     (function() {
+      // Animations réduites : citation affichée sans zoom, la section ne fait qu'un écran (motion-reduce:h-auto)
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
       const section = document.getElementById('citation-zoom');
       const citationText = document.getElementById('citation-text');
       const zoomTarget = document.getElementById('zoom-target');
