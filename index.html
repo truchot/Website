@@ -3629,7 +3629,7 @@
       if (!cards.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       // Chaque carte arrive avec le carré allumé de la précédente (même place, même couleur). Quand elle est
-      // entrée de 25 % dans l'écran, ce carré glisse jusqu'à sa propre place et prend sa couleur
+      // entrée de 38 % dans l'écran, ce carré glisse jusqu'à sa propre place et prend sa couleur
       // (rouge 1 → violet 2 → bleu 3 → vert 4). La 1re carte arrive tout en gris et s'allume en rouge.
       // Le triangle en bas à droite prend toujours la couleur du carré : il change en même temps.
       // Si on remonte, la carte repasse à son état d'arrivée pour rejouer le relais.
@@ -3678,11 +3678,11 @@
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           const led = leds[cards.indexOf(entry.target)];
-          // Allumée dès qu'elle dépasse la ligne des 75 % de l'écran ; éteinte seulement si elle repasse dessous
-          const on = entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.75;
+          // Allumée dès qu'elle dépasse la ligne des 62 % de l'écran ; éteinte seulement si elle repasse dessous
+          const on = entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.62;
           if (on !== led.on) { led.on = on; place(led, true); }
         });
-      }, { rootMargin: '0px 0px -25% 0px', threshold: 0 });
+      }, { rootMargin: '0px 0px -38% 0px', threshold: 0 });
       cards.forEach((card) => observer.observe(card));
 
       // Les cases sont placées en % de la carte : on recale le carré si la taille change
