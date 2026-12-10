@@ -210,6 +210,16 @@
     details.faq-item[open] summary .faq-icon {
       transform: rotate(45deg);
     }
+    /* Desktop (maquette) : le + devient − (barre verticale couchée), le cercle ne tourne pas */
+    .faq-icon-v {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.3s ease-out;
+    }
+    @media (min-width: 1024px) {
+      details.faq-item[open] summary .faq-icon { transform: none; }
+      details.faq-item[open] summary .faq-icon-v { transform: rotate(90deg); }
+    }
 
     /* Mark highlight avec pseudo-élément pour animation */
     mark.highlight {
@@ -2528,14 +2538,14 @@
   <section id="tarifs" class="relative bg-neutral-700">
 
     <!-- Pattern de transition (barres grises sur fond de la section précédente) -->
-    <div class="relative h-[21px] w-full bg-neutral-500 overflow-hidden" aria-hidden="true">
-      <div class="absolute bg-neutral-700 h-[46px] left-[137px] top-0 w-[85px]"></div>
-      <div class="absolute bg-neutral-700 h-[46px] right-[138px] top-0 w-[85px]"></div>
-      <div class="absolute bg-neutral-700 h-[46px] left-[500px] top-0 w-[63px]"></div>
-      <div class="absolute bg-neutral-700 h-[46px] left-[568px] top-0 w-[63px]"></div>
-      <div class="absolute bg-neutral-700 h-[46px] left-[795px] top-0 w-[63px]"></div>
-      <div class="absolute bg-neutral-700 h-[46px] left-[863px] top-0 w-[63px]"></div>
-      <div class="absolute bg-neutral-700 h-[46px] left-[931px] top-0 w-[63px]"></div>
+    <div class="relative h-[21px] w-full bg-neutral-700 overflow-hidden" aria-hidden="true">
+      <div class="absolute bg-neutral-500 h-[46px] left-[137px] top-0 w-[85px]"></div>
+      <div class="absolute bg-neutral-500 h-[46px] right-[138px] top-0 w-[85px]"></div>
+      <div class="absolute bg-neutral-500 h-[46px] left-[500px] top-0 w-[63px]"></div>
+      <div class="absolute bg-neutral-500 h-[46px] left-[568px] top-0 w-[63px]"></div>
+      <div class="absolute bg-neutral-500 h-[46px] left-[795px] top-0 w-[63px]"></div>
+      <div class="absolute bg-neutral-500 h-[46px] left-[863px] top-0 w-[63px]"></div>
+      <div class="absolute bg-neutral-500 h-[46px] left-[931px] top-0 w-[63px]"></div>
     </div>
 
     <!-- Contenu principal -->
@@ -2544,7 +2554,7 @@
       <!-- Pattern diagonal en background -->
       <div class="absolute bottom-0 left-0 right-0 h-[365px] overflow-hidden rounded-t-[23px]" aria-hidden="true">
         <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1441px] h-[1161px]">
-          <img src="./assets/pattern-layer.svg" alt="" class="w-full h-full">
+          <img src="./assets/pattern-tarifs.svg" alt="" class="w-full h-full">
         </div>
       </div>
 
@@ -2552,7 +2562,10 @@
       <div class="absolute bottom-0 left-0 right-0 h-[255px] bg-gradient-to-t from-neutral-700 to-transparent pointer-events-none" aria-hidden="true"></div>
 
       <!-- Bloc Titre -->
-      <div class="relative flex flex-col gap-10 items-center w-full p-4">
+      <div class="relative flex flex-col gap-10 items-center w-full p-4 lg:p-0">
+
+        <!-- Pattern de fond (maquette : pattern-dots 1024px, opacité 16 %, dégradé radial vers #0e0e0e) -->
+        <div class="hidden lg:block absolute inset-0 opacity-[0.16] pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0%, #0e0e0e 100%), url('./assets/pattern-dots.png') repeat top left / 1024px 1024px;"></div>
 
         <!-- Coins décoratifs -->
         <div class="absolute top-0 left-0 w-[12px] h-[12px]" aria-hidden="true">
@@ -2573,7 +2586,7 @@
         </div>
 
         <!-- Contenu titre -->
-        <div class="flex flex-col gap-6 items-center text-center w-full">
+        <div class="relative flex flex-col gap-6 items-center text-center w-full">
           <h2 class="font-display text-h1 leading-[1.52] text-neutral-50">
             Prêt à passer à <mark class="highlight highlight-rouge text-neutral-50 px-1.5 py-0.5 box-decoration-clone">l'action</mark> ?
           </h2>
@@ -2584,6 +2597,12 @@
           </p>
         </div>
       </div>
+
+      <!-- Cartes de prix + avantages (maquette : 990px, 24px entre cartes et avantages) -->
+      <div class="relative z-10 flex flex-col items-center gap-fluid-section lg:gap-6 w-full lg:max-w-[990px]">
+
+      <!-- Cartes de prix -->
+      <div class="flex flex-col lg:flex-row items-center justify-center gap-6 w-full">
 
       <!-- Carte de prix -->
       <div class="relative w-full max-w-[482px] md:h-[479px] z-10">
@@ -2596,22 +2615,22 @@
         <div class="relative flex flex-col gap-6 items-center p-6 md:p-8">
 
           <!-- Badge "Essentiel" -->
-          <div class="relative flex items-center justify-center">
-            <img src="./assets/badge-chevron-single.svg" alt="" class="h-6 w-[14px]">
-            <img src="./assets/badge-chevron-double.svg" alt="" class="h-6 w-5 -ml-[7px]">
-            <span class="font-body text-body-md text-neutral-50 px-2 mx-1">Essentiel</span>
-            <img src="./assets/badge-chevron-double.svg" alt="" class="h-6 w-5 rotate-180 -mr-[7px]">
-            <img src="./assets/badge-chevron-single.svg" alt="" class="h-6 w-[14px] rotate-180">
+          <div class="relative flex items-start">
+            <img src="./assets/badge-slash-gris-sm.svg" alt="" class="h-6 w-[14px] -mr-[7px]">
+            <img src="./assets/badge-slash-gris-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
+            <img src="./assets/badge-fond-gris.svg" alt="" class="h-6 w-[110px] -mr-[7px]">
+            <img src="./assets/badge-slash-gris-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
+            <img src="./assets/badge-slash-gris-sm.svg" alt="" class="h-6 w-[14px]">
+            <span class="absolute inset-0 flex items-center justify-center font-body text-body-md lg:text-base text-neutral-50">Essentiel</span>
           </div>
 
           <!-- Prix -->
           <p class="text-center">
-            <span class="font-display text-[45px] leading-[1.4] text-neutral-50">2 500</span>
-            <span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+            <span class="font-display text-[45px] lg:text-h2 leading-[1.4] lg:leading-[63px] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
           </p>
 
           <!-- Description -->
-          <p class="font-body text-body-md leading-[1.5] text-neutral-200 text-center">
+          <p class="font-body text-body-md lg:text-base leading-[1.5] text-neutral-200 text-center">
             Pour les entreprises réalisant<br>
             1M€ à 3M€ de CA
           </p>
@@ -2621,12 +2640,12 @@
             <span class="absolute inset-0 bg-neutral-400"></span>
             <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
               <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
-              Réservez un appel gratuit
+              RÉSERVEZ UN APPEL GRATUIT
             </span>
           </a>
 
           <!-- Liste des inclusions -->
-          <div class="flex flex-col gap-2 w-full mt-2">
+          <div class="flex flex-col gap-2 w-full mt-2 lg:mt-0">
             <p class="font-mono text-body-sm text-neutral-200 text-center">INCLUS</p>
 
             <div class="flex items-center gap-2">
@@ -2652,14 +2671,77 @@
         </div>
       </div>
 
+        <!-- Carte de prix 2 (maquette 2038:1700 : mise en avant, fond #161616, biseau en haut à droite, badge orange) -->
+        <div class="relative w-full max-w-[482px] md:h-[479px]">
+          <div class="absolute inset-0 -scale-x-100">
+            <img src="./assets/pricing-card-fill.svg" alt="" class="w-full h-full">
+          </div>
+
+          <div class="relative flex flex-col gap-6 items-center p-6 md:p-8">
+
+            <!-- Badge "Essentiel" -->
+            <div class="relative flex items-start">
+              <img src="./assets/badge-slash-rouge-sm.svg" alt="" class="h-6 w-[14px] -mr-[7px]">
+              <img src="./assets/badge-slash-rouge-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
+              <img src="./assets/badge-fond-rouge.svg" alt="" class="h-6 w-[110px] -mr-[7px]">
+              <img src="./assets/badge-slash-rouge-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
+              <img src="./assets/badge-slash-rouge-sm.svg" alt="" class="h-6 w-[14px]">
+              <span class="absolute inset-0 flex items-center justify-center font-body text-body-md lg:text-base text-neutral-50">Essentiel</span>
+            </div>
+
+            <!-- Prix -->
+            <p class="text-center">
+              <span class="font-display text-[45px] lg:text-h2 leading-[1.4] lg:leading-[63px] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+            </p>
+
+            <!-- Description -->
+            <p class="font-body text-body-md lg:text-base leading-[1.5] text-neutral-200 text-center">
+              Pour les entreprises réalisant<br>
+              1M€ à 3M€ de CA
+            </p>
+
+            <!-- CTA Button -->
+            <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+              <span class="absolute inset-0 bg-neutral-400"></span>
+              <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+                <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+                RÉSERVEZ UN APPEL GRATUIT
+              </span>
+            </a>
+
+            <!-- Liste des inclusions -->
+            <div class="flex flex-col gap-2 w-full mt-2 lg:mt-0">
+              <p class="font-mono text-body-sm text-neutral-200 text-center">INCLUS</p>
+              <div class="flex items-center gap-2">
+                <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
+                <span class="font-body text-body-sm text-neutral-50">Duis aute irure dolor in reprehenderit in</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
+                <span class="font-body text-body-sm text-neutral-50">Duis aute irure dolor in reprehenderit in</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
+                <span class="font-body text-body-sm text-neutral-50">Duis aute irure dolor in reprehenderit in</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
+                <span class="font-body text-body-sm text-neutral-50">Duis aute irure dolor in reprehenderit in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /Cartes de prix -->
+
       <!-- Features row -->
       <div class="flex flex-wrap justify-center gap-6 w-full max-w-[990px] z-10">
 
         <!-- Feature 1 -->
         <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
-            <div class="absolute top-[3px] left-[3px] w-[10px] h-[10px] border border-neutral-400"></div>
-            <div class="absolute top-[10px] left-[10px] w-5 h-5 flex items-center justify-center text-neutral-50">
+            <div class="absolute top-0 left-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(0_0,100%_0,0_100%)]"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M10.833 2.5C7.612 2.5 4.917 4.908 4.325 8.125H2.5V9.792H4.167V10.208H2.5V11.875H4.325C4.917 15.092 7.612 17.5 10.833 17.5C12.658 17.5 14.3 16.742 15.483 15.508L14.292 14.333C13.4 15.267 12.183 15.833 10.833 15.833C8.567 15.833 6.667 14.142 6.058 11.875H11.667V10.208H5.833V9.792H11.667V8.125H6.058C6.667 5.858 8.567 4.167 10.833 4.167C12.183 4.167 13.4 4.733 14.292 5.667L15.483 4.492C14.3 3.258 12.658 2.5 10.833 2.5Z" fill="currentColor"/>
               </svg>
@@ -2674,8 +2756,8 @@
         <!-- Feature 2 -->
         <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
-            <div class="absolute top-[3px] left-[3px] w-[10px] h-[10px] border border-neutral-400"></div>
-            <div class="absolute top-[10px] left-[10px] w-5 h-5 flex items-center justify-center text-neutral-50">
+            <div class="absolute top-0 left-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(0_0,100%_0,0_100%)]"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M10 2.5L2.5 6.25V9.375C2.5 13.906 5.65 18.156 10 19.375C14.35 18.156 17.5 13.906 17.5 9.375V6.25L10 2.5ZM15.833 9.375C15.833 13.056 13.383 16.481 10 17.656C6.617 16.481 4.167 13.056 4.167 9.375V7.231L10 4.319L15.833 7.231V9.375Z" fill="currentColor"/>
               </svg>
@@ -2690,8 +2772,8 @@
         <!-- Feature 3 -->
         <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
-            <div class="absolute top-[3px] left-[3px] w-[10px] h-[10px] border border-neutral-400"></div>
-            <div class="absolute top-[10px] left-[10px] w-5 h-5 flex items-center justify-center text-neutral-50">
+            <div class="absolute top-0 left-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(0_0,100%_0,0_100%)]"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M15.833 7.5H14.167V5.833C14.167 3.533 12.3 1.667 10 1.667C7.7 1.667 5.833 3.533 5.833 5.833V7.5H4.167C3.25 7.5 2.5 8.25 2.5 9.167V16.667C2.5 17.583 3.25 18.333 4.167 18.333H15.833C16.75 18.333 17.5 17.583 17.5 16.667V9.167C17.5 8.25 16.75 7.5 15.833 7.5ZM10 14.167C9.083 14.167 8.333 13.417 8.333 12.5C8.333 11.583 9.083 10.833 10 10.833C10.917 10.833 11.667 11.583 11.667 12.5C11.667 13.417 10.917 14.167 10 14.167ZM12.583 7.5H7.417V5.833C7.417 4.408 8.575 3.25 10 3.25C11.425 3.25 12.583 4.408 12.583 5.833V7.5Z" fill="currentColor"/>
               </svg>
@@ -2706,8 +2788,8 @@
         <!-- Feature 4 -->
         <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
-            <div class="absolute top-[3px] left-[3px] w-[10px] h-[10px] border border-neutral-400"></div>
-            <div class="absolute top-[10px] left-[10px] w-5 h-5 flex items-center justify-center text-neutral-50">
+            <div class="absolute top-0 left-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(0_0,100%_0,0_100%)]"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M10 1.667C5.4 1.667 1.667 5.4 1.667 10C1.667 14.6 5.4 18.333 10 18.333C14.6 18.333 18.333 14.6 18.333 10C18.333 5.4 14.6 1.667 10 1.667ZM8.333 14.167L4.167 10L5.342 8.825L8.333 11.808L14.658 5.483L15.833 6.667L8.333 14.167Z" fill="currentColor"/>
               </svg>
@@ -2721,65 +2803,68 @@
 
       </div>
 
+      </div><!-- /Cartes de prix + avantages -->
+
     </div>
   </section>
 
   <!-- Section FAQ -->
-  <section id="faq" class="bg-neutral-100 py-fluid-section">
-    <div class="max-w-[1200px] mx-auto px-6">
+  <section id="faq" class="bg-neutral-100 lg:bg-neutral-50 py-fluid-section">
+    <div class="max-w-[1200px] lg:max-w-[1240px] mx-auto px-6">
 
       <!-- Bloc Titre -->
-      <div class="flex flex-col gap-6 items-center text-center mb-10 md:mb-16">
+      <div class="relative flex flex-col gap-6 lg:gap-10 items-center text-center mb-10 md:mb-16 lg:mb-20">
+        <!-- Pattern de fond (maquette : pattern-comment 1024px, opacité 32 %, dégradé radial vers le blanc) -->
+        <div class="hidden lg:block absolute inset-0 opacity-[0.32] pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0%, #fff 100%), url('./assets/pattern-comment.png') repeat top left / 1024px 1024px;"></div>
         <!-- Petit titre -->
-        <div class="flex gap-1 items-center">
+        <div class="relative flex gap-1 items-center">
           <div class="w-[24px] h-[24px] flex items-center justify-center">
             <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
           </div>
           <p class="font-mono text-body-sm leading-[1.5] text-neutral-200">QUESTIONS FRÉQUENTES</p>
         </div>
         <!-- Titre principal -->
-        <h2 class="font-display text-h1 leading-[1.52] text-neutral-700">
+        <h2 class="relative font-display text-h1 leading-[1.52] text-neutral-700">
           Vous avez des questions ?<br>
           J'ai des <mark class="highlight highlight-violet text-neutral-700 px-1.5 py-0.5 box-decoration-clone">réponses.</mark>
         </h2>
       </div>
 
       <!-- Contenu : Carte + FAQ -->
-      <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center lg:items-start">
+      <div class="flex flex-col lg:flex-row gap-8 lg:gap-14 items-center lg:items-start">
 
         <!-- Carte Fondateur -->
-        <div class="relative w-full max-w-[381px] aspect-[381/445] shrink-0" style="-webkit-mask: url('./assets/card-florian-shape.svg') no-repeat center / contain; mask: url('./assets/card-florian-shape.svg') no-repeat center / contain;">
+        <div class="relative w-full max-w-[381px] aspect-[381/445] shrink-0 overflow-hidden" style="-webkit-mask: url('./assets/card-florian-shape-figma.svg') no-repeat center / contain; mask: url('./assets/card-florian-shape-figma.svg') no-repeat center / contain;">
 
           <!-- Fond noir -->
           <div class="absolute inset-0 bg-neutral-600"></div>
 
-          <!-- Carrés décoratifs en bas - pattern masqué -->
-          <div class="absolute bottom-0 left-0 grid grid-cols-5" aria-hidden="true" style="gap: 0;">
-            <!-- Row 1 (top of grid, visually higher) -->
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400 bg-primary-violet"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <!-- Row 2 -->
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400 bg-primary-marine"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <!-- Row 3 -->
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400 bg-primary-bleu"></div>
-            <div class="w-10 h-10 border border-neutral-400 bg-primary-vert"></div>
-            <!-- Row 4 (bottom visible row) -->
-            <div class="w-10 h-10 border border-neutral-400 bg-primary-rouge"></div>
-            <div class="w-10 h-10 border border-neutral-400 bg-primary-bleu"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
-            <div class="w-10 h-10 border border-neutral-400 bg-primary-vert"></div>
-            <div class="w-10 h-10 border border-neutral-400"></div>
+          <!-- Pixels décoratifs (maquette 2038:1722 : cases de 40px en escalier, 260px → bas de carte, masquées par la forme) -->
+          <div class="absolute left-0 bottom-0 w-[400px] h-[185px]" aria-hidden="true">
+            <div class="absolute left-[80px] top-[0px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[120px] top-[0px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[0px] top-[40px] w-10 h-10 border-[0.5px] border-neutral-400 bg-primary-rouge"></div>
+            <div class="absolute left-[40px] top-[40px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[80px] top-[40px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[160px] top-[40px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[200px] top-[40px] w-10 h-10 border-[0.5px] border-neutral-400 bg-primary-vert"></div>
+            <div class="absolute left-[40px] top-[80px] w-10 h-10 border-[0.5px] border-neutral-400 bg-primary-bleu"></div>
+            <div class="absolute left-[80px] top-[80px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[200px] top-[80px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[240px] top-[80px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[360px] top-[80px] w-10 h-10 border-[0.5px] border-neutral-400 bg-primary-rouge"></div>
+            <div class="absolute left-[80px] top-[120px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[120px] top-[120px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[200px] top-[120px] w-10 h-10 border-[0.5px] border-neutral-400 bg-primary-violet"></div>
+            <div class="absolute left-[280px] top-[120px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[320px] top-[120px] w-10 h-10 border-[0.5px] border-neutral-400 bg-primary-vert"></div>
+            <div class="absolute left-[40px] top-[160px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[80px] top-[160px] w-10 h-10 border-[0.5px] border-neutral-400 bg-primary-marine"></div>
+            <div class="absolute left-[200px] top-[160px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
+            <div class="absolute left-[320px] top-[160px] w-10 h-10 border-[0.5px] border-neutral-400"></div>
           </div>
+          <!-- Fondu au-dessus des pixels (maquette 2038:1821 : #111 → transparent sur 92px) -->
+          <div class="absolute left-0 right-0 bottom-[145px] h-[92px] pointer-events-none" aria-hidden="true" style="background: linear-gradient(180deg, #111111 0%, rgba(17,17,17,0.92) 35%, rgba(17,17,17,0.527) 80.5%, rgba(17,17,17,0) 100%);"></div>
 
           <!-- Contenu centré -->
           <div class="absolute inset-0 z-10 flex flex-col items-center justify-start md:justify-center p-12 pt-10 md:pt-12 gap-6 md:gap-8">
@@ -2805,112 +2890,110 @@
 
           <!-- Logo triangle en haut à gauche -->
           <div class="absolute top-6 left-6 z-10">
-            <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
-              <path d="M0 0H25L0 25V0Z" fill="#F64710"/>
-            </svg>
+            <img src="./assets/triangle-rouge.svg" alt="" class="w-[25px] h-[25px] rotate-180">
           </div>
 
         </div>
 
         <!-- Liste FAQ -->
-        <div class="w-full lg:w-auto flex-1 flex flex-col gap-4">
+        <div class="w-full lg:w-auto flex-1 flex flex-col gap-4 lg:gap-2">
           <!-- Question 1 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Quel est votre rôle dans un projet ?</span>
-              <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
               </span>
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
-                  <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
             </div>
           </details>
 
           <!-- Question 2 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white" open>
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]" open>
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Travaillez-vous uniquement avec WordPress ?</span>
-              <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
               </span>
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
-                  <p class="font-body text-body-sm text-neutral-200">Non. Historiquement WordPress est ma spécialité, notamment avec Gutenberg et le Full Site Editing. Cependant, je suis également à l'aise avec d'autres frameworks comme React.js, Next.js ou Symfony.</p>
+                <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Non. Historiquement WordPress est ma spécialité, notamment avec Gutenberg et le Full Site Editing. Cependant, je suis également à l'aise avec d'autres frameworks comme React.js, Next.js ou Symfony.</p>
                 </div>
               </div>
             </div>
           </details>
 
           <!-- Question 3 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Proposez-vous un accompagnement sur le long terme ?</span>
-              <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
               </span>
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
-                  <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
             </div>
           </details>
 
           <!-- Question 4 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Quels types d'entreprises accompagnez-vous ?</span>
-              <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
               </span>
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
-                  <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
             </div>
           </details>
 
           <!-- Question 5 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Que faites-vous si les projets sont déjà en cours ?</span>
-              <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
               </span>
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
-                  <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
             </div>
           </details>
 
           <!-- Question 6 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">How can I get started with Duodeal?</span>
-              <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
               </span>
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
-                  <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
             </div>
