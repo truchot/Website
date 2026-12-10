@@ -3368,39 +3368,56 @@
   <script>
     (function() {
       const grid = document.getElementById('testimonials-grid');
-      if (!grid) return;
+      if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      const cols = grid.querySelectorAll('.testimonial-col-up, .testimonial-col-down');
-      const baseSpeed = 40; // secondes (vitesse idle)
-      const acceleratedSpeed = 15; // secondes (vitesse pendant le scroll)
+      // Les colonnes avancent en continu (un tour en 40 s, en 15 s pendant qu'on scrolle) ; la vitesse change
+      // en douceur. Avant, on changeait la durée de l'animation CSS, ce qui la faisait sauter (jusqu'à 300 px)
+      // à chaque début et fin de scroll.
+      const BASE = 40, FAST = 15; // secondes pour un tour
+      const cols = Array.from(grid.querySelectorAll('.testimonial-col-up, .testimonial-col-down'), (el) => {
+        el.style.animation = 'none';
+        const col = { el, up: el.classList.contains('testimonial-col-up'), pos: 0, loop: 0, hover: false };
+        el.addEventListener('mouseenter', () => { col.hover = true; });
+        el.addEventListener('mouseleave', () => { col.hover = false; });
+        return col;
+      });
 
-      let isScrolling = false;
-      let scrollTimeout;
-
-      function setSpeed(fast) {
-        const duration = fast ? acceleratedSpeed : baseSpeed;
-        cols.forEach(col => {
-          col.style.setProperty('--scroll-duration', duration + 's');
+      // Longueur d'un tour = écart entre la 1re carte et sa copie (moitié de la colonne, espace compris)
+      function measure() {
+        cols.forEach((col) => {
+          const cards = col.el.children;
+          const half = cards.length / 2;
+          col.loop = cards[half] ? cards[half].offsetTop - cards[0].offsetTop : 0;
         });
       }
 
-      function onScroll() {
-        // Accélérer pendant le scroll (quelle que soit la direction)
-        if (!isScrolling) {
-          isScrolling = true;
-          setSpeed(true);
-        }
-
-        // Reset après 150ms sans scroll
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          isScrolling = false;
-          setSpeed(false);
-        }, 150);
+      let rate = 1 / BASE, lastScroll = -1e4, last = 0, visible = false, running = false;
+      function frame(t) {
+        const dt = Math.min(0.05, (t - last) / 1000);
+        last = t;
+        const target = t - lastScroll < 150 ? 1 / FAST : 1 / BASE;
+        rate += (target - rate) * Math.min(1, dt * 4); // ~0,25 s pour changer de vitesse
+        cols.forEach((col) => {
+          if (!col.loop) return;
+          col.speed = (col.speed ?? 1) + ((col.hover ? 0 : 1) - (col.speed ?? 1)) * Math.min(1, dt * 6);
+          col.pos = (col.pos + rate * col.loop * col.speed * dt) % col.loop;
+          const y = col.up ? -col.pos : col.pos - col.loop;
+          col.el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        });
+        if (visible) requestAnimationFrame(frame); else running = false;
+      }
+      function start() {
+        if (running || !visible) return;
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
       }
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      setSpeed(false); // Vitesse idle au départ
+      measure();
+      window.addEventListener('load', measure);
+      window.addEventListener('resize', measure);
+      window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; start(); }).observe(grid);
     })();
   </script>
 
