@@ -2023,8 +2023,8 @@
         </h2>
       </div>
 
-      <!-- Pile de cartes Use Case (sticky au scroll en desktop) -->
-      <div class="flex flex-col items-center gap-6 w-full">
+      <!-- Pile de cartes Use Case (sticky au scroll en desktop, cartes recouvertes réduites : voir « Uses Cases Stack Script ») -->
+      <div id="usecase-stack" class="flex flex-col items-center gap-6 w-full">
 
       <!-- Carte Use Case -->
       <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-24">
@@ -3136,6 +3136,50 @@
       mq.addEventListener('change', apply);
       window.addEventListener('resize', () => { if (mq.matches) measure(); });
       window.addEventListener('load', () => { if (mq.matches) measure(); });
+      apply();
+    })();
+  </script>
+
+  <!-- Uses Cases Stack Script -->
+  <script>
+    (function() {
+      // Desktop (post-it « Cards qui se stick au scroll », réf. scriptrunner.ai) : les cartes s'empilent
+      // et celles qui sont recouvertes rétrécissent légèrement, pour laisser deviner la pile.
+      const stack = document.getElementById('usecase-stack');
+      const cards = [...stack.children];
+      const mq = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+      const SHRINK = 0.04; // réduction par carte posée au-dessus
+      let ticking = false;
+
+      function update() {
+        ticking = false;
+        // Hauteurs hors transformation, origine en haut : le haut des cartes ne bouge pas quand elles rétrécissent
+        const tops = cards.map((c) => c.getBoundingClientRect().top);
+        const coverage = cards.map((c, k) => k === 0 ? 0
+          : Math.min(1, Math.max(0, (tops[k - 1] + cards[k - 1].offsetHeight - tops[k]) / cards[k - 1].offsetHeight)));
+        cards.forEach((card, i) => {
+          let depth = 0;
+          for (let k = i + 1; k < cards.length; k++) depth += coverage[k];
+          card.style.transform = depth ? `scale(${1 - SHRINK * depth})` : '';
+        });
+      }
+
+      function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }
+
+      function apply() {
+        if (mq.matches) {
+          cards.forEach((c) => { c.style.transformOrigin = '50% 0'; });
+          window.addEventListener('scroll', onScroll, { passive: true });
+          update();
+        } else {
+          window.removeEventListener('scroll', onScroll);
+          cards.forEach((c) => { c.style.transform = ''; c.style.transformOrigin = ''; });
+        }
+      }
+
+      mq.addEventListener('change', apply);
       apply();
     })();
   </script>
