@@ -43,6 +43,7 @@
             display: ['Boldonse', 'system-ui', 'sans-serif'],
             body: ['Geist', 'system-ui', 'sans-serif'],
             mono: ['"Geist Mono"', 'monospace'],
+            price: ['"Open Sauce One"', 'system-ui', 'sans-serif'], // chiffres des prix (maquette : Open Sauce One Black)
           },
           fontSize: {
             // Fluid typography 375px -> 1440px (ajusté aux valeurs utilisées)
@@ -54,7 +55,7 @@
             'h5': ['clamp(1.0625rem, 1rem + 0.28vw, 1.25rem)', { lineHeight: '1.4' }], // 17 -> 20
             'h6': ['clamp(1rem, 0.96rem + 0.19vw, 1.125rem)', { lineHeight: '1.5' }], // 16 -> 18
             'body-lg': ['clamp(0.875rem, 0.5rem + 1vw, 1.125rem)', { lineHeight: '1.4' }], // 14 -> 18
-            'body-md': ['clamp(0.875rem, 0.5rem + 0.8vw, 1.125rem)', { lineHeight: '1.5' }], // 14 -> 18
+            'body-md': ['clamp(0.875rem, 0.5rem + 0.8vw, 1rem)', { lineHeight: '1.5' }], // 14 -> 16 (style « Body Medium » desktop de la maquette)
             'body-sm': ['0.875rem', { lineHeight: '1.5' }], // 14px fixe
           },
           spacing: {
@@ -110,6 +111,15 @@
       font-family: 'Geist Mono';
       src: url('./fonts/Geist_Mono/static/GeistMono-SemiBold.ttf') format('truetype');
       font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Police Open Sauce One Black pour les montants des tarifs (sous-ensemble latin, fontsource) */
+    @font-face {
+      font-family: 'Open Sauce One';
+      src: url('./fonts/OpenSauceOne/OpenSauceOne-Black-latin.woff2') format('woff2');
+      font-weight: 900;
       font-style: normal;
       font-display: swap;
     }
@@ -172,6 +182,19 @@
       gap: 24px;
       padding: 48px;
       z-index: 1;
+    }
+
+    /* Desktop (maquette) : cartes de 446px minimum, auteur calé en bas, 40px entre le texte et l'auteur */
+    @media (min-width: 1024px) {
+      .testimonial-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 446px;
+      }
+      .testimonial-card-content {
+        flex: 1;
+        gap: 40px;
+      }
     }
 
     /* Animation défilement témoignages */
@@ -1575,7 +1598,7 @@
           Démarrer en moins de <mark class="highlight highlight-violet text-neutral-50 px-1.5 py-0.5 box-decoration-clone">5 minutes</mark>
         </h2>
         <!-- Sous-titre copié de « Réalisations » dans la maquette : à confirmer -->
-        <p class="font-body text-h5 leading-[1.2] text-neutral-200">Des agences ambitieuses, des startups un peu barjots, des boîtes qui veulent envoyer du lourd en arrêtant la bricole.</p>
+        <p class="font-body text-h5 leading-[1.2] text-neutral-200 px-6 text-balance">Des agences ambitieuses, des startups un peu barjots, des boîtes qui veulent envoyer du lourd en arrêtant la bricole.</p>
       </div>
     </div>
   </section>
@@ -2270,7 +2293,7 @@
               <!-- Carte 1.1 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2327,7 +2350,7 @@
               <!-- Duplication complète pour boucle infinie -->
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2358,7 +2381,7 @@
               <!-- Carte 2.1 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2415,7 +2438,7 @@
               <!-- Duplication complète -->
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2446,7 +2469,7 @@
               <!-- Carte 3.1 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2465,7 +2488,7 @@
               <!-- Carte 3.2 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2484,7 +2507,7 @@
               <!-- Carte 3.3 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
@@ -2503,7 +2526,7 @@
               <!-- Duplication complète -->
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2511,7 +2534,7 @@
               </article>
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2519,7 +2542,7 @@
               </article>
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum.</p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
@@ -2621,16 +2644,16 @@
             <img src="./assets/badge-fond-gris.svg" alt="" class="h-6 w-[110px] -mr-[7px]">
             <img src="./assets/badge-slash-gris-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
             <img src="./assets/badge-slash-gris-sm.svg" alt="" class="h-6 w-[14px]">
-            <span class="absolute inset-0 flex items-center justify-center font-body text-body-md lg:text-base text-neutral-50">Essentiel</span>
+            <span class="absolute inset-0 flex items-center justify-center font-body text-body-md text-neutral-50">Essentiel</span>
           </div>
 
           <!-- Prix -->
           <p class="text-center">
-            <span class="font-display text-[45px] lg:text-h2 leading-[1.4] lg:leading-[63px] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+            <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
           </p>
 
           <!-- Description -->
-          <p class="font-body text-body-md lg:text-base leading-[1.5] text-neutral-200 text-center">
+          <p class="font-body text-body-md leading-[1.5] text-neutral-200 text-center">
             Pour les entreprises réalisant<br>
             1M€ à 3M€ de CA
           </p>
@@ -2686,16 +2709,16 @@
               <img src="./assets/badge-fond-rouge.svg" alt="" class="h-6 w-[110px] -mr-[7px]">
               <img src="./assets/badge-slash-rouge-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
               <img src="./assets/badge-slash-rouge-sm.svg" alt="" class="h-6 w-[14px]">
-              <span class="absolute inset-0 flex items-center justify-center font-body text-body-md lg:text-base text-neutral-50">Essentiel</span>
+              <span class="absolute inset-0 flex items-center justify-center font-body text-body-md text-neutral-50">Essentiel</span>
             </div>
 
             <!-- Prix -->
             <p class="text-center">
-              <span class="font-display text-[45px] lg:text-h2 leading-[1.4] lg:leading-[63px] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+              <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
             </p>
 
             <!-- Description -->
-            <p class="font-body text-body-md lg:text-base leading-[1.5] text-neutral-200 text-center">
+            <p class="font-body text-body-md leading-[1.5] text-neutral-200 text-center">
               Pour les entreprises réalisant<br>
               1M€ à 3M€ de CA
             </p>
@@ -2898,8 +2921,8 @@
         <!-- Liste FAQ -->
         <div class="w-full lg:w-auto flex-1 flex flex-col gap-4 lg:gap-2">
           <!-- Question 1 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[20px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pt-[23px] lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Quel est votre rôle dans un projet ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
@@ -2915,8 +2938,8 @@
           </details>
 
           <!-- Question 2 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]" open>
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[20px]" open>
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pt-[23px] lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Travaillez-vous uniquement avec WordPress ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
@@ -2932,8 +2955,8 @@
           </details>
 
           <!-- Question 3 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[20px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pt-[23px] lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Proposez-vous un accompagnement sur le long terme ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
@@ -2949,8 +2972,8 @@
           </details>
 
           <!-- Question 4 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[20px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pt-[23px] lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Quels types d'entreprises accompagnez-vous ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
@@ -2966,8 +2989,8 @@
           </details>
 
           <!-- Question 5 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[20px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pt-[23px] lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Que faites-vous si les projets sont déjà en cours ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
@@ -2983,8 +3006,8 @@
           </details>
 
           <!-- Question 6 -->
-          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[21px]">
-            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pb-[3px] cursor-pointer list-none">
+          <details class="faq-item border border-neutral-100 rounded-2xl bg-white lg:pb-[20px]">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 lg:pt-[23px] lg:pb-[3px] cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">How can I get started with Duodeal?</span>
               <span class="faq-icon shrink-0 w-6 h-6 lg:w-10 lg:h-10 lg:rounded-full lg:bg-neutral-100 flex items-center justify-center text-neutral-300 lg:text-neutral-700">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="lg:[stroke-width:1.2]"><path d="M5 12H19"/><path class="faq-icon-v" d="M12 5V19"/></svg>
@@ -3361,7 +3384,7 @@
             <h2 class="font-display text-display text-neutral-50">Fais passer le mot</h2>
             <p class="font-display text-h3 text-neutral-50">(et touche ta part du gâteau)</p>
           </div>
-          <p class="font-body text-body-md lg:text-base text-neutral-200 max-w-[566px]">T'as un pote, un client, ou une boîte qui galère avec leurs projets web ou qui cherche à passer un cap ? Fais les passer par moi ! Pour chaque affaire que tu me présentes, je te file 15% de commission. Tu m'apportes du business, je te remercie comme il se doit. Basique, simple, carré, efficace.</p>
+          <p class="font-body text-body-md text-neutral-200 max-w-[566px]">T'as un pote, un client, ou une boîte qui galère avec leurs projets web ou qui cherche à passer un cap ? Fais les passer par moi ! Pour chaque affaire que tu me présentes, je te file 15% de commission. Tu m'apportes du business, je te remercie comme il se doit. Basique, simple, carré, efficace.</p>
         </div>
         <div class="flex flex-col gap-4">
           <!-- Bouton avec coins coupés via clip-path -->
@@ -3387,7 +3410,7 @@
       <div class="flex flex-col gap-3 lg:flex-1 lg:min-w-0">
         <p class="font-mono text-body-sm text-neutral-300">TOUJOURS CURIEUX.SE ?</p>
         <div class="flex flex-col gap-2">
-          <p class="font-body text-body-md lg:text-base text-neutral-50">Je suis aussi derrière des projets comme :</p>
+          <p class="font-body text-body-md text-neutral-50">Je suis aussi derrière des projets comme :</p>
           <ul class="flex flex-col gap-0.5 font-mono text-body-sm text-neutral-200">
             <li class="flex items-center gap-0.5">
               <span class="flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 bg-primary-rouge"></span></span>
@@ -3410,7 +3433,7 @@
       </div>
       <div class="flex flex-col gap-3 lg:flex-1 lg:min-w-0">
         <p class="font-mono text-body-sm text-neutral-300">T'HÉSITES ENCORE ?</p>
-        <p class="font-body text-body-md lg:text-base text-neutral-50">Viens, on en discute.<br>On est là pour se mettre en mouvement, pas pour perdre notre temps.</p>
+        <p class="font-body text-body-md text-neutral-50">Viens, on en discute.<br>On est là pour se mettre en mouvement, pas pour perdre notre temps.</p>
       </div>
     </div>
 
