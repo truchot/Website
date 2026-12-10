@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Florian Truchot - Directeur Technique à temps partagé</title>
+  <meta name="description" content="Ton équipe tech à la demande, sans recruter. Un abonnement mensuel, des demandes illimitées, une visibilité totale sur l'avancement. Tu te concentres sur ton business, je gère la technique.">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph (partage sur les réseaux) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Florian Truchot - Directeur Technique à temps partagé">
+  <meta property="og:description" content="Ton équipe tech à la demande, sans recruter. Un abonnement mensuel, des demandes illimitées, une visibilité totale sur l'avancement.">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -71,6 +80,15 @@
       font-display: swap;
     }
 
+    /* Police Geist (variable) pour le texte courant */
+    @font-face {
+      font-family: 'Geist';
+      src: url('./fonts/Geist/GeistVF.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* Police Geist Mono pour les boutons et menu */
     @font-face {
       font-family: 'Geist Mono';
@@ -95,6 +113,10 @@
       font-style: normal;
       font-display: swap;
     }
+
+    /* Masquer la barre de défilement (slider) */
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
 
     /* Marquee animations */
     @keyframes marquee-left {
@@ -192,8 +214,20 @@
     /* Mark highlight avec pseudo-élément pour animation */
     mark.highlight {
       position: relative;
+      /* inline-block : le fond suit la hauteur de ligne du titre,
+         sans déborder sur les lignes voisines (métriques hautes de Boldonse) */
+      display: inline-block;
+      margin-block: -0.125rem; /* compense le py-0.5 : hauteur de ligne inchangée */
       background: transparent;
       z-index: 1;
+    }
+    /* Très petits écrans : césure si un mot surligné dépasse l'écran ("quotidiennement") */
+    @media (max-width: 359px) {
+      mark.highlight {
+        max-width: 100%;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+      }
     }
     mark.highlight::before {
       content: '';
@@ -218,7 +252,7 @@
 <body class="bg-neutral-700 text-neutral-50 antialiased overflow-x-hidden">
 
   <!-- Hero Section avec Cartouche -->
-  <section class="relative px-6 pt-6 pb-24">
+  <section class="relative px-4 pt-4 pb-16 md:px-6 md:pt-6 md:pb-24">
 
     <!-- Cartouche principal -->
     <div class="relative overflow-hidden">
@@ -277,12 +311,12 @@
         <div class="hidden md:block absolute left-[19%] top-0 bottom-0 w-px bg-neutral-400 pointer-events-none"></div>
 
         <!-- Ligne décorative en bas à droite - alignée avec le padding du header (25px) -->
-        <svg class="absolute bottom-[25px] right-[25px] pointer-events-none" width="1015" height="190" viewBox="0 0 1014.85 189.858" fill="none">
+        <svg class="hidden lg:block absolute bottom-[25px] right-[25px] pointer-events-none" width="1015" height="190" viewBox="0 0 1014.85 189.858" fill="none">
           <path d="M1014.5 0.357236L821.5 189.357L81.5 188.357L47 153.857H0" class="stroke-neutral-400"/>
         </svg>
 
         <!-- Graphique barres colorées - SVG exporté depuis Figma -->
-        <svg class="absolute bottom-[60px] right-[100px] pointer-events-none" width="173" height="527" viewBox="0 0 173 527" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="hidden xl:block absolute bottom-[60px] right-[100px] pointer-events-none" width="173" height="527" viewBox="0 0 173 527" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0.853546 312H20.8535V506L0.853546 526V312Z" fill="url(#paint0_linear_1798_228)"/>
           <path d="M40.8535 194H60.8535V466L40.8535 486V194Z" fill="url(#paint1_linear_1798_228)"/>
           <path d="M81.8535 105H101.854V425L81.8535 445V105Z" fill="url(#paint2_linear_1798_228)"/>
@@ -312,11 +346,11 @@
       </div>
 
       <!-- ========== CONTENU (Header + Hero) ========== -->
-      <div class="relative z-10 h-full flex flex-col md:ml-[19%] px-4 md:px-0">
+      <div class="relative z-10 h-full flex flex-col md:ml-[19%]">
 
         <!-- Header / Navbar -->
-        <header>
-          <nav class="flex items-center gap-10 pl-fluid-nav pr-6 py-7">
+        <header class="relative">
+          <nav class="flex items-center gap-10 pl-fluid-nav pr-4 md:pr-6 py-5 md:py-7">
 
             <!-- Logo FT -->
             <a href="/" class="shrink-0" aria-label="Florian Truchot - Accueil">
@@ -324,7 +358,7 @@
             </a>
 
             <!-- Menu principal - Centré -->
-            <ul class="flex-1 hidden md:flex items-center justify-center gap-2 font-mono text-body-sm leading-[1.5]" role="list">
+            <ul class="flex-1 hidden lg:flex items-center justify-center gap-2 font-mono text-body-sm leading-[1.5]" role="list">
               <li>
                 <a href="#realisations" class="flex items-center justify-center h-10 px-2 py-3 hover:text-neutral-200 transition-colors">
                   RÉALISATIONS
@@ -336,14 +370,14 @@
                 </a>
               </li>
               <li>
-                <a href="#pricing" class="flex items-center justify-center h-10 px-2 py-3 hover:text-neutral-200 transition-colors">
+                <a href="#tarifs" class="flex items-center justify-center h-10 px-2 py-3 hover:text-neutral-200 transition-colors">
                   PRICING
                 </a>
               </li>
             </ul>
 
             <!-- CTA Navbar - Bouton avec coins coupés via clip-path -->
-            <a href="#contact" class="hidden md:inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+            <a href="#contact" class="hidden lg:inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
               <!-- Bordure (fond) -->
               <span class="absolute inset-0 bg-neutral-400"></span>
               <!-- Contenu -->
@@ -352,11 +386,35 @@
                 TRAVAILLONS ENSEMBLE
               </span>
             </a>
+
+            <!-- Bouton menu mobile -->
+            <button type="button" id="menu-toggle" class="lg:hidden ml-auto flex items-center justify-center w-12 h-12 border border-neutral-400 hover:bg-neutral-400 transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Ouvrir le menu">
+              <svg class="menu-icon-open w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+              <svg class="menu-icon-close hidden w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+            </button>
           </nav>
+
+          <!-- Menu mobile (panneau déroulant) -->
+          <div id="mobile-menu" class="hidden lg:hidden absolute left-4 right-4 top-full z-20 border border-neutral-400 bg-neutral-700">
+            <ul class="flex flex-col font-mono text-body-sm leading-[1.5]" role="list">
+              <li><a href="#realisations" class="flex items-center h-14 px-6 border-b border-neutral-400 hover:bg-neutral-400 transition-colors">RÉALISATIONS</a></li>
+              <li><a href="#comment-ca-marche" class="flex items-center h-14 px-6 border-b border-neutral-400 hover:bg-neutral-400 transition-colors">COMMENT ÇA MARCHE ?</a></li>
+              <li><a href="#tarifs" class="flex items-center h-14 px-6 border-b border-neutral-400 hover:bg-neutral-400 transition-colors">PRICING</a></li>
+            </ul>
+            <div class="p-6">
+              <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+                <span class="absolute inset-0 bg-neutral-400"></span>
+                <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+                  <span class="w-2 h-2 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+                  TRAVAILLONS ENSEMBLE
+                </span>
+              </a>
+            </div>
+          </div>
         </header>
 
         <!-- Hero Content -->
-        <main class="relative flex flex-col gap-fluid-gap pl-fluid-nav pr-6 pt-[86px] pb-[100px]">
+        <main class="relative flex flex-col gap-fluid-gap pl-fluid-nav pr-6 pt-16 pb-12 md:pt-[86px] md:pb-[100px]">
           <!-- Ligne décorative horizontale - positionnée en haut du main -->
           <svg class="absolute top-0 right-[25px] h-[85px] w-auto pointer-events-none" viewBox="0 0 895.854 85.3536" fill="none" aria-hidden="true">
             <path d="M0 0.5H351.5L379 28H815L852 65H875.5L895.5 85" class="stroke-neutral-400"/>
@@ -389,26 +447,26 @@
           </a>
 
           <!-- Logos Clients -->
-          <div class="relative overflow-hidden h-[92px]">
+          <div class="relative overflow-hidden lg:h-[92px]">
             <!-- Gradient gauche -->
-            <div class="absolute left-0 top-0 w-[62px] h-full bg-gradient-to-r from-neutral-700 to-transparent z-10 pointer-events-none"></div>
+            <div class="hidden lg:block absolute left-0 top-0 w-[62px] h-full bg-gradient-to-r from-neutral-700 to-transparent z-10 pointer-events-none"></div>
             <!-- Gradient droite -->
-            <div class="absolute right-0 top-0 w-[62px] h-full bg-gradient-to-l from-neutral-700 to-transparent z-10 pointer-events-none"></div>
+            <div class="hidden lg:block absolute right-0 top-0 w-[62px] h-full bg-gradient-to-l from-neutral-700 to-transparent z-10 pointer-events-none"></div>
 
-            <ul class="flex items-center gap-5 h-full py-8" role="list" aria-label="Clients">
-              <li class="shrink-0 w-[138px] h-[28px] flex items-center justify-center">
+            <ul class="grid grid-cols-3 gap-x-4 gap-y-6 py-4 lg:flex lg:items-center lg:gap-5 lg:h-full lg:py-8" role="list" aria-label="Clients">
+              <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-enki.png" alt="Enki" class="max-h-full max-w-full object-contain">
               </li>
-              <li class="shrink-0 w-[138px] h-[28px] flex items-center justify-center">
+              <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-plusquepro.png" alt="Plus que pro" class="max-h-full max-w-full object-contain">
               </li>
-              <li class="shrink-0 w-[138px] h-[28px] flex items-center justify-center">
+              <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-cic.png" alt="CIC" class="max-h-full max-w-full object-contain">
               </li>
-              <li class="shrink-0 w-[138px] h-[28px] flex items-center justify-center">
+              <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-bioderma.png" alt="Bioderma" class="max-h-full max-w-full object-contain">
               </li>
-              <li class="shrink-0 w-[138px] h-[28px] flex items-center justify-center">
+              <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-wprock.png" alt="WP Rock" class="max-h-full max-w-full object-contain">
               </li>
             </ul>
@@ -420,7 +478,7 @@
   </section>
 
   <!-- Section Use Cases -->
-  <section class="relative flex flex-col gap-fluid-section items-center p-fluid-section">
+  <section id="realisations" class="relative flex flex-col gap-fluid-section items-center p-fluid-section">
 
     <!-- Bloc Titre -->
     <div class="relative flex flex-col gap-10 items-center w-full p-4">
@@ -466,12 +524,12 @@
     <!-- Slider Container -->
     <div class="relative w-full">
       <!-- Slider Track -->
-      <div id="usecase-slider" class="flex gap-6 transition-transform duration-300 ease-in-out">
+      <div id="usecase-slider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-pl-fluid-section -mx-fluid-section px-fluid-section no-scrollbar">
 
         <!-- Card 1 - WP Umbrella -->
-        <a href="/case-study/wp-umbrella.html" class="flex flex-col items-start w-[482px] shrink-0 group">
+        <a href="/case-study/wp-umbrella.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[412px] w-full p-5 overflow-hidden">
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="WP Umbrella screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -479,7 +537,7 @@
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex gap-2.5 items-center border-l border-t border-neutral-400 px-5 py-4">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">DESIGN SYSTEM</span>
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">PRODUCT</span>
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">FRONT-END</span>
@@ -506,9 +564,9 @@
         </a>
 
         <!-- Card 2 - Plus que Pro -->
-        <a href="/case-study/plus-que-pro.html" class="flex flex-col items-start w-[482px] shrink-0 group">
+        <a href="/case-study/plus-que-pro.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[412px] w-full p-5 overflow-hidden">
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Plus que Pro screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -516,7 +574,7 @@
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex gap-2.5 items-center border-l border-t border-neutral-400 px-5 py-4">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">DESIGN SYSTEM</span>
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">FULL SITE EDITING</span>
             </div>
@@ -542,9 +600,9 @@
         </a>
 
         <!-- Card 3 - Diploma Education -->
-        <a href="/case-study/diploma-education.html" class="flex flex-col items-start w-[482px] shrink-0 group">
+        <a href="/case-study/diploma-education.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[412px] w-full p-5 overflow-hidden">
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Diploma Education screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -552,7 +610,7 @@
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex gap-2.5 items-center border-l border-t border-neutral-400 px-5 py-4">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">MULTISITE</span>
             </div>
             <div class="flex items-center justify-center w-[64px] border-l border-t border-r border-neutral-400 px-2 py-4">
@@ -577,9 +635,9 @@
         </a>
 
         <!-- Card 4 - Enki -->
-        <a href="/case-study/enki.html" class="flex flex-col items-start w-[482px] shrink-0 group">
+        <a href="/case-study/enki.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[412px] w-full p-5 overflow-hidden">
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Enki screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -587,7 +645,7 @@
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex gap-2.5 items-center border-l border-t border-neutral-400 px-5 py-4">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">BRANDING</span>
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">WEB APP</span>
             </div>
@@ -613,9 +671,9 @@
         </a>
 
         <!-- Card 5 - CIC -->
-        <a href="/case-study/cic.html" class="flex flex-col items-start w-[482px] shrink-0 group">
+        <a href="/case-study/cic.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[412px] w-full p-5 overflow-hidden">
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="CIC screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -623,7 +681,7 @@
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex gap-2.5 items-center border-l border-t border-neutral-400 px-5 py-4">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">FINANCE</span>
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">UX DESIGN</span>
             </div>
@@ -649,9 +707,9 @@
         </a>
 
         <!-- Card 6 - Bioderma -->
-        <a href="/case-study/bioderma.html" class="flex flex-col items-start w-[482px] shrink-0 group">
+        <a href="/case-study/bioderma.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[412px] w-full p-5 overflow-hidden">
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
               <img src="./assets/usecase-laptop.png" alt="Bioderma screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -659,7 +717,7 @@
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
-            <div class="flex-1 flex gap-2.5 items-center border-l border-t border-neutral-400 px-5 py-4">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">E-COMMERCE</span>
               <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">COSMÉTIQUE</span>
             </div>
@@ -703,7 +761,7 @@
   </section>
 
   <!-- Section État des lieux - Titre sticky, cards scrollent par-dessus -->
-  <section id="etat-des-lieux" class="relative bg-neutral-400">
+  <section id="etat-des-lieux" class="relative bg-neutral-400 overflow-x-clip">
 
     <!-- Pattern de transition (barres grises) -->
     <div class="relative h-[21px] w-full overflow-hidden" aria-hidden="true">
@@ -773,13 +831,13 @@
       </div>
 
       <!-- Cards qui scrollent par-dessus le titre (z-index haut) -->
-      <div class="relative z-10 flex flex-col pb-[15vh] -mx-[124px] px-[24px]">
+      <div class="relative z-10 flex flex-col pb-[15vh] -mx-fluid-section px-[24px]">
 
         <!-- Espace avant Card 1 : 50vh -->
         <div class="h-[50vh]"></div>
 
         <!-- Card 1 - Organisation technique (gauche) -->
-        <div class="self-start w-[42.4%] aspect-[567/320] overflow-hidden -rotate-2 relative">
+        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden -rotate-2 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
@@ -799,7 +857,7 @@
         <div class="h-[33vh]"></div>
 
         <!-- Card 2 - Création de process (droite) -->
-        <div class="self-end w-[42.4%] aspect-[567/320] overflow-hidden rotate-3 relative">
+        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden rotate-3 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
@@ -819,7 +877,7 @@
         <div class="h-[75vh]"></div>
 
         <!-- Card 3 - Design System (gauche) -->
-        <div class="self-start w-[42.4%] aspect-[567/320] overflow-hidden rotate-2 relative">
+        <div class="self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden rotate-2 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
@@ -841,7 +899,7 @@
         <div class="h-[50vh]"></div>
 
         <!-- Card 4 - Intégration Front (droite) -->
-        <div class="self-end w-[42.4%] aspect-[567/320] overflow-hidden -rotate-3 relative">
+        <div class="self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] aspect-[567/320] overflow-hidden -rotate-3 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%]">
@@ -975,7 +1033,7 @@
       <div class="w-full lg:w-1/2 border border-neutral-700 flex flex-col">
 
         <!-- Étape 1 - Active -->
-        <div class="step-item flex flex-col lg:aspect-square opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -991,12 +1049,12 @@
           </div>
           <!-- Header étape -->
           <div class="flex items-stretch">
-            <div class="w-[91px] -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
+            <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
               <svg class="w-[32px] h-[32px]" viewBox="0 0 32 32" fill="none">
                 <path d="M14.6667 2.66667C21.2907 2.66667 26.6667 8.04267 26.6667 14.6667C26.6667 21.2907 21.2907 26.6667 14.6667 26.6667C8.04267 26.6667 2.66667 21.2907 2.66667 14.6667C2.66667 8.04267 8.04267 2.66667 14.6667 2.66667ZM14.6667 24C19.8227 24 24 19.8227 24 14.6667C24 9.50933 19.8227 5.33333 14.6667 5.33333C9.50933 5.33333 5.33333 9.50933 5.33333 14.6667C5.33333 19.8227 9.50933 24 14.6667 24ZM25.98 24.0947L29.752 27.8653L27.8653 29.752L24.0947 25.98L25.98 24.0947V24.0947Z" fill="#0E0E0E"/>
               </svg>
             </div>
-            <div class="flex-1 flex items-center gap-2.5 p-8">
+            <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">001</span>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// JUS DE CERVEAU</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
@@ -1005,14 +1063,14 @@
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-[48px] py-[48px]">
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
             <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Atelier "Découverte"</h3>
             <p class="font-body text-h6 leading-[1.42] text-neutral-200">On fait connaissance, tu me racontes tout. Je prends des notes, on rigole un peu, et je commence à cerner le chantier.</p>
           </div>
         </div>
 
         <!-- Étape 2 -->
-        <div class="step-item flex flex-col lg:aspect-square opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1028,12 +1086,12 @@
           </div>
           <!-- Header étape -->
           <div class="flex items-stretch">
-            <div class="w-[91px] -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
+            <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
               <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
                 <path d="M15.2322 5.23223L18.7678 8.76777M16.7322 3.73223C17.7085 2.75592 19.2915 2.75592 20.2678 3.73223C21.2441 4.70854 21.2441 6.29146 20.2678 7.26777L6.5 21.0356H3V17.4644L16.7322 3.73223Z" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div class="flex-1 flex items-center gap-2.5 p-8">
+            <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">002</span>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// JUS DE CERVEAU</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
@@ -1042,14 +1100,14 @@
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-12 py-12">
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
             <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Atelier "État de l'art"</h3>
             <p class="font-body text-h6 leading-[1.42] text-neutral-200">On voit ce qui tourne bien et ce qui coince. C'est le moment où tu réalises que t'as déjà de bonnes bases, mais aussi des trucs à (vraiment) améliorer.</p>
           </div>
         </div>
 
         <!-- Étape 3 -->
-        <div class="step-item flex flex-col lg:aspect-square opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1065,13 +1123,13 @@
           </div>
           <!-- Header étape -->
           <div class="flex items-stretch">
-            <div class="w-[91px] -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
+            <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
               <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
                 <path d="M3 21V17L13 7L17 11L7 21H3Z" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M14.5 4L20 9.5" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div class="flex-1 flex items-center gap-2.5 p-8">
+            <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">003</span>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// JUS DE CERVEAU</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
@@ -1080,14 +1138,14 @@
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-12 py-12">
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
             <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Atelier "Champ des possibles"</h3>
             <p class="font-body text-h6 leading-[1.42] text-neutral-200">On balance des idées pour sortir des sentiers battus. À la fin, on a une vision claire des solutions qui s'imposent.</p>
           </div>
         </div>
 
         <!-- Étape 4 -->
-        <div class="step-item flex flex-col lg:aspect-square opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1103,12 +1161,12 @@
           </div>
           <!-- Header étape -->
           <div class="flex items-stretch">
-            <div class="w-[91px] -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
+            <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
               <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
                 <path d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div class="flex-1 flex items-center gap-2.5 p-8">
+            <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">004</span>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// HUILE DE COUDE</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
@@ -1117,14 +1175,14 @@
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-12 py-12">
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
             <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Implémentation</h3>
             <p class="font-body text-h6 leading-[1.42] text-neutral-200">On implémente ce qui marche. Plus de blabla, que du concret.</p>
           </div>
         </div>
 
         <!-- Étape 5 -->
-        <div class="step-item flex flex-col lg:aspect-square opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1140,12 +1198,12 @@
           </div>
           <!-- Header étape -->
           <div class="flex items-stretch">
-            <div class="w-[91px] -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
+            <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
               <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
                 <path d="M4 4V9H4.58152M19.9381 11C19.446 7.05369 16.0796 4 12 4C8.64262 4 5.76829 6.06817 4.58152 9M4.58152 9H9M20 20V15H19.4185M19.4185 15C18.2317 17.9318 15.3574 20 12 20C7.92038 20 4.55399 16.9463 4.06189 13M19.4185 15H15" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div class="flex-1 flex items-center gap-2.5 p-8">
+            <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">005</span>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// HUILE DE COUDE</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
@@ -1154,7 +1212,7 @@
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-t border-neutral-700 px-12 py-12">
+          <div class="flex-1 flex flex-col gap-6 border-t border-neutral-700 px-6 py-8 md:px-12 md:py-12">
             <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Itération</h3>
             <p class="font-body text-h6 leading-[1.42] text-neutral-200">On mesure l'impact. Si ça marche, on ajuste. Sinon, on itère. Easy.</p>
           </div>
@@ -1220,7 +1278,7 @@
       </div>
 
       <!-- Marquee Tags -->
-      <div class="w-full overflow-hidden -mx-[124px] px-0" style="width: calc(100% + 248px);">
+      <div class="self-stretch overflow-hidden -mx-fluid-section">
 
         <!-- Ligne 1 - défile vers la gauche -->
         <div class="flex border border-neutral-700 overflow-hidden">
@@ -1730,7 +1788,7 @@
     </div>
 
     <!-- Contenu de la section (au-dessus du pattern) -->
-    <div class="relative z-10 flex flex-col gap-20 items-center px-6 pt-6 pb-32">
+    <div class="relative z-10 flex flex-col gap-12 md:gap-20 items-center px-6 pt-6 pb-20 md:pb-32">
 
       <!-- Bloc Titre avec coins décoratifs -->
       <div class="relative flex flex-col gap-10 items-center w-full p-4 max-w-5xl">
@@ -1772,7 +1830,7 @@
       </div>
 
       <!-- Carte Use Case -->
-      <div class="relative flex w-full max-w-5xl bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden">
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden">
 
         <!-- Partie gauche - Contenu -->
         <div class="flex-[2] flex flex-col min-w-0">
@@ -1780,7 +1838,7 @@
           <!-- En-tête avec labels et icône -->
           <div class="flex items-stretch">
             <!-- Labels 14px Geist Mono -->
-            <div class="flex-1 flex items-center gap-2.5 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
+            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
               <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN SYSTEM</span>
               <span class="font-mono text-body-sm leading-normal text-neutral-200">PRODUCT</span>
               <span class="font-mono text-body-sm leading-normal text-neutral-200">FRONT-END</span>
@@ -1794,7 +1852,7 @@
           </div>
 
           <!-- Témoignage 24px Geist (PAS Boldonse) -->
-          <div class="flex-1 flex flex-col gap-6 p-8">
+          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
             <p class="font-body text-h4 leading-[1.2] text-neutral-50">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
             </p>
@@ -1827,13 +1885,13 @@
         </div>
 
         <!-- Partie droite - Visuel (330px sur 990px = ~33%) -->
-        <div class="relative w-[33%] shrink-0 p-5 border-l border-t border-r border-neutral-400 rounded-tr-3xl rounded-br-3xl overflow-hidden">
+        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
           <!-- Pattern de fond (lignes diagonales) -->
-          <div class="absolute inset-0 overflow-hidden rounded-tr-3xl rounded-br-3xl" aria-hidden="true">
+          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
             <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
           </div>
           <!-- Image portrait avec fond violet -->
-          <div class="relative w-full h-full rounded-tr-2xl rounded-br-2xl overflow-hidden bg-primary-violet">
+          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-violet">
             <img src="./assets/usecase-portrait.png" alt="Ludovic André" class="w-[92%] h-[94%] object-cover ml-[4%] mt-[7%]">
           </div>
         </div>
@@ -1984,8 +2042,8 @@
             </div>
           </div>
 
-          <!-- Colonne 2 - défile vers le bas -->
-          <div class="flex-1 overflow-hidden">
+          <!-- Colonne 2 - défile vers le bas (à partir de md) -->
+          <div class="hidden md:block flex-1 overflow-hidden">
             <div class="testimonial-col-down flex flex-col gap-4">
               <!-- Carte 2.1 -->
               <article class="testimonial-card">
@@ -2072,8 +2130,8 @@
             </div>
           </div>
 
-          <!-- Colonne 3 - défile vers le haut -->
-          <div class="flex-1 overflow-hidden">
+          <!-- Colonne 3 - défile vers le haut (à partir de lg) -->
+          <div class="hidden lg:block flex-1 overflow-hidden">
             <div class="testimonial-col-up flex flex-col gap-4">
               <!-- Carte 3.1 -->
               <article class="testimonial-card">
@@ -2193,9 +2251,6 @@
       <!-- Gradient overlay -->
       <div class="absolute bottom-0 left-0 right-0 h-[255px] bg-gradient-to-t from-neutral-700 to-transparent pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Background titre rouge -->
-      <div class="absolute bg-primary-rouge h-[58px] w-[219px] top-[128px] left-1/2 translate-x-[60px]" aria-hidden="true"></div>
-
       <!-- Bloc Titre -->
       <div class="relative flex flex-col gap-10 items-center w-full p-4">
 
@@ -2231,14 +2286,14 @@
       </div>
 
       <!-- Carte de prix -->
-      <div class="relative w-[482px] h-[479px] z-10">
+      <div class="relative w-full max-w-[482px] md:h-[479px] z-10">
         <!-- Border card shape (SVG avec coin biseauté en haut à gauche) -->
         <div class="absolute inset-0">
           <img src="./assets/pricing-card-border.svg" alt="" class="w-full h-full">
         </div>
 
         <!-- Card content -->
-        <div class="relative flex flex-col gap-6 items-center p-8 pt-8">
+        <div class="relative flex flex-col gap-6 items-center p-6 md:p-8">
 
           <!-- Badge "Essentiel" -->
           <div class="relative flex items-center justify-center">
@@ -2374,7 +2429,7 @@
     <div class="max-w-[1200px] mx-auto px-6">
 
       <!-- Bloc Titre -->
-      <div class="flex flex-col gap-6 items-center text-center mb-16">
+      <div class="flex flex-col gap-6 items-center text-center mb-10 md:mb-16">
         <!-- Petit titre -->
         <div class="flex gap-1 items-center">
           <div class="w-[24px] h-[24px] flex items-center justify-center">
@@ -2390,10 +2445,10 @@
       </div>
 
       <!-- Contenu : Carte + FAQ -->
-      <div class="flex gap-12 items-start">
+      <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center lg:items-start">
 
         <!-- Carte Fondateur -->
-        <div class="relative w-[381px] h-[445px] shrink-0" style="-webkit-mask: url('./assets/card-florian-shape.svg') no-repeat center / contain; mask: url('./assets/card-florian-shape.svg') no-repeat center / contain;">
+        <div class="relative w-full max-w-[381px] aspect-[381/445] shrink-0" style="-webkit-mask: url('./assets/card-florian-shape.svg') no-repeat center / contain; mask: url('./assets/card-florian-shape.svg') no-repeat center / contain;">
 
           <!-- Fond noir -->
           <div class="absolute inset-0 bg-neutral-600"></div>
@@ -2427,9 +2482,9 @@
           </div>
 
           <!-- Contenu centré -->
-          <div class="absolute inset-0 z-10 flex flex-col items-center justify-center p-12 gap-8">
+          <div class="absolute inset-0 z-10 flex flex-col items-center justify-start md:justify-center p-12 pt-10 md:pt-12 gap-6 md:gap-8">
             <!-- Photo circulaire -->
-            <div class="w-[120px] h-[120px] rounded-full overflow-hidden shrink-0">
+            <div class="w-24 h-24 md:w-[120px] md:h-[120px] rounded-full overflow-hidden shrink-0">
               <img src="./assets/photo-florian.png" alt="Florian Truchot" class="w-full h-full object-cover">
             </div>
 
@@ -2458,10 +2513,10 @@
         </div>
 
         <!-- Liste FAQ -->
-        <div class="flex-1 flex flex-col gap-4">
+        <div class="w-full lg:w-auto flex-1 flex flex-col gap-4">
           <!-- Question 1 -->
           <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-12 p-6 cursor-pointer list-none">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Quel est votre rôle dans un projet ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2469,7 +2524,7 @@
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-6 pb-6 pt-0">
+                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
                   <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
@@ -2478,7 +2533,7 @@
 
           <!-- Question 2 -->
           <details class="faq-item border border-neutral-100 rounded-2xl bg-white" open>
-            <summary class="flex items-center justify-between gap-12 p-6 cursor-pointer list-none">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Travaillez-vous uniquement avec WordPress ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2486,7 +2541,7 @@
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-6 pb-6 pt-0">
+                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
                   <p class="font-body text-body-sm text-neutral-200">Non. Historiquement WordPress est ma spécialité, notamment avec Gutenberg et le Full Site Editing. Cependant, je suis également à l'aise avec d'autres frameworks comme React.js, Next.js ou Symfony.</p>
                 </div>
               </div>
@@ -2495,7 +2550,7 @@
 
           <!-- Question 3 -->
           <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-12 p-6 cursor-pointer list-none">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Proposez-vous un accompagnement sur le long terme ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2503,7 +2558,7 @@
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-6 pb-6 pt-0">
+                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
                   <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
@@ -2512,7 +2567,7 @@
 
           <!-- Question 4 -->
           <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-12 p-6 cursor-pointer list-none">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Quels types d'entreprises accompagnez-vous ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2520,7 +2575,7 @@
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-6 pb-6 pt-0">
+                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
                   <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
@@ -2529,7 +2584,7 @@
 
           <!-- Question 5 -->
           <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-12 p-6 cursor-pointer list-none">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">Que faites-vous si les projets sont déjà en cours ?</span>
               <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2537,7 +2592,7 @@
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-6 pb-6 pt-0">
+                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
                   <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
@@ -2546,7 +2601,7 @@
 
           <!-- Question 6 -->
           <details class="faq-item border border-neutral-100 rounded-2xl bg-white">
-            <summary class="flex items-center justify-between gap-12 p-6 cursor-pointer list-none">
+            <summary class="flex items-center justify-between gap-4 md:gap-12 p-5 md:p-6 cursor-pointer list-none">
               <span class="font-body text-body-lg text-neutral-700">How can I get started with Duodeal?</span>
               <span class="faq-icon shrink-0 w-6 h-6 flex items-center justify-center text-neutral-300">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2554,7 +2609,7 @@
             </summary>
             <div class="faq-content">
               <div>
-                <div class="px-6 pb-6 pt-0">
+                <div class="px-5 pb-5 md:px-6 md:pb-6 pt-0">
                   <p class="font-body text-body-sm text-neutral-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
               </div>
@@ -2566,35 +2621,47 @@
     </div>
   </section>
 
+  <!-- Menu mobile Script -->
+  <script>
+    (function() {
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (!toggle || !menu) return;
+
+      function setOpen(open) {
+        menu.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        toggle.querySelector('.menu-icon-open').classList.toggle('hidden', open);
+        toggle.querySelector('.menu-icon-close').classList.toggle('hidden', !open);
+      }
+
+      toggle.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    })();
+  </script>
+
   <!-- Slider Script -->
   <script>
     (function() {
+      // Défilement natif (swipe sur mobile) : les flèches avancent d'une carte
       const slider = document.getElementById('usecase-slider');
       const prevBtn = document.getElementById('slider-prev');
       const nextBtn = document.getElementById('slider-next');
-      const cardWidth = 482 + 24; // card width + gap
-      let currentIndex = 0;
-      const totalCards = slider.children.length;
-      const visibleCards = 3;
-      const maxIndex = totalCards - visibleCards;
 
-      function updateSlider() {
-        slider.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+      function cardStep() {
+        const gap = parseFloat(getComputedStyle(slider).columnGap) || 0;
+        return slider.children[0].offsetWidth + gap;
       }
 
-      prevBtn.addEventListener('click', () => {
-        if (currentIndex > 0) {
-          currentIndex--;
-          updateSlider();
-        }
-      });
-
-      nextBtn.addEventListener('click', () => {
-        if (currentIndex < maxIndex) {
-          currentIndex++;
-          updateSlider();
-        }
-      });
+      prevBtn.addEventListener('click', () => slider.scrollBy({ left: -cardStep(), behavior: 'smooth' }));
+      nextBtn.addEventListener('click', () => slider.scrollBy({ left: cardStep(), behavior: 'smooth' }));
     })();
   </script>
 
@@ -2907,13 +2974,14 @@
         entries.forEach(entry => {
           const stepIndex = Array.from(steps).indexOf(entry.target);
 
+          // Classes lg: : le fondu ne s'applique qu'en desktop (illustration sticky)
           if (entry.isIntersecting) {
-            entry.target.classList.remove('opacity-30');
-            entry.target.classList.add('opacity-100');
+            entry.target.classList.remove('lg:opacity-30');
+            entry.target.classList.add('lg:opacity-100');
             morphToStep(stepIndex);
           } else {
-            entry.target.classList.remove('opacity-100');
-            entry.target.classList.add('opacity-30');
+            entry.target.classList.remove('lg:opacity-100');
+            entry.target.classList.add('lg:opacity-30');
           }
         });
       }, {
@@ -2929,13 +2997,13 @@
   <footer class="flex flex-col gap-6 p-6 bg-neutral-500">
 
     <!-- CTA Affiliation -->
-    <div class="relative h-[566px] overflow-hidden border border-neutral-400">
+    <div class="relative lg:h-[566px] overflow-hidden border border-neutral-400">
 
       <!-- Illustration de fond -->
       <div class="absolute inset-0" aria-hidden="true">
 
         <!-- Pattern de gauche - Grille identique au header -->
-        <div class="absolute left-0 top-0 bottom-0 w-[270px] grid grid-cols-3 overflow-hidden">
+        <div class="hidden lg:grid absolute left-0 top-0 bottom-0 w-[270px] grid-cols-3 overflow-hidden">
           <!-- Ligne 1 -->
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="aspect-square -m-[0.5px]"></div>
@@ -2967,10 +3035,10 @@
         </div>
 
         <!-- Ligne verticale séparatrice -->
-        <div class="absolute left-[270px] top-0 bottom-0 w-px bg-neutral-400"></div>
+        <div class="hidden lg:block absolute left-[270px] top-0 bottom-0 w-px bg-neutral-400"></div>
 
         <!-- Graphique barres à droite - même couleur que le triangle (neutral-400) -->
-        <svg class="absolute bottom-[40px] right-[80px]" width="173" height="527" viewBox="0 0 173 527" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="hidden lg:block absolute bottom-[40px] right-[80px]" width="173" height="527" viewBox="0 0 173 527" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0.853546 312H20.8535V506L0.853546 526V312Z" fill="#232323"/>
           <path d="M40.8535 194H60.8535V466L40.8535 486V194Z" fill="#232323"/>
           <path d="M81.8535 105H101.854V425L81.8535 445V105Z" fill="#232323"/>
@@ -2985,7 +3053,7 @@
       </div>
 
       <!-- Contenu CTA -->
-      <div class="absolute left-[329px] top-1/2 -translate-y-1/2 w-[763px] pr-6 flex flex-col gap-12">
+      <div class="relative px-6 pt-16 pb-24 lg:absolute lg:left-[329px] lg:right-0 lg:max-w-[763px] lg:top-1/2 lg:-translate-y-1/2 lg:p-0 lg:pr-6 flex flex-col gap-12">
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
             <h2 class="font-display text-display text-neutral-50">Fais passer le mot</h2>
@@ -3004,12 +3072,12 @@
     </div>
 
     <!-- Barre footer -->
-    <div class="flex items-center gap-6 px-6 py-6 font-body text-body-sm text-neutral-300">
-      <a href="/" class="flex-1" aria-label="Florian Truchot - Accueil">
+    <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 px-6 py-6 font-body text-body-sm text-neutral-300">
+      <a href="/" class="md:flex-1" aria-label="Florian Truchot - Accueil">
         <img src="./assets/logo-ft.svg" alt="Florian Truchot" class="w-[54px] h-[39px]">
       </a>
       <a href="#" class="hover:text-white">Mentions légales</a>
-      <span class="flex-1 text-right">Design : Claire Pinot</span>
+      <span class="md:flex-1 md:text-right">Design : Claire Pinot</span>
     </div>
   </footer>
 
