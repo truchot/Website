@@ -3003,16 +3003,19 @@
   </script>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="flex flex-col gap-6 p-6 bg-neutral-500">
+  <footer class="flex flex-col gap-6 p-6 bg-neutral-500 lg:bg-transparent">
 
     <!-- CTA Affiliation -->
-    <div class="relative lg:h-[566px] overflow-hidden border border-neutral-400">
+    <div class="relative lg:h-[566px] overflow-hidden border border-neutral-400 rounded-3xl lg:rounded-[64px]">
 
       <!-- Illustration de fond -->
       <div class="absolute inset-0" aria-hidden="true">
 
+        <!-- Grille de fond (droite) -->
+        <img src="./assets/footer-grid.svg" alt="" class="hidden lg:block absolute top-0 right-0 w-[922px] h-[565px] max-w-none">
+
         <!-- Pattern de gauche - Grille identique au header -->
-        <div class="hidden lg:grid absolute left-0 top-0 bottom-0 w-[270px] grid-cols-3 overflow-hidden">
+        <div class="hidden lg:grid absolute left-0 top-[-83px] bottom-0 w-[270px] grid-cols-3 overflow-hidden">
           <!-- Ligne 1 -->
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="aspect-square -m-[0.5px]"></div>
@@ -3041,52 +3044,101 @@
           <div class="border border-neutral-400 aspect-square -m-[0.5px] bg-primary-violet"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
+          <!-- Ligne 8 -->
+          <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
+          <div class="aspect-square -m-[0.5px]"></div>
+          <div class="aspect-square -m-[0.5px]"></div>
         </div>
 
         <!-- Ligne verticale séparatrice -->
         <div class="hidden lg:block absolute left-[270px] top-0 bottom-0 w-px bg-neutral-400"></div>
 
-        <!-- Graphique barres à droite - même couleur que le triangle (neutral-400) -->
-        <svg class="hidden lg:block absolute bottom-[40px] right-[80px]" width="173" height="527" viewBox="0 0 173 527" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0.853546 312H20.8535V506L0.853546 526V312Z" fill="#232323"/>
-          <path d="M40.8535 194H60.8535V466L40.8535 486V194Z" fill="#232323"/>
-          <path d="M81.8535 105H101.854V425L81.8535 445V105Z" fill="#232323"/>
-          <path d="M121.854 46H141.854V384L121.854 404V46Z" fill="#232323"/>
-          <path d="M171.854 0V354.5L0.353546 526" stroke="#232323"/>
-        </svg>
+        <!-- Graphique barres à droite -->
+        <img src="./assets/footer-bars.svg" alt="" class="hidden xl:block absolute top-[39px] right-[142.5px] w-[131.5px] h-[486px] max-w-none">
+
+        <!-- Points colorés verticaux -->
+        <div class="hidden xl:flex absolute right-[65px] top-1/2 -translate-y-1/2 flex-col gap-[84px]">
+          <span class="w-[10px] h-[10px] bg-primary-rouge"></span>
+          <span class="w-[10px] h-[10px] bg-primary-vert"></span>
+          <span class="w-[10px] h-[10px] bg-primary-bleu"></span>
+          <span class="w-[10px] h-[10px] bg-primary-violet"></span>
+        </div>
 
         <!-- Triangle en bas à droite -->
-        <svg class="absolute bottom-11 right-11 w-[36px] h-auto" viewBox="0 0 35.5684 35.5684" fill="none">
-          <path d="M35.5681 32.5263C35.5917 34.2159 34.2159 35.5917 32.5263 35.5681L2.9637 35.1541C0.311448 35.1169 -0.99123 31.9086 0.884376 30.033L30.033 0.884377C31.9086 -0.991229 35.1169 0.311445 35.1541 2.96369L35.5681 32.5263Z" class="fill-neutral-400"/>
-        </svg>
+        <img src="./assets/footer-triangle.svg" alt="" class="absolute bottom-11 right-11 lg:bottom-14 w-[35.57px] h-[35.57px]">
       </div>
 
       <!-- Contenu CTA -->
-      <div class="relative px-6 pt-16 pb-24 lg:absolute lg:left-[329px] lg:right-0 lg:max-w-[763px] lg:top-1/2 lg:-translate-y-1/2 lg:p-0 lg:pr-6 flex flex-col gap-12">
+      <div class="relative px-6 pt-16 pb-24 lg:absolute lg:left-[329px] lg:right-0 lg:max-w-[763px] lg:top-[114px] lg:p-0 lg:pr-6 flex flex-col gap-12">
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
             <h2 class="font-display text-display text-neutral-50">Fais passer le mot</h2>
-            <p class="font-display text-heading-4 text-neutral-50">(et touche ta part du gâteau)</p>
+            <p class="font-display text-h3 text-neutral-50">(et touche ta part du gâteau)</p>
           </div>
-          <p class="font-body text-body-md text-neutral-200 max-w-[566px]">T'as un pote, un client, ou une boîte qui galère avec leurs projets web ou qui cherche à passer un cap ? Fais les passer par moi ! Pour chaque affaire que tu me présentes, je te file 15% de commission. Tu m'apportes du business, je te remercie comme il se doit. Basique, simple, carré, efficace.</p>
+          <p class="font-body text-body-md lg:text-base text-neutral-200 max-w-[566px]">T'as un pote, un client, ou une boîte qui galère avec leurs projets web ou qui cherche à passer un cap ? Fais les passer par moi ! Pour chaque affaire que tu me présentes, je te file 15% de commission. Tu m'apportes du business, je te remercie comme il se doit. Basique, simple, carré, efficace.</p>
         </div>
         <div class="flex flex-col gap-4">
-          <a href="#contact" class="btn-secondary inline-flex items-center gap-2 w-fit">
-            <span class="w-[6px] h-[6px] bg-primary-rouge"></span>
-            <span>J'AI QUELQU'UN À TE PRÉSENTER</span>
+          <!-- Bouton avec coins coupés via clip-path -->
+          <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+            <span class="absolute inset-0 bg-neutral-400"></span>
+            <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+              <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+              J'AI QUELQU'UN À TE PRÉSENTER
+            </span>
           </a>
           <p class="font-body text-body-sm text-neutral-200">Reçoit 15% du deal</p>
         </div>
       </div>
     </div>
 
+    <!-- Colonnes : logo, projets, discussion -->
+    <div class="flex flex-col gap-10 p-6 lg:flex-row lg:gap-6">
+      <div class="lg:flex-1 lg:min-w-0">
+        <a href="/" class="inline-block max-w-full" aria-label="Florian Truchot - Accueil">
+          <img src="./assets/logo-florian-truchot-wordmark.svg" alt="Florian Truchot" class="w-[271px] max-w-full h-auto">
+        </a>
+      </div>
+      <div class="flex flex-col gap-3 lg:flex-1 lg:min-w-0">
+        <p class="font-mono text-body-sm text-neutral-300">TOUJOURS CURIEUX.SE ?</p>
+        <div class="flex flex-col gap-2">
+          <p class="font-body text-body-md lg:text-base text-neutral-50">Je suis aussi derrière des projets comme :</p>
+          <ul class="flex flex-col gap-0.5 font-mono text-body-sm text-neutral-200">
+            <li class="flex items-center gap-0.5">
+              <span class="flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 bg-primary-rouge"></span></span>
+              <span class="flex-1 min-w-0"><a href="https://selina.press/" target="_blank" rel="noopener" class="underline hover:text-neutral-50 transition-colors">Selina</a> : les formations WordPress dont vous êtes le héros à destination des développeurs.</span>
+            </li>
+            <li class="flex items-center gap-0.5">
+              <span class="flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 bg-primary-rouge"></span></span>
+              <span class="flex-1 min-w-0">Maison 10 : l'accompagnement pour les néo-entrepreneurs.</span>
+            </li>
+            <li class="flex items-center gap-0.5">
+              <span class="flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 bg-primary-rouge"></span></span>
+              <span class="flex-1 min-w-0">BackTo Studio : le studio technico-créatif</span>
+            </li>
+            <li class="flex items-center gap-0.5">
+              <span class="flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 bg-primary-rouge"></span></span>
+              <span class="flex-1 min-w-0"><a href="https://www.hovta.com/" target="_blank" rel="noopener" class="underline hover:text-neutral-50 transition-colors">HOVTA</a> : l'outil de connaissance de soi et de ses équipes</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 lg:flex-1 lg:min-w-0">
+        <p class="font-mono text-body-sm text-neutral-300">T'HÉSITES ENCORE ?</p>
+        <p class="font-body text-body-md lg:text-base text-neutral-50">Viens, on en discute.<br>On est là pour se mettre en mouvement, pas pour perdre notre temps.</p>
+      </div>
+    </div>
+
+    <hr class="h-px border-0 bg-neutral-400">
+
     <!-- Barre footer -->
-    <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 px-6 py-6 font-body text-body-sm text-neutral-300">
-      <a href="/" class="md:flex-1" aria-label="Florian Truchot - Accueil">
-        <img src="./assets/logo-ft.svg" alt="Florian Truchot" class="w-[54px] h-[39px]">
-      </a>
-      <a href="#" class="hover:text-white">Mentions légales</a>
-      <span class="md:flex-1 md:text-right">Design : Claire Pinot</span>
+    <div class="flex flex-col items-center gap-4 p-6 text-center font-body text-body-sm text-neutral-300 lg:flex-row lg:items-start lg:gap-6 lg:text-left">
+      <p class="lg:flex-1 lg:min-w-0">©Florian Truchot 2025</p>
+      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Informations légales">
+        <a href="#" class="hover:text-neutral-50 transition-colors">Mentions légales</a>
+        <a href="#" class="hover:text-neutral-50 transition-colors">Politique de confidentialité</a>
+        <a href="#" class="hover:text-neutral-50 transition-colors">CGU</a>
+      </nav>
+      <p class="lg:flex-1 lg:min-w-0 lg:text-right">Design : Claire Pinot</p>
     </div>
   </footer>
 
