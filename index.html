@@ -1112,6 +1112,9 @@
             Comment ça se passe quand<br>
             on bosse <mark class="highlight highlight-vert text-neutral-50 px-1.5 py-0.5 box-decoration-clone">ensemble</mark> ?
           </h2>
+          <p class="font-body text-h5 leading-[1.2] text-neutral-200 max-w-[760px] text-balance">
+            <strong class="font-medium text-neutral-700">Ce process n'est pas un carcan rigide</strong>, c'est une grille de lecture. Selon la tâche, certaines étapes sont plus légères (un hotfix ne mérite pas deux heures d'analyse), d'autres plus profondes (une refonte d'architecture mérite un vrai travail de conception).
+          </p>
         </div>
       </div>
 
@@ -1125,20 +1128,20 @@
       </a>
     </div>
 
-    <!-- Container principal : Illustration + Étapes -->
-    <div class="flex items-start w-full">
+    <!-- Container principal : Illustration + Étapes (conteneur cqw : l'aperçu carré fait 50cqw de côté) -->
+    <div class="flex items-start w-full [container-type:inline-size]">
 
-      <!-- Illustration gauche - Grille de pixels 7 colonnes (maquette : 596×780, fond #232323) (sticky centré) - Desktop only -->
-      <div id="sticky-illustration" class="hidden lg:block w-1/2 h-[780px] bg-neutral-400 rounded-l-[64px] relative overflow-hidden sticky top-[max(0px,calc(50vh-390px))] self-start">
-        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 596 780" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
-          <!-- Grille : colonnes de 85 px, rangées décalées de -36 px (lignes 1 px #464645) -->
-          <g id="grid-base" stroke="#464645" stroke-width="1">
-            <line x1="85.5" y1="0" x2="85.5" y2="780"/><line x1="170.5" y1="0" x2="170.5" y2="780"/><line x1="255.5" y1="0" x2="255.5" y2="780"/><line x1="341.5" y1="0" x2="341.5" y2="780"/><line x1="426.5" y1="0" x2="426.5" y2="780"/><line x1="511.5" y1="0" x2="511.5" y2="780"/>
-            <line x1="0" y1="49.5" x2="596" y2="49.5"/><line x1="0" y1="134.5" x2="596" y2="134.5"/><line x1="0" y1="219.5" x2="596" y2="219.5"/><line x1="0" y1="304.5" x2="596" y2="304.5"/><line x1="0" y1="389.5" x2="596" y2="389.5"/><line x1="0" y1="474.5" x2="596" y2="474.5"/><line x1="0" y1="559.5" x2="596" y2="559.5"/><line x1="0" y1="644.5" x2="596" y2="644.5"/><line x1="0" y1="729.5" x2="596" y2="729.5"/>
+      <!-- Aperçu gauche, carré : les blobs pixelisés des illustrations mobiles ; au scroll, les pixels glissent d'un blob à l'autre (sticky centré) - Desktop only -->
+      <div id="sticky-illustration" class="hidden lg:block w-1/2 aspect-square bg-black rounded-l-[64px] relative overflow-hidden sticky top-[max(0px,calc(50vh-25cqw))] self-start">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Grille 10×10, identique aux illustrations mobiles -->
+          <g stroke="#464645" stroke-width="2">
+            <line x1="51" y1="0" x2="51" y2="502"/><line x1="101" y1="0" x2="101" y2="502"/><line x1="151" y1="0" x2="151" y2="502"/><line x1="201" y1="0" x2="201" y2="502"/><line x1="251" y1="0" x2="251" y2="502"/><line x1="301" y1="0" x2="301" y2="502"/><line x1="351" y1="0" x2="351" y2="502"/><line x1="401" y1="0" x2="401" y2="502"/><line x1="451" y1="0" x2="451" y2="502"/>
+            <line x1="0" y1="51" x2="502" y2="51"/><line x1="0" y1="101" x2="502" y2="101"/><line x1="0" y1="151" x2="502" y2="151"/><line x1="0" y1="201" x2="502" y2="201"/><line x1="0" y1="251" x2="502" y2="251"/><line x1="0" y1="301" x2="502" y2="301"/><line x1="0" y1="351" x2="502" y2="351"/><line x1="0" y1="401" x2="502" y2="401"/><line x1="0" y1="451" x2="502" y2="451"/>
           </g>
 
-          <!-- Pixels (générés par JavaScript) -->
-          <g id="morph-squares"></g>
+          <!-- Pixels (générés par JavaScript à partir des illustrations mobiles) -->
+          <g id="morph-squares" fill="#464645"></g>
         </svg>
       </div>
 
@@ -1146,9 +1149,9 @@
       <div class="w-full lg:w-1/2 border border-neutral-700 flex flex-col lg:rounded-r-[64px] lg:overflow-hidden">
 
         <!-- Étape 1 - Active -->
-        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
-          <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
+          <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
               <rect width="502" height="502" fill="black"/>
               <g stroke="#464645" stroke-width="2">
@@ -1163,9 +1166,7 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <svg class="w-[32px] h-[32px]" viewBox="0 0 32 32" fill="none">
-                <path d="M14.6667 2.66667C21.2907 2.66667 26.6667 8.04267 26.6667 14.6667C26.6667 21.2907 21.2907 26.6667 14.6667 26.6667C8.04267 26.6667 2.66667 21.2907 2.66667 14.6667C2.66667 8.04267 8.04267 2.66667 14.6667 2.66667ZM14.6667 24C19.8227 24 24 19.8227 24 14.6667C24 9.50933 19.8227 5.33333 14.6667 5.33333C9.50933 5.33333 5.33333 9.50933 5.33333 14.6667C5.33333 19.8227 9.50933 24 14.6667 24ZM25.98 24.0947L29.752 27.8653L27.8653 29.752L24.0947 25.98L25.98 24.0947V24.0947Z" fill="#0E0E0E"/>
-              </svg>
+              <img src="./assets/icon-chat-smile-line.svg" alt="" class="w-[32px] h-[32px]">
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">001</span>
@@ -1176,16 +1177,21 @@
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
-            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Atelier "Découverte"</h3>
-            <p class="font-body text-h6 leading-[1.42] text-neutral-200">On fait connaissance, tu me racontes tout. Je prends des notes, on rigole un peu, et je commence à cerner le chantier.</p>
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12 lg:gap-4 lg:p-8 xl:gap-6 xl:px-12 xl:py-12">
+            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Comprendre</h3>
+            <p class="font-body text-h6 leading-[1.42] text-neutral-200">S'assurer qu'on résout <strong class="font-medium text-neutral-700">le bon problème</strong> avant de résoudre un problème.</p>
+            <ul class="flex flex-col gap-3 lg:mt-auto font-body text-body-md leading-[1.5] text-neutral-700">
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Réception et qualification de la demande</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Clarification du besoin</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Définition du «&nbsp;Done&nbsp;»</li>
+            </ul>
           </div>
         </div>
 
         <!-- Étape 2 -->
-        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
-          <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
+          <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
               <rect width="502" height="502" fill="black"/>
               <g stroke="#464645" stroke-width="2">
@@ -1200,27 +1206,34 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <img src="./assets/icon-ball-pen-line.svg" alt="" class="w-[32px] h-[32px]">
+              <svg class="w-[32px] h-[32px]" viewBox="0 0 32 32" fill="none">
+                <path d="M14.6667 2.66667C21.2907 2.66667 26.6667 8.04267 26.6667 14.6667C26.6667 21.2907 21.2907 26.6667 14.6667 26.6667C8.04267 26.6667 2.66667 21.2907 2.66667 14.6667C2.66667 8.04267 8.04267 2.66667 14.6667 2.66667ZM14.6667 24C19.8227 24 24 19.8227 24 14.6667C24 9.50933 19.8227 5.33333 14.6667 5.33333C9.50933 5.33333 5.33333 9.50933 5.33333 14.6667C5.33333 19.8227 9.50933 24 14.6667 24ZM25.98 24.0947L29.752 27.8653L27.8653 29.752L24.0947 25.98L25.98 24.0947V24.0947Z" fill="#0E0E0E"/>
+              </svg>
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">002</span>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// JUS DE CERVEAU</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// CHEVEUX EN QUATRE</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
                 <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
               </div>
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
-            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Atelier "État de l'art"</h3>
-            <p class="font-body text-h6 leading-[1.42] text-neutral-200">On voit ce qui tourne bien et ce qui coince. C'est le moment où tu réalises que t'as déjà de bonnes bases, mais aussi des trucs à (vraiment) améliorer.</p>
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12 lg:gap-4 lg:p-8 xl:gap-6 xl:px-12 xl:py-12">
+            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Analyser</h3>
+            <p class="font-body text-h6 leading-[1.42] text-neutral-200">Passer du «&nbsp;quoi&nbsp;» au «&nbsp;comment&nbsp;», mais <strong class="font-medium text-neutral-700">toujours sans coder</strong>.</p>
+            <ul class="flex flex-col gap-3 lg:mt-auto font-body text-body-md leading-[1.5] text-neutral-700">
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Investigation du contexte technique</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Évaluation des risques et contraintes</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Conception de la solution</li>
+            </ul>
           </div>
         </div>
 
         <!-- Étape 3 -->
-        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
-          <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
+          <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
               <rect width="502" height="502" fill="black"/>
               <g stroke="#464645" stroke-width="2">
@@ -1235,27 +1248,32 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <img src="./assets/icon-sticky-note-line.svg" alt="" class="w-[32px] h-[32px]">
+              <img src="./assets/icon-ball-pen-line.svg" alt="" class="w-[32px] h-[32px]">
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">003</span>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// JUS DE CERVEAU</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// HUILE DE COUDE</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
                 <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
               </div>
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
-            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Atelier "Champ des possibles"</h3>
-            <p class="font-body text-h6 leading-[1.42] text-neutral-200">On balance des idées pour sortir des sentiers battus. À la fin, on a une vision claire des solutions qui s'imposent.</p>
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12 lg:gap-4 lg:p-8 xl:gap-6 xl:px-12 xl:py-12">
+            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Construire</h3>
+            <p class="font-body text-h6 leading-[1.42] text-neutral-200">C'est la seule étape où <strong class="font-medium text-neutral-700">on écrit du code</strong>. Elle devrait être la plus fluide, grâce au travail fait en amont.</p>
+            <ul class="flex flex-col gap-3 lg:mt-auto font-body text-body-md leading-[1.5] text-neutral-700">
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Setup et préparation</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Implémentation incrémentale</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Auto-review continue</li>
+            </ul>
           </div>
         </div>
 
         <!-- Étape 4 -->
-        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
-          <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
+          <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
               <rect width="502" height="502" fill="black"/>
               <g stroke="#464645" stroke-width="2">
@@ -1274,23 +1292,28 @@
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">004</span>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// HUILE DE COUDE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// PEIGNE FIN</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
                 <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
               </div>
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12">
-            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Implémentation</h3>
-            <p class="font-body text-h6 leading-[1.42] text-neutral-200">On implémente ce qui marche. Plus de blabla, que du concret.</p>
+          <div class="flex-1 flex flex-col gap-6 border-y border-neutral-700 px-6 py-8 md:px-12 md:py-12 lg:gap-4 lg:p-8 xl:gap-6 xl:px-12 xl:py-12">
+            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Valider</h3>
+            <p class="font-body text-h6 leading-[1.42] text-neutral-200">Passer du «&nbsp;ça marche chez moi&nbsp;» à <strong class="font-medium text-neutral-700">«&nbsp;c'est prêt pour la prod&nbsp;»</strong>.</p>
+            <ul class="flex flex-col gap-3 lg:mt-auto font-body text-body-md leading-[1.5] text-neutral-700">
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Code review</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Test et recette</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Contrôle qualité final</li>
+            </ul>
           </div>
         </div>
 
         <!-- Étape 5 -->
-        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
-          <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
+          <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
               <rect width="502" height="502" fill="black"/>
               <g stroke="#464645" stroke-width="2">
@@ -1305,20 +1328,28 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <img src="./assets/icon-chat-smile-line.svg" alt="" class="w-[32px] h-[32px]">
+              <svg class="w-[32px] h-[32px]" viewBox="0 0 32 32" fill="none">
+                <path d="M6.66667 12C7.02029 12 7.35943 12.1405 7.60948 12.3905C7.85952 12.6406 8 12.9797 8 13.3333C10.0949 13.3302 12.1293 14.035 13.7733 15.3333H16.6667C18.4427 15.3333 20.04 16.1053 21.1373 17.332L25.3333 17.3333C26.5937 17.333 27.8283 17.6899 28.894 18.3627C29.9598 19.0355 30.813 19.9967 31.3547 21.1347C28.2013 25.296 23.096 28 17.3333 28C13.6133 28 10.4667 27.196 7.92 25.7893C7.82672 26.0467 7.65632 26.2691 7.43202 26.4261C7.20772 26.5831 6.94046 26.6671 6.66667 26.6667H2.66667C2.31304 26.6667 1.97391 26.5262 1.72386 26.2761C1.47381 26.0261 1.33333 25.687 1.33333 25.3333V13.3333C1.33333 12.9797 1.47381 12.6406 1.72386 12.3905C1.97391 12.1405 2.31304 12 2.66667 12H6.66667ZM8.00133 16L8 22.6947L8.06 22.7387C10.4533 24.4187 13.5707 25.3333 17.3333 25.3333C21.3387 25.3333 25.0653 23.792 27.78 21.16L27.9573 20.9827L27.7973 20.8493C27.1677 20.3562 26.4045 20.0636 25.6067 20.0093L25.3333 20L22.5173 19.9987C22.6147 20.428 22.6667 20.8747 22.6667 21.3333V22.6667H10.6667V20L19.72 19.9987L19.6747 19.8947C19.4191 19.3607 19.0261 18.9044 18.5359 18.5726C18.0457 18.2408 17.476 18.0455 16.8853 18.0067L16.6667 18H12.76C12.1404 17.3663 11.4004 16.8629 10.5834 16.5194C9.76636 16.176 8.88893 15.9994 8.00267 16H8.00133ZM5.33333 14.6667H4V24H5.33333V14.6667ZM18.1947 4.76667L18.6667 5.24L19.1387 4.768C19.4477 4.45629 19.8153 4.2087 20.2204 4.03944C20.6254 3.87018 21.0599 3.78259 21.4988 3.78169C21.9378 3.78079 22.3726 3.86661 22.7783 4.03421C23.184 4.2018 23.5527 4.44789 23.863 4.75833C24.1734 5.06877 24.4193 5.43745 24.5868 5.84321C24.7543 6.24897 24.84 6.68382 24.839 7.12278C24.838 7.56175 24.7502 7.99619 24.5809 8.40117C24.4115 8.80614 24.1638 9.17368 23.852 9.48267L18.6667 14.6667L13.48 9.48C13.1683 9.17092 12.9207 8.80332 12.7514 8.39829C12.5822 7.99327 12.4946 7.55881 12.4937 7.11984C12.4928 6.68087 12.5786 6.24605 12.7462 5.84034C12.9138 5.43463 13.1599 5.06601 13.4703 4.75566C13.7808 4.44531 14.1495 4.19933 14.5552 4.03184C14.961 3.86436 15.3958 3.77867 15.8348 3.77969C16.2737 3.78071 16.7082 3.86843 17.1132 4.0378C17.5181 4.20718 17.8857 4.45487 18.1947 4.76667V4.76667ZM15.368 6.65333C15.2575 6.76323 15.189 6.90837 15.1744 7.06353C15.1597 7.21869 15.2 7.37407 15.288 7.50267L15.3653 7.59467L18.6667 10.8933L21.968 7.59467C22.0784 7.48436 22.1467 7.33879 22.1608 7.18335C22.1749 7.0279 22.1341 6.87242 22.0453 6.744L21.968 6.65067C21.8575 6.54043 21.7119 6.47245 21.5564 6.45856C21.401 6.44468 21.2456 6.48576 21.1173 6.57467L21.024 6.652L18.6653 9.00933L16.3093 6.64933L16.2187 6.57467C16.0903 6.48593 15.9348 6.44507 15.7793 6.4592C15.6239 6.47333 15.4783 6.54156 15.368 6.652V6.65333Z" fill="#0E0E0E"/>
+              </svg>
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">005</span>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// HUILE DE COUDE</span>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-200">// BOUQUET FINAL</span>
               <div class="ml-auto w-[24px] h-[24px] flex items-center justify-center">
                 <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
               </div>
             </div>
           </div>
           <!-- Contenu étape -->
-          <div class="flex-1 flex flex-col gap-6 border-t border-neutral-700 px-6 py-8 md:px-12 md:py-12">
-            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Itération</h3>
-            <p class="font-body text-h6 leading-[1.42] text-neutral-200">On mesure l'impact. Si ça marche, on ajuste. Sinon, on itère. Easy.</p>
+          <div class="flex-1 flex flex-col gap-6 border-t border-neutral-700 px-6 py-8 md:px-12 md:py-12 lg:gap-4 lg:p-8 xl:gap-6 xl:px-12 xl:py-12">
+            <h3 class="font-display text-h4 leading-[1.44] text-neutral-700">Livrer</h3>
+            <p class="font-body text-h6 leading-[1.42] text-neutral-200">La tâche n'est pas finie quand le code est mergé. Elle l'est quand la valeur est livrée et <strong class="font-medium text-neutral-700">que tu l'as confirmée</strong>.</p>
+            <ul class="flex flex-col gap-3 lg:mt-auto font-body text-body-md leading-[1.5] text-neutral-700">
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Déploiement</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Monitoring et vérification en prod</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Documentation et transmission</li>
+              <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 mt-[calc(0.75em-3px)] bg-primary-rouge shrink-0" aria-hidden="true"></span>Clôture et capitalisation</li>
+            </ul>
           </div>
         </div>
 
@@ -3413,23 +3444,17 @@
       const steps = document.querySelectorAll('.step-item');
       if (!group || !steps.length) return;
 
-      // Grille maquette (viewBox 596×780) : colonnes de 85 px, rangées décalées de -36 px
-      const COLS = [0, 85, 170, 255, 341, 426, 511];
-      const ROWS = [-36, 49, 134, 219, 304, 389, 474, 559, 644, 729];
-      const G = '#464645', BL = '#1180e1', RO = '#f64710', VE = '#22612c', VI = '#bd86eb', MA = '#080c53';
-
-      // Pixels par étape : [colonne, rangée, couleur] — Figma 2038:1420 (loupe colorée) et 2038:2003 (stylo)
-      const LOUPE = [[2,2,BL],[3,2,G],[1,3,G],[4,3,G],[1,4,G],[4,4,RO],[1,5,VE],[4,5,G],[2,6,G],[3,6,VI],[5,7,MA]];
-      const STYLO = [[4,3,G],[5,3,G],[3,4,G],[5,4,G],[2,5,G],[4,5,G],[2,6,G],[3,6,G],[1,7,G]];
-      // Étapes 3 à 5 : grilles vides dans la maquette (Group 2295) → provisoire, à remplacer par les dessins de la designer
-      const shapes = [LOUPE, STYLO, LOUPE, STYLO, LOUPE];
+      // Dessin de chaque étape = pixels de son illustration mobile (viewBox 502×502, cases de 50),
+      // triés dans l'ordre de lecture pour que chaque pixel ait un trajet court d'un dessin à l'autre
+      const shapes = Array.from(steps, (step) =>
+        Array.from(step.querySelectorAll('.step-blob g[fill] rect'), (r) => [+r.getAttribute('x'), +r.getAttribute('y')])
+          .sort((a, b) => a[1] - b[1] || a[0] - b[0]));
 
       const count = Math.max(...shapes.map((s) => s.length));
       const pixels = Array.from({ length: count }, () => {
         const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-        r.setAttribute('width', '86');
-        r.setAttribute('height', '86');
-        r.setAttribute('stroke', '#464645');
+        r.setAttribute('width', '50');
+        r.setAttribute('height', '50');
         group.appendChild(r);
         return r;
       });
@@ -3441,15 +3466,14 @@
           const p = shape[i];
           if (!p) { r.style.opacity = '0'; return; }
           r.style.opacity = '1';
-          r.style.transform = `translate(${COLS[p[0]]}px, ${ROWS[p[1]]}px)`;
-          r.style.fill = p[2];
+          r.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
         });
       }
 
       show(0);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         requestAnimationFrame(() => pixels.forEach((r) => {
-          r.style.transition = 'transform .7s cubic-bezier(.65,0,.35,1), fill .7s, opacity .4s';
+          r.style.transition = 'transform .7s cubic-bezier(.65,0,.35,1), opacity .4s';
         }));
       }
 
@@ -3468,8 +3492,9 @@
           }
         });
       }, {
-        rootMargin: '-31% 0px -31% 0px',
-        threshold: 0.5
+        // Étape active = celle qui croise le milieu de l'écran (les étapes carrées sont plus hautes que l'ancienne bande de détection)
+        rootMargin: '-50% 0px -50% 0px',
+        threshold: 0
       });
 
       steps.forEach((step) => observer.observe(step));
