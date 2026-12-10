@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 22 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Subtract">
+<mask id="path-1-inside-1_1892_2679" fill="white">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22 0H0V28L20 48H22V0Z"/>
+</mask>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22 0H0V28L20 48H22V0Z" fill="var(--fill-0, #0E0E0E)"/>
+<path d="M0 0V-1H-1V0H0ZM22 0H23V-1H22V0ZM0 28H-1V28.4142L-0.707107 28.7071L0 28ZM20 48L19.2929 48.7071L19.5858 49H20V48ZM22 48V49H23V48H22ZM0 0V1H22V0V-1H0V0ZM0 28H1V0H0H-1V28H0ZM0 28L-0.707107 28.7071L19.2929 48.7071L20 48L20.7071 47.2929L0.707107 27.2929L0 28ZM22 48V47H20V48V49H22V48ZM22 0H21V48H22H23V0H22Z" fill="var(--stroke-0, #232323)" mask="url(#path-1-inside-1_1892_2679)"/>
+</g>
+</svg>
