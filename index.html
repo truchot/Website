@@ -234,12 +234,12 @@
       z-index: 1;
     }
 
-    /* Desktop (maquette) : cartes de 446px minimum, auteur calé en bas, 40px entre le texte et l'auteur */
+    /* Desktop : 40px entre le texte et l'auteur ; la hauteur suit le contenu (plus de minimum de 446px
+       de la maquette, qui laissait un grand vide sous les témoignages courts) */
     @media (min-width: 1024px) {
       .testimonial-card {
         display: flex;
         flex-direction: column;
-        min-height: 446px;
       }
       .testimonial-card-content {
         flex: 1;
