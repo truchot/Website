@@ -46,7 +46,7 @@
           },
           fontSize: {
             // Fluid typography 375px -> 1440px (ajusté aux valeurs utilisées)
-            'display': ['clamp(2.25rem, 1.77rem + 2.07vw, 3.625rem)', { lineHeight: '1.5' }], // 36 -> 58
+            'display': ['clamp(2.25rem, 1.854rem + 1.69vw, 3.375rem)', { lineHeight: '1.5' }], // 36 -> 54 (style « Display » de la maquette)
             'h1': ['clamp(1.875rem, 1.57rem + 1.31vw, 2.75rem)', { lineHeight: '1.5' }], // 30 -> 44
             'h2': ['clamp(1.5rem, 1.32rem + 0.75vw, 2rem)', { lineHeight: '1.4' }], // 24 -> 32
             'h3': ['clamp(1.3125rem, 1.16rem + 0.66vw, 1.75rem)', { lineHeight: '1.4' }], // 21 -> 28
@@ -252,30 +252,33 @@
 <body class="bg-neutral-700 text-neutral-50 antialiased overflow-x-hidden">
 
   <!-- Hero Section avec Cartouche -->
-  <section class="relative px-4 pt-4 pb-16 md:px-6 md:pt-6 md:pb-24">
+  <section class="relative px-4 pt-4 pb-16 md:px-6 md:pt-6 md:pb-24 lg:pb-6">
 
     <!-- Cartouche principal -->
-    <div class="relative overflow-hidden">
+    <div class="relative overflow-hidden rounded-3xl lg:rounded-[64px]">
 
       <!-- ========== ÉLÉMENTS DÉCORATIFS (Background) ========== -->
       <div class="absolute inset-0" aria-hidden="true">
 
-        <!-- Bordure du cartouche -->
-        <div class="absolute inset-0 border border-neutral-400 pointer-events-none"></div>
+        <!-- Grille de fond (maquette : 922×850, calée à droite) -->
+        <img src="./assets/grid.svg" alt="" class="hidden lg:block absolute top-px right-px w-[922px] h-[850px] pointer-events-none">
 
-        <!-- Pattern de gauche - Grille selon maquette (hidden on mobile) -->
-        <div class="hidden md:grid absolute left-0 top-0 bottom-0 w-[19%] grid-cols-3 overflow-hidden">
+        <!-- Bordure du cartouche -->
+        <div class="absolute inset-0 border border-neutral-400 rounded-3xl lg:rounded-[64px] pointer-events-none"></div>
+
+        <!-- Pattern de gauche - Grille selon maquette (hidden on mobile) : cases de 90px, 1re ligne décalée de -20px, 5 cases pleines -->
+        <div class="hidden md:grid absolute left-0 top-0 xl:-top-5 bottom-0 w-[19%] xl:w-[270px] grid-cols-3 overflow-hidden">
           <!-- Ligne 1 -->
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
           <!-- Ligne 2 -->
-          <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-rouge transition-colors cursor-pointer"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px] bg-primary-rouge"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-bleu transition-colors cursor-pointer"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
           <!-- Ligne 3 -->
           <div class="aspect-square -m-[0.5px]"></div>
-          <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-bleu transition-colors cursor-pointer"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px] bg-primary-bleu"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-rouge transition-colors cursor-pointer"></div>
           <!-- Ligne 4 -->
           <div class="aspect-square -m-[0.5px]"></div>
@@ -284,13 +287,13 @@
           <!-- Ligne 5 -->
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-violet transition-colors cursor-pointer"></div>
-          <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-marine transition-colors cursor-pointer"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px] bg-primary-marine"></div>
           <!-- Ligne 6 -->
           <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-vert transition-colors cursor-pointer"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <!-- Ligne 7 -->
-          <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-violet transition-colors cursor-pointer"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px] bg-primary-violet"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px]"></div>
           <!-- Ligne 8 -->
@@ -298,7 +301,7 @@
           <div class="aspect-square -m-[0.5px]"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <!-- Ligne 9 -->
-          <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-vert transition-colors cursor-pointer"></div>
+          <div class="border border-neutral-400 aspect-square -m-[0.5px] bg-primary-vert"></div>
           <div class="border border-neutral-400 aspect-square -m-[0.5px] hover:bg-primary-rouge transition-colors cursor-pointer"></div>
           <div class="aspect-square -m-[0.5px]"></div>
           <!-- Ligne 10 -->
@@ -308,35 +311,23 @@
         </div>
 
         <!-- Ligne verticale séparatrice (hidden on mobile) -->
-        <div class="hidden md:block absolute left-[19%] top-0 bottom-0 w-px bg-neutral-400 pointer-events-none"></div>
+        <div class="hidden md:block absolute left-[19%] xl:left-[270px] top-0 bottom-0 w-px bg-neutral-400 pointer-events-none"></div>
 
         <!-- Ligne décorative en bas à droite - alignée avec le padding du header (25px) -->
         <svg class="hidden lg:block absolute bottom-[25px] right-[25px] pointer-events-none" width="1015" height="190" viewBox="0 0 1014.85 189.858" fill="none">
           <path d="M1014.5 0.357236L821.5 189.357L81.5 188.357L47 153.857H0" class="stroke-neutral-400"/>
         </svg>
 
-        <!-- Graphique barres colorées - SVG exporté depuis Figma -->
-        <svg class="hidden xl:block absolute bottom-[60px] right-[100px] pointer-events-none" width="173" height="527" viewBox="0 0 173 527" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M0.853546 312H20.8535V506L0.853546 526V312Z" fill="url(#paint0_linear_1798_228)"/>
-          <path d="M40.8535 194H60.8535V466L40.8535 486V194Z" fill="url(#paint1_linear_1798_228)"/>
-          <path d="M81.8535 105H101.854V425L81.8535 445V105Z" fill="url(#paint2_linear_1798_228)"/>
-          <path d="M121.854 46H141.854V384L121.854 404V46Z" fill="url(#paint3_linear_1798_228)"/>
-          <path d="M171.854 0V354.5L0.353546 526" stroke="#464645"/>
-          <defs>
-            <linearGradient id="paint0_linear_1798_228" x1="10.8535" y1="331" x2="10.8535" y2="526" gradientUnits="userSpaceOnUse">
-              <stop offset="0.645" stop-color="#BD86EB"/>
-            </linearGradient>
-            <linearGradient id="paint1_linear_1798_228" x1="50.8535" y1="166" x2="50.8535" y2="486" gradientUnits="userSpaceOnUse">
-              <stop offset="0.56" stop-color="#1180E1"/>
-            </linearGradient>
-            <linearGradient id="paint2_linear_1798_228" x1="91.8535" y1="78" x2="91.8535" y2="445" gradientUnits="userSpaceOnUse">
-              <stop offset="0.526463" stop-color="#F64710"/>
-            </linearGradient>
-            <linearGradient id="paint3_linear_1798_228" x1="131.854" y1="37" x2="131.854" y2="404" gradientUnits="userSpaceOnUse">
-              <stop offset="0.526463" stop-color="#22612C"/>
-            </linearGradient>
-          </defs>
-        </svg>
+        <!-- Graphique barres grises + ligne (maquette : groupe 131.5×486, à 143.5px du bord droit et 130px du bas) -->
+        <img src="./assets/footer-bars.svg" alt="" class="hidden xl:block absolute right-[143.5px] bottom-[130px] w-[131.5px] h-[486px] pointer-events-none">
+
+        <!-- Colonne de points colorés le long de la ligne verticale droite -->
+        <div class="hidden xl:flex absolute right-[25px] top-[184px] w-[92px] h-[452px] flex-col items-center justify-center gap-[84px] pointer-events-none">
+          <span class="size-[10px] bg-primary-rouge"></span>
+          <span class="size-[10px] bg-primary-vert"></span>
+          <span class="size-[10px] bg-primary-bleu"></span>
+          <span class="size-[10px] bg-primary-violet"></span>
+        </div>
 
         <!-- Triangle en bas à droite -->
         <svg class="absolute bottom-11 right-11 w-[36px] h-auto pointer-events-none" viewBox="0 0 35.5684 35.5684" fill="none">
@@ -346,31 +337,31 @@
       </div>
 
       <!-- ========== CONTENU (Header + Hero) ========== -->
-      <div class="relative z-10 h-full flex flex-col md:ml-[19%]">
+      <div class="relative z-10 h-full flex flex-col md:ml-[19%] xl:ml-[270px]">
 
         <!-- Header / Navbar -->
         <header class="relative">
-          <nav class="flex items-center gap-10 pl-fluid-nav pr-4 md:pr-6 py-5 md:py-7">
+          <nav class="flex items-center gap-10 lg:gap-6 xl:gap-10 pl-fluid-nav pr-4 md:pr-6 py-5 md:py-7">
 
             <!-- Logo FT -->
             <a href="/" class="shrink-0" aria-label="Florian Truchot - Accueil">
-              <img src="./assets/logo-ft.svg" alt="Florian Truchot" class="w-[54px] h-[39px]">
+              <img src="./assets/logo-ft.svg" alt="Florian Truchot" class="w-[54px] h-[39px] xl:w-[66px] xl:h-[48px]">
             </a>
 
             <!-- Menu principal - Centré -->
             <ul class="flex-1 hidden lg:flex items-center justify-center gap-2 font-mono text-body-sm leading-[1.5]" role="list">
               <li>
-                <a href="#realisations" class="flex items-center justify-center h-10 px-2 py-3 hover:text-neutral-200 transition-colors">
+                <a href="#realisations" class="flex items-center justify-center h-10 px-2 lg:px-1 xl:px-2 py-3 whitespace-nowrap hover:text-neutral-200 transition-colors">
                   RÉALISATIONS
                 </a>
               </li>
               <li>
-                <a href="#comment-ca-marche" class="flex items-center justify-center h-10 px-2 py-3 hover:text-neutral-200 transition-colors">
+                <a href="#comment-ca-marche" class="flex items-center justify-center h-10 px-2 lg:px-1 xl:px-2 py-3 whitespace-nowrap hover:text-neutral-200 transition-colors">
                   COMMENT ÇA MARCHE ?
                 </a>
               </li>
               <li>
-                <a href="#tarifs" class="flex items-center justify-center h-10 px-2 py-3 hover:text-neutral-200 transition-colors">
+                <a href="#tarifs" class="flex items-center justify-center h-10 px-2 lg:px-1 xl:px-2 py-3 whitespace-nowrap hover:text-neutral-200 transition-colors">
                   PRICING
                 </a>
               </li>
@@ -381,8 +372,8 @@
               <!-- Bordure (fond) -->
               <span class="absolute inset-0 bg-neutral-400"></span>
               <!-- Contenu -->
-              <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-700 group-hover:bg-neutral-400 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-100 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-                <span class="w-2 h-2 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+              <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-700 group-hover:bg-neutral-400 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-100 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+                <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
                 TRAVAILLONS ENSEMBLE
               </span>
             </a>
@@ -404,8 +395,8 @@
             <div class="p-6">
               <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
                 <span class="absolute inset-0 bg-neutral-400"></span>
-                <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-                  <span class="w-2 h-2 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+                <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+                  <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
                   TRAVAILLONS ENSEMBLE
                 </span>
               </a>
@@ -414,7 +405,7 @@
         </header>
 
         <!-- Hero Content -->
-        <main class="relative flex flex-col gap-fluid-gap pl-fluid-nav pr-6 pt-16 pb-12 md:pt-[86px] md:pb-[100px]">
+        <main class="relative flex flex-col gap-fluid-gap pl-fluid-nav pr-6 pt-16 pb-12 md:pt-[86px] md:pb-[100px] lg:pt-[70px] lg:pb-[104px]">
           <!-- Ligne décorative horizontale - positionnée en haut du main -->
           <svg class="absolute top-0 right-[25px] h-[85px] w-auto pointer-events-none" viewBox="0 0 895.854 85.3536" fill="none" aria-hidden="true">
             <path d="M0 0.5H351.5L379 28H815L852 65H875.5L895.5 85" class="stroke-neutral-400"/>
@@ -440,20 +431,20 @@
             <!-- Bordure (fond) -->
             <span class="absolute inset-0 bg-neutral-400"></span>
             <!-- Contenu -->
-            <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-              <span class="w-2 h-2 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+            <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+              <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
               TRAVAILLONS ENSEMBLE
             </span>
           </a>
 
-          <!-- Logos Clients -->
-          <div class="relative overflow-hidden lg:h-[92px]">
+          <!-- Logos Clients (desktop : défilement automatique, liste doublée pour une boucle sans saut) -->
+          <div class="relative overflow-hidden lg:h-[92px] lg:max-w-[739px]">
             <!-- Gradient gauche -->
             <div class="hidden lg:block absolute left-0 top-0 w-[62px] h-full bg-gradient-to-r from-neutral-700 to-transparent z-10 pointer-events-none"></div>
             <!-- Gradient droite -->
             <div class="hidden lg:block absolute right-0 top-0 w-[62px] h-full bg-gradient-to-l from-neutral-700 to-transparent z-10 pointer-events-none"></div>
 
-            <ul class="grid grid-cols-3 gap-x-4 gap-y-6 py-4 lg:flex lg:items-center lg:gap-5 lg:h-full lg:py-8" role="list" aria-label="Clients">
+            <ul class="grid grid-cols-3 gap-x-4 gap-y-6 py-4 lg:flex lg:w-max lg:items-center lg:gap-5 lg:pr-5 lg:h-full lg:py-8 lg:animate-[marquee-left_30s_linear_infinite]" role="list" aria-label="Clients">
               <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-enki.png" alt="Enki" class="max-h-full max-w-full object-contain">
               </li>
@@ -463,11 +454,29 @@
               <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-cic.png" alt="CIC" class="max-h-full max-w-full object-contain">
               </li>
-              <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
-                <img src="./assets/logo-bioderma.png" alt="Bioderma" class="max-h-full max-w-full object-contain">
+              <li class="relative overflow-hidden shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
+                <!-- Le PNG a ~33% de marge transparente en haut et en bas : recadrage repris de Figma -->
+                <img src="./assets/logo-bioderma.png" alt="Bioderma" class="absolute max-w-none left-[4.17%] top-[-67.86%] w-[91.67%] h-[235.71%]">
               </li>
               <li class="shrink-0 lg:w-[138px] h-[28px] flex items-center justify-center">
                 <img src="./assets/logo-wprock.png" alt="WP Rock" class="max-h-full max-w-full object-contain">
+              </li>
+              <!-- Copie pour la boucle (desktop uniquement) -->
+              <li class="shrink-0 lg:w-[138px] h-[28px] hidden lg:flex items-center justify-center" aria-hidden="true">
+                <img src="./assets/logo-enki.png" alt="" class="max-h-full max-w-full object-contain">
+              </li>
+              <li class="shrink-0 lg:w-[138px] h-[28px] hidden lg:flex items-center justify-center" aria-hidden="true">
+                <img src="./assets/logo-plusquepro.png" alt="" class="max-h-full max-w-full object-contain">
+              </li>
+              <li class="shrink-0 lg:w-[138px] h-[28px] hidden lg:flex items-center justify-center" aria-hidden="true">
+                <img src="./assets/logo-cic.png" alt="" class="max-h-full max-w-full object-contain">
+              </li>
+              <li class="relative overflow-hidden shrink-0 lg:w-[138px] h-[28px] hidden lg:flex items-center justify-center" aria-hidden="true">
+                <!-- Le PNG a ~33% de marge transparente en haut et en bas : recadrage repris de Figma -->
+                <img src="./assets/logo-bioderma.png" alt="" class="absolute max-w-none left-[4.17%] top-[-67.86%] w-[91.67%] h-[235.71%]">
+              </li>
+              <li class="shrink-0 lg:w-[138px] h-[28px] hidden lg:flex items-center justify-center" aria-hidden="true">
+                <img src="./assets/logo-wprock.png" alt="" class="max-h-full max-w-full object-contain">
               </li>
             </ul>
           </div>
@@ -822,8 +831,8 @@
           <!-- Bouton CTA -->
           <a href="#contact" class="inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
             <span class="absolute inset-0 bg-neutral-50"></span>
-            <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-700 group-hover:bg-neutral-50 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-100 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-              <span class="w-2 h-2 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+            <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-700 group-hover:bg-neutral-50 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-100 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+              <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
               TRAVAILLONS ENSEMBLE
             </span>
           </a>
@@ -1937,8 +1946,8 @@
         <!-- Bouton CTA -->
         <a href="#contact" class="inline-flex relative h-12 w-fit z-10 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
           <span class="absolute inset-0 bg-neutral-400"></span>
-          <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-            <span class="w-2 h-2 bg-primary-vert shrink-0" aria-hidden="true"></span>
+          <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+            <span class="w-1.5 h-1.5 bg-primary-vert shrink-0" aria-hidden="true"></span>
             TRAVAILLONS ENSEMBLE
           </span>
         </a>
@@ -2319,8 +2328,8 @@
           <!-- CTA Button -->
           <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
             <span class="absolute inset-0 bg-neutral-400"></span>
-            <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-              <span class="w-2 h-2 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+            <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+              <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
               Réservez un appel gratuit
             </span>
           </a>
@@ -2496,8 +2505,8 @@
             <!-- Bouton -->
             <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
               <span class="absolute inset-0 bg-neutral-400"></span>
-              <span class="relative flex items-center gap-2 h-[calc(100%-2px)] my-px mx-px px-6 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
-                <span class="w-2 h-2 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+              <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+                <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
                 TRAVAILLONS ENSEMBLE
               </span>
             </a>
