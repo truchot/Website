@@ -43,6 +43,7 @@
             display: ['Boldonse', 'system-ui', 'sans-serif'],
             body: ['Geist', 'system-ui', 'sans-serif'],
             mono: ['"Geist Mono"', 'monospace'],
+            price: ['"Open Sauce One"', 'system-ui', 'sans-serif'], // chiffres des prix (maquette : Open Sauce One Black)
           },
           fontSize: {
             // Fluid typography 375px -> 1440px (ajusté aux valeurs utilisées)
@@ -110,6 +111,15 @@
       font-family: 'Geist Mono';
       src: url('./fonts/Geist_Mono/static/GeistMono-SemiBold.ttf') format('truetype');
       font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Police Open Sauce One Black pour les montants des tarifs (sous-ensemble latin, fontsource) */
+    @font-face {
+      font-family: 'Open Sauce One';
+      src: url('./fonts/OpenSauceOne/OpenSauceOne-Black-latin.woff2') format('woff2');
+      font-weight: 900;
       font-style: normal;
       font-display: swap;
     }
@@ -2626,7 +2636,7 @@
 
           <!-- Prix -->
           <p class="text-center">
-            <span class="font-display text-[45px] lg:text-h2 leading-[1.4] lg:leading-[63px] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+            <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
           </p>
 
           <!-- Description -->
@@ -2691,7 +2701,7 @@
 
             <!-- Prix -->
             <p class="text-center">
-              <span class="font-display text-[45px] lg:text-h2 leading-[1.4] lg:leading-[63px] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+              <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
             </p>
 
             <!-- Description -->
