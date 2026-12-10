@@ -984,7 +984,7 @@
     <div class="relative flex flex-col gap-fluid-gap items-center w-full">
 
       <!-- Bloc titre avec coins décoratifs -->
-      <div class="relative flex flex-col gap-10 items-center w-full p-4">
+      <div class="relative flex flex-col gap-10 items-center w-full p-4 lg:p-0">
 
         <!-- Pattern de fond -->
         <div class="absolute inset-0 opacity-30 pointer-events-none" style="background: radial-gradient(ellipse at center, transparent 0%, white 100%), url('./assets/pattern-comment.png'); background-size: cover; background-position: center;"></div>
@@ -1024,59 +1024,38 @@
         </div>
       </div>
 
-      <!-- Bouton DÉCOUVREZ MES OFFRES -->
-      <div class="relative flex items-center h-[48px]">
-        <!-- Left corner -->
-        <svg class="h-[48px] w-[22px] shrink-0" viewBox="0 0 22 48" fill="none">
-          <path d="M22 48H20L0 28V0H22V48Z" fill="#232323"/>
-        </svg>
-        <!-- Center -->
-        <div class="flex items-center gap-[8px] h-[48px] bg-neutral-400 px-2">
-          <svg class="w-[24px] h-[24px] shrink-0" viewBox="0 0 24 24" fill="none">
-            <path d="M19 12L12 19M19 12L12 5M19 12H5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/>
-          </svg>
-          <span class="font-mono text-body-sm leading-[1.5] text-neutral-50 whitespace-nowrap">DÉCOUVREZ MES OFFRES</span>
-          <svg class="w-[24px] h-[24px] shrink-0" viewBox="0 0 24 24" fill="none">
-            <rect x="5" y="11" width="6" height="9" rx="1" stroke="white" stroke-width="2"/>
-            <path d="M8 11V8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8V11" stroke="white" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="12" cy="15" r="1" fill="white"/>
-          </svg>
-        </div>
-        <!-- Right corner (rotated) -->
-        <svg class="h-[48px] w-[22px] shrink-0 rotate-180" viewBox="0 0 22 48" fill="none">
-          <path d="M22 48H20L0 28V0H22V48Z" fill="#232323"/>
-        </svg>
-      </div>
+      <!-- Bouton DÉCOUVREZ MES OFFRES (composant bouton standard, vers les tarifs) -->
+      <a href="#tarifs" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+        <span class="absolute inset-0 bg-neutral-400"></span>
+        <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700 whitespace-nowrap" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
+          <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
+          DÉCOUVREZ MES OFFRES
+        </span>
+      </a>
     </div>
 
     <!-- Container principal : Illustration + Étapes -->
     <div class="flex items-start w-full">
 
-      <!-- Illustration gauche - Grille avec dessins animés (sticky centré) - Desktop only -->
-      <div id="sticky-illustration" class="hidden lg:block w-1/2 aspect-square bg-black relative overflow-hidden sticky top-[31vh] self-start">
-        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 602 602" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <!-- Fond noir -->
-          <rect width="602" height="602" fill="black"/>
-          <!-- Grille de fond - lignes intérieures uniquement (12x12 avec marge) -->
-          <g id="grid-base" stroke="#464645" stroke-width="2">
-            <!-- Lignes verticales intérieures -->
-            <line x1="51" y1="0" x2="51" y2="602"/><line x1="101" y1="0" x2="101" y2="602"/><line x1="151" y1="0" x2="151" y2="602"/><line x1="201" y1="0" x2="201" y2="602"/><line x1="251" y1="0" x2="251" y2="602"/><line x1="301" y1="0" x2="301" y2="602"/><line x1="351" y1="0" x2="351" y2="602"/><line x1="401" y1="0" x2="401" y2="602"/><line x1="451" y1="0" x2="451" y2="602"/><line x1="501" y1="0" x2="501" y2="602"/><line x1="551" y1="0" x2="551" y2="602"/>
-            <!-- Lignes horizontales intérieures -->
-            <line x1="0" y1="51" x2="602" y2="51"/><line x1="0" y1="101" x2="602" y2="101"/><line x1="0" y1="151" x2="602" y2="151"/><line x1="0" y1="201" x2="602" y2="201"/><line x1="0" y1="251" x2="602" y2="251"/><line x1="0" y1="301" x2="602" y2="301"/><line x1="0" y1="351" x2="602" y2="351"/><line x1="0" y1="401" x2="602" y2="401"/><line x1="0" y1="451" x2="602" y2="451"/><line x1="0" y1="501" x2="602" y2="501"/><line x1="0" y1="551" x2="602" y2="551"/>
+      <!-- Illustration gauche - Grille de pixels 7 colonnes (maquette : 596×780, fond #232323) (sticky centré) - Desktop only -->
+      <div id="sticky-illustration" class="hidden lg:block w-1/2 h-[780px] bg-neutral-400 rounded-l-[64px] relative overflow-hidden sticky top-[max(0px,calc(50vh-390px))] self-start">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 596 780" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+          <!-- Grille : colonnes de 85 px, rangées décalées de -36 px (lignes 1 px #464645) -->
+          <g id="grid-base" stroke="#464645" stroke-width="1">
+            <line x1="85.5" y1="0" x2="85.5" y2="780"/><line x1="170.5" y1="0" x2="170.5" y2="780"/><line x1="255.5" y1="0" x2="255.5" y2="780"/><line x1="341.5" y1="0" x2="341.5" y2="780"/><line x1="426.5" y1="0" x2="426.5" y2="780"/><line x1="511.5" y1="0" x2="511.5" y2="780"/>
+            <line x1="0" y1="49.5" x2="596" y2="49.5"/><line x1="0" y1="134.5" x2="596" y2="134.5"/><line x1="0" y1="219.5" x2="596" y2="219.5"/><line x1="0" y1="304.5" x2="596" y2="304.5"/><line x1="0" y1="389.5" x2="596" y2="389.5"/><line x1="0" y1="474.5" x2="596" y2="474.5"/><line x1="0" y1="559.5" x2="596" y2="559.5"/><line x1="0" y1="644.5" x2="596" y2="644.5"/><line x1="0" y1="729.5" x2="596" y2="729.5"/>
           </g>
 
-          <!-- Carrés morphables -->
-          <g id="morph-squares" fill="#464645">
-            <!-- 44 carrés générés par JavaScript -->
-          </g>
+          <!-- Pixels (générés par JavaScript) -->
+          <g id="morph-squares"></g>
         </svg>
       </div>
 
       <!-- Étapes à droite (scrollable) -->
-      <div class="w-full lg:w-1/2 border border-neutral-700 flex flex-col">
+      <div class="w-full lg:w-1/2 border border-neutral-700 flex flex-col lg:rounded-r-[64px] lg:overflow-hidden">
 
         <!-- Étape 1 - Active -->
-        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1113,7 +1092,7 @@
         </div>
 
         <!-- Étape 2 -->
-        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1130,9 +1109,7 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
-                <path d="M15.2322 5.23223L18.7678 8.76777M16.7322 3.73223C17.7085 2.75592 19.2915 2.75592 20.2678 3.73223C21.2441 4.70854 21.2441 6.29146 20.2678 7.26777L6.5 21.0356H3V17.4644L16.7322 3.73223Z" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <img src="./assets/icon-ball-pen-line.svg" alt="" class="w-[32px] h-[32px]">
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">002</span>
@@ -1150,7 +1127,7 @@
         </div>
 
         <!-- Étape 3 -->
-        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1167,10 +1144,7 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
-                <path d="M3 21V17L13 7L17 11L7 21H3Z" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M14.5 4L20 9.5" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <img src="./assets/icon-sticky-note-line.svg" alt="" class="w-[32px] h-[32px]">
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">003</span>
@@ -1188,7 +1162,7 @@
         </div>
 
         <!-- Étape 4 -->
-        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1205,9 +1179,7 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
-                <path d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <img src="./assets/icon-checkbox-circle-line.svg" alt="" class="w-[32px] h-[32px]">
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">004</span>
@@ -1225,7 +1197,7 @@
         </div>
 
         <!-- Étape 5 -->
-        <div class="step-item flex flex-col lg:aspect-square lg:opacity-30 transition-opacity duration-500">
+        <div class="step-item flex flex-col lg:h-[420px] lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="lg:hidden aspect-square bg-black relative overflow-hidden">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -1242,9 +1214,7 @@
           <!-- Header étape -->
           <div class="flex items-stretch">
             <div class="w-[72px] md:w-[91px] shrink-0 -ml-px border-x border-neutral-400 flex items-center justify-center py-4">
-              <svg class="w-[32px] h-[32px]" viewBox="0 0 24 24" fill="none">
-                <path d="M4 4V9H4.58152M19.9381 11C19.446 7.05369 16.0796 4 12 4C8.64262 4 5.76829 6.06817 4.58152 9M4.58152 9H9M20 20V15H19.4185M19.4185 15C18.2317 17.9318 15.3574 20 12 20C7.92038 20 4.55399 16.9463 4.06189 13M19.4185 15H15" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <img src="./assets/icon-chat-smile-line.svg" alt="" class="w-[32px] h-[32px]">
             </div>
             <div class="flex-1 flex items-center gap-2.5 p-5 md:p-8">
               <span class="font-mono text-h6 leading-[1.5] text-primary-rouge">005</span>
@@ -1283,7 +1253,10 @@
     <div class="flex flex-col gap-fluid-gap-lg items-center p-fluid-section">
 
       <!-- Bloc Titre -->
-      <div class="relative flex flex-col gap-10 items-center w-full p-4">
+      <div class="relative flex flex-col gap-10 items-center w-full p-4 lg:p-0">
+
+        <!-- Pattern de fond avec dégradé radial -->
+        <div class="absolute inset-0 opacity-[0.48] pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0%, #f6f6f6 100%), url('./assets/pattern-comment.png') repeat top left / 1024px 1024px;"></div>
 
         <!-- Coins décoratifs -->
         <div class="absolute top-0 left-0 w-[12px] h-[12px]" aria-hidden="true">
@@ -1304,7 +1277,7 @@
         </div>
 
         <!-- Petit titre -->
-        <div class="flex gap-1 items-center">
+        <div class="relative flex gap-1 items-center">
           <div class="w-[24px] h-[24px] flex items-center justify-center">
             <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
           </div>
@@ -1312,7 +1285,7 @@
         </div>
 
         <!-- Contenu titre -->
-        <div class="flex flex-col gap-6 items-center text-center w-full">
+        <div class="relative flex flex-col gap-6 items-center text-center w-full">
           <h2 class="font-display text-h1 leading-[1.52] text-neutral-700">
             Ce dont je parle <mark class="highlight highlight-rouge text-neutral-50 px-1.5 py-0.5 box-decoration-clone">quotidiennement</mark><br>
             avec mes clients
@@ -1327,7 +1300,7 @@
         <div class="flex border border-neutral-700 overflow-hidden">
           <div class="flex animate-marquee-left">
             <!-- Set 1 -->
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-vert shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-vert shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Industrialisation</span>
             </div>
             <div class="shrink-0">
@@ -1337,7 +1310,7 @@
                 <path d="M31 31V41C36.1123 40.1454 40.1454 36.1123 41 31H31Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-bleu shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-bleu shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Process</span>
             </div>
             <div class="shrink-0">
@@ -1347,7 +1320,7 @@
                 <path d="M53.1687 58C48.7528 58 42.052 54.3313 35.8604 48.1397C27.6015 39.8809 23.8289 30.7141 27.2732 27.2732C30.7141 23.8323 39.8809 27.6015 48.1397 35.8637C56.3985 44.1225 60.1711 53.2893 56.7269 56.7302C55.8658 57.5913 54.6429 58.0034 53.1687 58.0034V58ZM30.8917 27.6417C29.8329 27.6417 29.002 27.9131 28.4559 28.4559C26.0637 30.8481 28.9451 38.8523 37.0464 46.9536C45.1478 55.055 53.1519 57.9364 55.5442 55.5442C57.9364 53.1519 55.055 45.1478 46.957 37.0464C40.6917 30.7844 34.49 27.6417 30.8917 27.6417Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-rouge shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-rouge shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Automatisation</span>
             </div>
             <div class="shrink-0">
@@ -1362,22 +1335,20 @@
                 <path d="M43.9244 40.0801H40.0752V43.9215H43.9244V40.0801Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-violet shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-violet shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Collaboration</span>
             </div>
             <div class="shrink-0">
               <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="84" height="84" fill="#0E0E0E"/>
-                <path d="M35.7089 53.3547C32.4618 53.3547 30.7102 47.5043 30.7102 41.999C30.7102 36.4937 32.4618 30.645 35.7089 30.645C38.956 30.645 40.7076 36.4954 40.7076 42.0007C40.7076 47.5061 38.956 53.3565 35.7089 53.3565V53.3547ZM35.7089 32.2377C34.294 32.2377 32.3221 35.9521 32.3221 42.0007C32.3221 48.0493 34.2958 51.7638 35.7089 51.7638C37.122 51.7638 39.0957 48.0493 39.0957 42.0007C39.0957 35.9521 37.1238 32.2377 35.7089 32.2377Z" fill="white"/>
-                <path d="M39.9035 53.3547C36.6564 53.3547 34.9048 47.5043 34.9048 41.999C34.9048 36.4937 36.6564 30.645 39.9035 30.645C43.1506 30.645 44.9022 36.4954 44.9022 42.0007C44.9022 47.5061 43.1506 53.3565 39.9035 53.3565V53.3547ZM39.9035 32.2377C38.4886 32.2377 36.5167 35.9521 36.5167 42.0007C36.5167 48.0493 38.4904 51.7638 39.9035 51.7638C41.3166 51.7638 43.2903 48.0493 43.2903 42.0007C43.2903 35.9521 41.3166 32.2377 39.9035 32.2377Z" fill="white"/>
-                <path d="M44.0965 53.3547C40.8494 53.3547 39.0978 47.5043 39.0978 41.999C39.0978 36.4937 40.8494 30.645 44.0965 30.645C47.3436 30.645 49.0952 36.4954 49.0952 42.0007C49.0952 47.5061 47.3436 53.3565 44.0965 53.3565V53.3547ZM44.0965 32.2377C42.6816 32.2377 40.7097 35.9521 40.7097 42.0007C40.7097 48.0493 42.6834 51.7638 44.0965 51.7638C45.5096 51.7638 47.4833 48.0493 47.4833 42.0007C47.4833 35.9521 45.5096 32.2377 44.0965 32.2377Z" fill="white"/>
-                <path d="M48.289 53.3547C45.0419 53.3547 43.2903 47.5043 43.2903 41.999C43.2903 36.4937 45.0419 30.645 48.289 30.645C51.5361 30.645 53.2877 36.4954 53.2877 42.0007C53.2877 47.5061 51.5361 53.3565 48.289 53.3565V53.3547ZM48.289 32.2377C46.8741 32.2377 44.9022 35.9521 44.9022 42.0007C44.9022 48.0493 46.8759 51.7638 48.289 51.7638C49.7021 51.7638 51.6758 48.0493 51.6758 42.0007C51.6758 35.9521 49.7021 32.2377 48.289 32.2377Z" fill="white"/>
-                <path d="M57.4627 41.5425H26.5374V42.4591H57.4627V41.5425Z" fill="white"/>
-                <path d="M58 41.0117H26V42.9902H58V41.0117Z" fill="white"/>
+                <circle cx="42" cy="31.647" r="5.647" fill="white"/>
+                <circle cx="42" cy="52.353" r="5.647" fill="white"/>
+                <circle cx="52.353" cy="42" r="5.647" fill="white"/>
+                <circle cx="31.647" cy="42" r="5.647" fill="white"/>
               </svg>
             </div>
             <!-- Set 2 (duplicate for seamless loop) -->
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-vert shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-vert shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Industrialisation</span>
             </div>
             <div class="shrink-0">
@@ -1387,7 +1358,7 @@
                 <path d="M31 31V41C36.1123 40.1454 40.1454 36.1123 41 31H31Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-bleu shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-bleu shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Process</span>
             </div>
             <div class="shrink-0">
@@ -1397,7 +1368,7 @@
                 <path d="M53.1687 58C48.7528 58 42.052 54.3313 35.8604 48.1397C27.6015 39.8809 23.8289 30.7141 27.2732 27.2732C30.7141 23.8323 39.8809 27.6015 48.1397 35.8637C56.3985 44.1225 60.1711 53.2893 56.7269 56.7302C55.8658 57.5913 54.6429 58.0034 53.1687 58.0034V58ZM30.8917 27.6417C29.8329 27.6417 29.002 27.9131 28.4559 28.4559C26.0637 30.8481 28.9451 38.8523 37.0464 46.9536C45.1478 55.055 53.1519 57.9364 55.5442 55.5442C57.9364 53.1519 55.055 45.1478 46.957 37.0464C40.6917 30.7844 34.49 27.6417 30.8917 27.6417Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-rouge shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-rouge shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Automatisation</span>
             </div>
             <div class="shrink-0">
@@ -1412,18 +1383,16 @@
                 <path d="M43.9244 40.0801H40.0752V43.9215H43.9244V40.0801Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-violet shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-violet shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Collaboration</span>
             </div>
             <div class="shrink-0">
               <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="84" height="84" fill="#0E0E0E"/>
-                <path d="M35.7089 53.3547C32.4618 53.3547 30.7102 47.5043 30.7102 41.999C30.7102 36.4937 32.4618 30.645 35.7089 30.645C38.956 30.645 40.7076 36.4954 40.7076 42.0007C40.7076 47.5061 38.956 53.3565 35.7089 53.3565V53.3547ZM35.7089 32.2377C34.294 32.2377 32.3221 35.9521 32.3221 42.0007C32.3221 48.0493 34.2958 51.7638 35.7089 51.7638C37.122 51.7638 39.0957 48.0493 39.0957 42.0007C39.0957 35.9521 37.1238 32.2377 35.7089 32.2377Z" fill="white"/>
-                <path d="M39.9035 53.3547C36.6564 53.3547 34.9048 47.5043 34.9048 41.999C34.9048 36.4937 36.6564 30.645 39.9035 30.645C43.1506 30.645 44.9022 36.4954 44.9022 42.0007C44.9022 47.5061 43.1506 53.3565 39.9035 53.3565V53.3547ZM39.9035 32.2377C38.4886 32.2377 36.5167 35.9521 36.5167 42.0007C36.5167 48.0493 38.4904 51.7638 39.9035 51.7638C41.3166 51.7638 43.2903 48.0493 43.2903 42.0007C43.2903 35.9521 41.3166 32.2377 39.9035 32.2377Z" fill="white"/>
-                <path d="M44.0965 53.3547C40.8494 53.3547 39.0978 47.5043 39.0978 41.999C39.0978 36.4937 40.8494 30.645 44.0965 30.645C47.3436 30.645 49.0952 36.4954 49.0952 42.0007C49.0952 47.5061 47.3436 53.3565 44.0965 53.3565V53.3547ZM44.0965 32.2377C42.6816 32.2377 40.7097 35.9521 40.7097 42.0007C40.7097 48.0493 42.6834 51.7638 44.0965 51.7638C45.5096 51.7638 47.4833 48.0493 47.4833 42.0007C47.4833 35.9521 45.5096 32.2377 44.0965 32.2377Z" fill="white"/>
-                <path d="M48.289 53.3547C45.0419 53.3547 43.2903 47.5043 43.2903 41.999C43.2903 36.4937 45.0419 30.645 48.289 30.645C51.5361 30.645 53.2877 36.4954 53.2877 42.0007C53.2877 47.5061 51.5361 53.3565 48.289 53.3565V53.3547ZM48.289 32.2377C46.8741 32.2377 44.9022 35.9521 44.9022 42.0007C44.9022 48.0493 46.8759 51.7638 48.289 51.7638C49.7021 51.7638 51.6758 48.0493 51.6758 42.0007C51.6758 35.9521 49.7021 32.2377 48.289 32.2377Z" fill="white"/>
-                <path d="M57.4627 41.5425H26.5374V42.4591H57.4627V41.5425Z" fill="white"/>
-                <path d="M58 41.0117H26V42.9902H58V41.0117Z" fill="white"/>
+                <circle cx="42" cy="31.647" r="5.647" fill="white"/>
+                <circle cx="42" cy="52.353" r="5.647" fill="white"/>
+                <circle cx="52.353" cy="42" r="5.647" fill="white"/>
+                <circle cx="31.647" cy="42" r="5.647" fill="white"/>
               </svg>
             </div>
           </div>
@@ -1433,15 +1402,17 @@
         <div class="flex border border-neutral-700 border-t-0 overflow-hidden">
           <div class="flex animate-marquee-right">
             <!-- Set 1 -->
-            <!-- Icône Industrialisation -->
+            <!-- Icône 4 points -->
             <div class="shrink-0">
               <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="84" height="84" fill="#0E0E0E"/>
-                <path d="M45.9222 58H26V26H58V45.9222C58 52.5798 52.5832 57.9966 45.9256 57.9966L45.9222 58ZM28.0174 55.9826H45.9222C51.4668 55.9826 55.9792 51.4702 55.9792 45.9256V28.0174H28.0174V55.9826Z" fill="white"/>
-                <path d="M31 31V41C36.1123 40.1454 40.1454 36.1123 41 31H31Z" fill="white"/>
+                <circle cx="42" cy="31.647" r="5.647" fill="white"/>
+                <circle cx="42" cy="52.353" r="5.647" fill="white"/>
+                <circle cx="52.353" cy="42" r="5.647" fill="white"/>
+                <circle cx="31.647" cy="42" r="5.647" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-marine shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-marine shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Intelligence Artificielle</span>
             </div>
             <!-- Icône IA -->
@@ -1457,7 +1428,7 @@
                 <path d="M57 49L57 52.6828C57 55.0633 55.0633 57 52.6828 57L49 57L49 55.7291L52.6828 55.7291C54.3623 55.7291 55.73 54.3623 55.7301 52.6818L55.7301 48.999L57.001 48.999L57 49Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-vert shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-vert shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Qualité</span>
             </div>
             <!-- Icône Qualité -->
@@ -1472,7 +1443,7 @@
                 <path d="M58 41.0117H26V42.9902H58V41.0117Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-bleu shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-bleu shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Formation</span>
             </div>
             <!-- Icône Formation -->
@@ -1485,19 +1456,21 @@
                 <path d="M41.6239 57.9468H38.7594V50.6496L34.017 45.9089H26.7197V43.0444H35.2039L41.6239 49.4626V57.9468Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-rouge shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-rouge shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Industrialisation</span>
             </div>
             <!-- Set 2 (duplicate for seamless loop) -->
-            <!-- Icône Industrialisation -->
+            <!-- Icône 4 points -->
             <div class="shrink-0">
               <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="84" height="84" fill="#0E0E0E"/>
-                <path d="M45.9222 58H26V26H58V45.9222C58 52.5798 52.5832 57.9966 45.9256 57.9966L45.9222 58ZM28.0174 55.9826H45.9222C51.4668 55.9826 55.9792 51.4702 55.9792 45.9256V28.0174H28.0174V55.9826Z" fill="white"/>
-                <path d="M31 31V41C36.1123 40.1454 40.1454 36.1123 41 31H31Z" fill="white"/>
+                <circle cx="42" cy="31.647" r="5.647" fill="white"/>
+                <circle cx="42" cy="52.353" r="5.647" fill="white"/>
+                <circle cx="52.353" cy="42" r="5.647" fill="white"/>
+                <circle cx="31.647" cy="42" r="5.647" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-marine shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-marine shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Intelligence Artificielle</span>
             </div>
             <!-- Icône IA -->
@@ -1513,7 +1486,7 @@
                 <path d="M57 49L57 52.6828C57 55.0633 55.0633 57 52.6828 57L49 57L49 55.7291L52.6828 55.7291C54.3623 55.7291 55.73 54.3623 55.7301 52.6818L55.7301 48.999L57.001 48.999L57 49Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-vert shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-vert shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Qualité</span>
             </div>
             <!-- Icône Qualité -->
@@ -1528,7 +1501,7 @@
                 <path d="M58 41.0117H26V42.9902H58V41.0117Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-bleu shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-bleu shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Formation</span>
             </div>
             <!-- Icône Formation -->
@@ -1541,12 +1514,58 @@
                 <path d="M41.6239 57.9468H38.7594V50.6496L34.017 45.9089H26.7197V43.0444H35.2039L41.6239 49.4626V57.9468Z" fill="white"/>
               </svg>
             </div>
-            <div class="flex items-center h-[84px] px-[32px] bg-primary-rouge shrink-0">
+            <div class="flex items-center lg:items-end lg:pb-[15px] h-[84px] px-[32px] bg-primary-rouge shrink-0">
               <span class="font-display text-h2 leading-[1.4] text-neutral-50">Industrialisation</span>
             </div>
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Démarrer en moins de 5 minutes (Figma 2038:1532) -->
+  <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:min-h-[900px]">
+
+    <!-- Bloc Titre -->
+    <div class="relative flex flex-col gap-10 items-center w-full">
+
+      <!-- Pattern de fond avec dégradé radial -->
+      <div class="absolute inset-0 opacity-[0.32] pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 0%, #0e0e0e 100%), url('./assets/pattern-dots.png') repeat top left / 1024px 1024px;"></div>
+
+      <!-- Coins décoratifs -->
+      <div class="absolute top-0 left-0 w-[12px] h-[12px]" aria-hidden="true">
+        <div class="absolute top-0 left-0 w-[12px] h-px bg-neutral-50"></div>
+        <div class="absolute top-0 left-0 w-px h-[12px] bg-neutral-50"></div>
+      </div>
+      <div class="absolute top-0 right-0 w-[12px] h-[12px]" aria-hidden="true">
+        <div class="absolute top-0 right-0 w-[12px] h-px bg-neutral-50"></div>
+        <div class="absolute top-0 right-0 w-px h-[12px] bg-neutral-50"></div>
+      </div>
+      <div class="absolute bottom-0 left-0 w-[12px] h-[12px]" aria-hidden="true">
+        <div class="absolute bottom-0 left-0 w-[12px] h-px bg-neutral-50"></div>
+        <div class="absolute bottom-0 left-0 w-px h-[12px] bg-neutral-50"></div>
+      </div>
+      <div class="absolute bottom-0 right-0 w-[12px] h-[12px]" aria-hidden="true">
+        <div class="absolute bottom-0 right-0 w-[12px] h-px bg-neutral-50"></div>
+        <div class="absolute bottom-0 right-0 w-px h-[12px] bg-neutral-50"></div>
+      </div>
+
+      <!-- Petit titre (texte copié de « Réalisations » dans la maquette : à confirmer) -->
+      <div class="relative flex gap-1 items-center">
+        <div class="w-[24px] h-[24px] flex items-center justify-center">
+          <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
+        </div>
+        <p class="font-mono text-body-sm leading-[1.5] text-neutral-300">ILS NOUS FONT CONFIANCE</p>
+      </div>
+
+      <!-- Contenu titre -->
+      <div class="relative flex flex-col gap-6 items-center text-center w-full">
+        <h2 class="font-display text-h1 leading-[1.52] text-neutral-50">
+          Démarrer en moins de <mark class="highlight highlight-violet text-neutral-50 px-1.5 py-0.5 box-decoration-clone">5 minutes</mark>
+        </h2>
+        <!-- Sous-titre copié de « Réalisations » dans la maquette : à confirmer -->
+        <p class="font-body text-h5 leading-[1.2] text-neutral-200">Des agences ambitieuses, des startups un peu barjots, des boîtes qui veulent envoyer du lourd en arrêtant la bricole.</p>
       </div>
     </div>
   </section>
@@ -2878,153 +2897,65 @@
     })();
   </script>
 
-  <!-- Script pour l'animation morph des carrés -->
+  <!-- Script : pixels de l'illustration « Comment ça marche » (déplacement au scroll) -->
   <script>
     (function() {
-      // Positions des carrés pour chaque étape (44 carrés max)
-      // Position [-1, -1] = carré invisible (hors écran)
-      const positions = [
-        // Étape 1 (20 carrés visibles)
-        [[301,401],[351,401],[401,351],[401,301],[351,251],[201,251],[151,201],[151,151],[101,201],[451,201],[251,201],[301,201],[251,301],[301,301],[401,201],[401,151],[151,351],[151,301],[251,401],[201,401],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1]],
-        // Étape 2 (30 carrés visibles)
-        [[251,201],[201,201],[151,201],[151,251],[151,301],[151,351],[101,401],[101,451],[201,351],[251,351],[201,401],[301,351],[351,351],[351,401],[401,351],[451,401],[451,451],[401,251],[401,301],[401,201],[201,151],[201,101],[251,251],[251,301],[301,201],[351,201],[351,151],[351,101],[301,251],[301,301],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1]],
-        // Étape 3 (38 carrés visibles)
-        [[101,251],[101,301],[151,201],[201,201],[201,301],[251,301],[251,251],[251,201],[301,251],[301,201],[351,201],[401,201],[401,251],[351,301],[301,301],[401,301],[401,351],[151,301],[151,251],[151,351],[151,401],[451,251],[351,401],[351,451],[451,301],[501,351],[501,301],[51,351],[51,301],[501,401],[51,401],[351,151],[401,101],[401,401],[201,401],[201,451],[151,101],[201,151],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1]],
-        // Étape 4 (38 carrés visibles)
-        [[251,151],[201,101],[151,151],[151,301],[151,201],[151,251],[151,351],[101,201],[51,151],[101,401],[51,401],[201,351],[201,301],[101,351],[251,351],[451,201],[451,351],[501,401],[451,401],[401,301],[401,201],[401,251],[401,351],[351,351],[351,301],[351,401],[201,401],[501,151],[301,351],[401,151],[251,201],[251,251],[201,151],[301,151],[351,101],[351,151],[301,201],[301,251],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1],[-1,-1]],
-        // Étape 5 (44 carrés visibles)
-        [[251,151],[251,101],[251,201],[201,201],[201,251],[151,251],[151,301],[151,351],[101,351],[51,401],[151,401],[201,401],[201,451],[151,501],[151,151],[101,151],[101,101],[51,51],[301,151],[301,101],[401,151],[451,151],[501,101],[501,51],[301,201],[301,251],[251,251],[301,301],[301,351],[251,301],[251,351],[301,401],[251,401],[351,201],[351,251],[351,401],[351,451],[401,501],[401,401],[401,301],[401,351],[451,351],[501,401],[401,251]]
-      ];
-
-      const TOTAL_SQUARES = 44;
-      const TOTAL_DURATION = 350; // durée totale (plus rapide)
-      const FLICKER_SPEED = 35; // vitesse du clignotement
-
-      // Positions de grille valides
-      const gridPositions = [];
-      for (let x = 1; x <= 451; x += 50) {
-        for (let y = 1; y <= 451; y += 50) {
-          gridPositions.push([x, y]);
-        }
-      }
-
-      // Créer les carrés dans le SVG desktop
-      const morphGroup = document.getElementById('morph-squares');
-      const squares = [];
-
-      for (let i = 0; i < TOTAL_SQUARES; i++) {
-        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-        rect.setAttribute('width', '50');
-        rect.setAttribute('height', '50');
-
-        const startPos = positions[0][i];
-        if (startPos[0] === -1) {
-          rect.setAttribute('x', '-100');
-          rect.setAttribute('y', '-100');
-          rect.style.opacity = '0';
-        } else {
-          rect.setAttribute('x', startPos[0]);
-          rect.setAttribute('y', startPos[1]);
-        }
-
-        morphGroup.appendChild(rect);
-        squares.push(rect);
-      }
-
-      let currentStep = 0;
-      let isAnimating = false;
-
-      function getRandomGridPos() {
-        return gridPositions[Math.floor(Math.random() * gridPositions.length)];
-      }
-
-      function morphToStep(stepIndex) {
-        if (stepIndex === currentStep || isAnimating) return;
-        isAnimating = true;
-
-        const targetPositions = positions[stepIndex];
-        const startTime = Date.now();
-
-        // Cacher immédiatement les carrés qui ne seront pas dans l'illustration cible
-        squares.forEach((rect, i) => {
-          const willBeVisible = targetPositions[i][0] !== -1;
-          if (!willBeVisible) {
-            rect.setAttribute('x', '-100');
-            rect.setAttribute('y', '-100');
-            rect.style.opacity = '0';
-          }
-        });
-
-        const flicker = setInterval(() => {
-          const elapsed = Date.now() - startTime;
-          const progress = elapsed / TOTAL_DURATION; // 0 à 1
-
-          squares.forEach((rect, i) => {
-            const willBeVisible = targetPositions[i][0] !== -1;
-
-            // Seuls les carrés de l'illustration cible participent
-            if (!willBeVisible) return;
-
-            // Décider si ce carré est visible ce frame
-            const shouldShow = Math.random() > 0.25;
-
-            if (shouldShow) {
-              rect.style.opacity = '1';
-
-              // Plus on avance, plus on montre la position finale
-              if (Math.random() < progress) {
-                rect.setAttribute('x', targetPositions[i][0]);
-                rect.setAttribute('y', targetPositions[i][1]);
-              } else {
-                // Position aléatoire
-                const randomPos = getRandomGridPos();
-                rect.setAttribute('x', randomPos[0]);
-                rect.setAttribute('y', randomPos[1]);
-              }
-            } else {
-              rect.style.opacity = '0';
-            }
-          });
-
-          // Fin de l'animation
-          if (elapsed >= TOTAL_DURATION) {
-            clearInterval(flicker);
-
-            // Stabiliser sur les positions finales
-            squares.forEach((rect, i) => {
-              const pos = targetPositions[i];
-              if (pos[0] !== -1) {
-                rect.setAttribute('x', pos[0]);
-                rect.setAttribute('y', pos[1]);
-                rect.style.opacity = '1';
-              } else {
-                rect.setAttribute('x', '-100');
-                rect.setAttribute('y', '-100');
-                rect.style.opacity = '0';
-              }
-            });
-
-            currentStep = stepIndex;
-            isAnimating = false;
-          }
-        }, FLICKER_SPEED);
-      }
-
-      // Observer pour les étapes
+      const group = document.getElementById('morph-squares');
       const steps = document.querySelectorAll('.step-item');
+      if (!group || !steps.length) return;
+
+      // Grille maquette (viewBox 596×780) : colonnes de 85 px, rangées décalées de -36 px
+      const COLS = [0, 85, 170, 255, 341, 426, 511];
+      const ROWS = [-36, 49, 134, 219, 304, 389, 474, 559, 644, 729];
+      const G = '#464645', BL = '#1180e1', RO = '#f64710', VE = '#22612c', VI = '#bd86eb', MA = '#080c53';
+
+      // Pixels par étape : [colonne, rangée, couleur] — Figma 2038:1420 (loupe colorée) et 2038:2003 (stylo)
+      const LOUPE = [[2,2,BL],[3,2,G],[1,3,G],[4,3,G],[1,4,G],[4,4,RO],[1,5,VE],[4,5,G],[2,6,G],[3,6,VI],[5,7,MA]];
+      const STYLO = [[4,3,G],[5,3,G],[3,4,G],[5,4,G],[2,5,G],[4,5,G],[2,6,G],[3,6,G],[1,7,G]];
+      // Étapes 3 à 5 : grilles vides dans la maquette (Group 2295) → provisoire, à remplacer par les dessins de la designer
+      const shapes = [LOUPE, STYLO, LOUPE, STYLO, LOUPE];
+
+      const count = Math.max(...shapes.map((s) => s.length));
+      const pixels = Array.from({ length: count }, () => {
+        const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        r.setAttribute('width', '86');
+        r.setAttribute('height', '86');
+        r.setAttribute('stroke', '#464645');
+        group.appendChild(r);
+        return r;
+      });
+
+      // Chaque pixel glisse de sa place dans le dessin courant vers sa place dans le suivant
+      function show(stepIndex) {
+        const shape = shapes[stepIndex];
+        pixels.forEach((r, i) => {
+          const p = shape[i];
+          if (!p) { r.style.opacity = '0'; return; }
+          r.style.opacity = '1';
+          r.style.transform = `translate(${COLS[p[0]]}px, ${ROWS[p[1]]}px)`;
+          r.style.fill = p[2];
+        });
+      }
+
+      show(0);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        requestAnimationFrame(() => pixels.forEach((r) => {
+          r.style.transition = 'transform .7s cubic-bezier(.65,0,.35,1), fill .7s, opacity .4s';
+        }));
+      }
 
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
           const stepIndex = Array.from(steps).indexOf(entry.target);
 
           // Classes lg: : le fondu ne s'applique qu'en desktop (illustration sticky)
           if (entry.isIntersecting) {
-            entry.target.classList.remove('lg:opacity-30');
+            entry.target.classList.remove('lg:opacity-[0.24]');
             entry.target.classList.add('lg:opacity-100');
-            morphToStep(stepIndex);
+            show(stepIndex);
           } else {
             entry.target.classList.remove('lg:opacity-100');
-            entry.target.classList.add('lg:opacity-30');
+            entry.target.classList.add('lg:opacity-[0.24]');
           }
         });
       }, {
@@ -3032,7 +2963,7 @@
         threshold: 0.5
       });
 
-      steps.forEach(step => observer.observe(step));
+      steps.forEach((step) => observer.observe(step));
     })();
   </script>
 
