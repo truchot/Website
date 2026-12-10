@@ -339,6 +339,17 @@
     mark.highlight-violet::before {
       background-color: #bd86eb;
     }
+    /* Surlignage qui se déroule de gauche à droite quand le titre arrive à l'écran. Classe hl-anim posée par
+       le script (animations autorisées) : sans elle, le surlignage est affiché d'emblée. En attendant son
+       fond, le mot garde la couleur du titre (sinon « ensemble », en blanc, disparaît sur fond blanc). */
+    .hl-anim mark.highlight { transition: color .2s .5s; } /* le mot change de couleur une fois le fond passé */
+    .hl-anim mark.highlight:not(.is-in) { color: inherit; }
+    .hl-anim mark.highlight::before {
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .6s cubic-bezier(.65, 0, .35, 1);
+    }
+    .hl-anim mark.highlight.is-in::before { transform: none; }
   </style>
 </head>
 <body class="bg-neutral-700 text-neutral-50 antialiased overflow-x-hidden">
@@ -3528,6 +3539,23 @@
       });
 
       steps.forEach((step) => observer.observe(step));
+    })();
+  </script>
+
+  <!-- Script : surlignages des titres, déroulés à leur arrivée à l'écran (une seule fois) -->
+  <script>
+    (function() {
+      const marks = document.querySelectorAll('mark.highlight');
+      if (!marks.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('hl-anim');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -15% 0px', threshold: 0.5 });
+      marks.forEach((mark) => observer.observe(mark));
     })();
   </script>
 
