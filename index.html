@@ -3442,7 +3442,7 @@
     })();
   </script>
 
-  <!-- Script : pixels de l'illustration « Comment ça marche » (déplacement au scroll) -->
+  <!-- Script : pixels de l'illustration « Comment ça marche » (clignotement 8-bit au changement d'étape) -->
   <script>
     (function() {
       const group = document.getElementById('morph-squares');
@@ -3464,22 +3464,47 @@
         return r;
       });
 
-      // Chaque pixel glisse de sa place dans le dessin courant vers sa place dans le suivant
-      function show(stepIndex) {
-        const shape = shapes[stepIndex];
-        pixels.forEach((r, i) => {
-          const p = shape[i];
-          if (!p) { r.style.opacity = '0'; return; }
-          r.style.opacity = '1';
-          r.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
-        });
+      // Animation « 8-bit » de la version initiale : les pixels du dessin suivant clignotent sur des cases
+      // au hasard, puis se posent de plus en plus souvent à leur place, jusqu'au dessin final
+      const DURATION = 350; // durée du clignotement (ms)
+      const FRAME = 35;     // une image toutes les 35 ms
+      const cells = [];
+      for (let x = 1; x <= 451; x += 50) for (let y = 1; y <= 451; y += 50) cells.push([x, y]);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function place(r, p) {
+        if (!p) { r.style.opacity = '0'; return; }
+        r.setAttribute('x', p[0]);
+        r.setAttribute('y', p[1]);
+        r.style.opacity = '1';
       }
 
-      show(0);
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        requestAnimationFrame(() => pixels.forEach((r) => {
-          r.style.transition = 'transform .7s cubic-bezier(.65,0,.35,1), opacity .4s';
-        }));
+      let current = 0;
+      let timer = null;
+      pixels.forEach((r, i) => place(r, shapes[0][i]));
+
+      function show(stepIndex) {
+        if (stepIndex === current) return;
+        current = stepIndex;
+        const shape = shapes[stepIndex];
+        // Une nouvelle étape relance le clignotement vers son dessin (un scroll rapide finit toujours sur la bonne)
+        clearInterval(timer);
+        if (reduce) { pixels.forEach((r, i) => place(r, shape[i])); return; }
+        pixels.forEach((r, i) => { if (!shape[i]) place(r, null); });
+        const start = performance.now();
+        timer = setInterval(() => {
+          const progress = (performance.now() - start) / DURATION;
+          if (progress >= 1) {
+            clearInterval(timer);
+            pixels.forEach((r, i) => place(r, shape[i]));
+            return;
+          }
+          pixels.forEach((r, i) => {
+            if (!shape[i]) return;
+            if (Math.random() < 0.25) { r.style.opacity = '0'; return; }
+            place(r, Math.random() < progress ? shape[i] : cells[Math.floor(Math.random() * cells.length)]);
+          });
+        }, FRAME);
       }
 
       const observer = new IntersectionObserver((entries) => {
