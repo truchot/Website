@@ -234,12 +234,12 @@
       z-index: 1;
     }
 
-    /* Desktop (maquette) : cartes de 446px minimum, auteur calé en bas, 40px entre le texte et l'auteur */
+    /* Desktop : 40px entre le texte et l'auteur ; la hauteur suit le contenu (plus de minimum de 446px
+       de la maquette, qui laissait un grand vide sous les témoignages courts) */
     @media (min-width: 1024px) {
       .testimonial-card {
         display: flex;
         flex-direction: column;
-        min-height: 446px;
       }
       .testimonial-card-content {
         flex: 1;
@@ -966,11 +966,11 @@
         <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
-            <div class="w-[10px] h-[10px] bg-primary-rouge"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-primary-rouge"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Organisation<br>technique</h3>
@@ -989,11 +989,11 @@
         <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-primary-violet"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-primary-violet"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Création<br>de process</h3>
@@ -1012,11 +1012,11 @@
         <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-primary-bleu"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-primary-bleu"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Design<br>System</h3>
@@ -1035,11 +1035,11 @@
         <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[12%] lg:py-[6.9%]">
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-neutral-400"></div>
-            <div class="w-[10px] h-[10px] bg-primary-vert"></div>
+          <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-neutral-400"></div>
+            <div class="w-[6px] h-[6px] lg:w-[10px] lg:h-[10px] bg-primary-vert"></div>
           </div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
             <h3 class="font-display text-h3 leading-[1.44] text-neutral-50">Intégration<br>Front-End</h3>
@@ -1152,11 +1152,11 @@
 
       <!-- Aperçu gauche, carré : les blobs pixelisés des illustrations mobiles ; au scroll, les pixels glissent d'un blob à l'autre (sticky centré) - Desktop only -->
       <div id="sticky-illustration" class="hidden lg:block w-1/2 aspect-square bg-black rounded-l-[64px] relative overflow-hidden sticky top-[max(0px,calc(50vh-25cqw))] self-start">
-        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Grille 10×10, identique aux illustrations mobiles -->
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 602 602" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Grille 12×12, identique aux illustrations mobiles -->
           <g stroke="#464645" stroke-width="2">
-            <line x1="51" y1="0" x2="51" y2="502"/><line x1="101" y1="0" x2="101" y2="502"/><line x1="151" y1="0" x2="151" y2="502"/><line x1="201" y1="0" x2="201" y2="502"/><line x1="251" y1="0" x2="251" y2="502"/><line x1="301" y1="0" x2="301" y2="502"/><line x1="351" y1="0" x2="351" y2="502"/><line x1="401" y1="0" x2="401" y2="502"/><line x1="451" y1="0" x2="451" y2="502"/>
-            <line x1="0" y1="51" x2="502" y2="51"/><line x1="0" y1="101" x2="502" y2="101"/><line x1="0" y1="151" x2="502" y2="151"/><line x1="0" y1="201" x2="502" y2="201"/><line x1="0" y1="251" x2="502" y2="251"/><line x1="0" y1="301" x2="502" y2="301"/><line x1="0" y1="351" x2="502" y2="351"/><line x1="0" y1="401" x2="502" y2="401"/><line x1="0" y1="451" x2="502" y2="451"/>
+            <line x1="51" y1="0" x2="51" y2="602"/><line x1="101" y1="0" x2="101" y2="602"/><line x1="151" y1="0" x2="151" y2="602"/><line x1="201" y1="0" x2="201" y2="602"/><line x1="251" y1="0" x2="251" y2="602"/><line x1="301" y1="0" x2="301" y2="602"/><line x1="351" y1="0" x2="351" y2="602"/><line x1="401" y1="0" x2="401" y2="602"/><line x1="451" y1="0" x2="451" y2="602"/><line x1="501" y1="0" x2="501" y2="602"/><line x1="551" y1="0" x2="551" y2="602"/>
+            <line x1="0" y1="51" x2="602" y2="51"/><line x1="0" y1="101" x2="602" y2="101"/><line x1="0" y1="151" x2="602" y2="151"/><line x1="0" y1="201" x2="602" y2="201"/><line x1="0" y1="251" x2="602" y2="251"/><line x1="0" y1="301" x2="602" y2="301"/><line x1="0" y1="351" x2="602" y2="351"/><line x1="0" y1="401" x2="602" y2="401"/><line x1="0" y1="451" x2="602" y2="451"/><line x1="0" y1="501" x2="602" y2="501"/><line x1="0" y1="551" x2="602" y2="551"/>
           </g>
 
           <!-- Pixels (générés par JavaScript à partir des illustrations mobiles) -->
@@ -1171,14 +1171,14 @@
         <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
-            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <rect width="502" height="502" fill="black"/>
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 602 602" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect width="602" height="602" fill="black"/>
               <g stroke="#464645" stroke-width="2">
-                <line x1="51" y1="0" x2="51" y2="502"/><line x1="101" y1="0" x2="101" y2="502"/><line x1="151" y1="0" x2="151" y2="502"/><line x1="201" y1="0" x2="201" y2="502"/><line x1="251" y1="0" x2="251" y2="502"/><line x1="301" y1="0" x2="301" y2="502"/><line x1="351" y1="0" x2="351" y2="502"/><line x1="401" y1="0" x2="401" y2="502"/><line x1="451" y1="0" x2="451" y2="502"/>
-                <line x1="0" y1="51" x2="502" y2="51"/><line x1="0" y1="101" x2="502" y2="101"/><line x1="0" y1="151" x2="502" y2="151"/><line x1="0" y1="201" x2="502" y2="201"/><line x1="0" y1="251" x2="502" y2="251"/><line x1="0" y1="301" x2="502" y2="301"/><line x1="0" y1="351" x2="502" y2="351"/><line x1="0" y1="401" x2="502" y2="401"/><line x1="0" y1="451" x2="502" y2="451"/>
+                <line x1="51" y1="0" x2="51" y2="602"/><line x1="101" y1="0" x2="101" y2="602"/><line x1="151" y1="0" x2="151" y2="602"/><line x1="201" y1="0" x2="201" y2="602"/><line x1="251" y1="0" x2="251" y2="602"/><line x1="301" y1="0" x2="301" y2="602"/><line x1="351" y1="0" x2="351" y2="602"/><line x1="401" y1="0" x2="401" y2="602"/><line x1="451" y1="0" x2="451" y2="602"/><line x1="501" y1="0" x2="501" y2="602"/><line x1="551" y1="0" x2="551" y2="602"/>
+                <line x1="0" y1="51" x2="602" y2="51"/><line x1="0" y1="101" x2="602" y2="101"/><line x1="0" y1="151" x2="602" y2="151"/><line x1="0" y1="201" x2="602" y2="201"/><line x1="0" y1="251" x2="602" y2="251"/><line x1="0" y1="301" x2="602" y2="301"/><line x1="0" y1="351" x2="602" y2="351"/><line x1="0" y1="401" x2="602" y2="401"/><line x1="0" y1="451" x2="602" y2="451"/><line x1="0" y1="501" x2="602" y2="501"/><line x1="0" y1="551" x2="602" y2="551"/>
               </g>
               <g fill="#464645">
-                <rect x="251" y="351" width="50" height="50"/><rect x="301" y="351" width="50" height="50"/><rect x="351" y="301" width="50" height="50"/><rect x="351" y="251" width="50" height="50"/><rect x="301" y="201" width="50" height="50"/><rect x="151" y="201" width="50" height="50"/><rect x="101" y="151" width="50" height="50"/><rect x="101" y="101" width="50" height="50"/><rect x="51" y="151" width="50" height="50"/><rect x="401" y="151" width="50" height="50"/><rect x="201" y="151" width="50" height="50"/><rect x="251" y="151" width="50" height="50"/><rect x="201" y="251" width="50" height="50"/><rect x="251" y="251" width="50" height="50"/><rect x="351" y="151" width="50" height="50"/><rect x="351" y="101" width="50" height="50"/><rect x="101" y="301" width="50" height="50"/><rect x="101" y="251" width="50" height="50"/><rect x="201" y="351" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/>
+                <rect x="301" y="401" width="50" height="50"/><rect x="351" y="401" width="50" height="50"/><rect x="401" y="351" width="50" height="50"/><rect x="401" y="301" width="50" height="50"/><rect x="351" y="251" width="50" height="50"/><rect x="201" y="251" width="50" height="50"/><rect x="151" y="201" width="50" height="50"/><rect x="151" y="151" width="50" height="50"/><rect x="101" y="201" width="50" height="50"/><rect x="451" y="201" width="50" height="50"/><rect x="251" y="201" width="50" height="50"/><rect x="301" y="201" width="50" height="50"/><rect x="251" y="301" width="50" height="50"/><rect x="301" y="301" width="50" height="50"/><rect x="401" y="201" width="50" height="50"/><rect x="401" y="151" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="151" y="301" width="50" height="50"/><rect x="251" y="401" width="50" height="50"/><rect x="201" y="401" width="50" height="50"/>
               </g>
             </svg>
           </div>
@@ -1211,14 +1211,14 @@
         <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
-            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <rect width="502" height="502" fill="black"/>
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 602 602" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect width="602" height="602" fill="black"/>
               <g stroke="#464645" stroke-width="2">
-                <line x1="51" y1="0" x2="51" y2="502"/><line x1="101" y1="0" x2="101" y2="502"/><line x1="151" y1="0" x2="151" y2="502"/><line x1="201" y1="0" x2="201" y2="502"/><line x1="251" y1="0" x2="251" y2="502"/><line x1="301" y1="0" x2="301" y2="502"/><line x1="351" y1="0" x2="351" y2="502"/><line x1="401" y1="0" x2="401" y2="502"/><line x1="451" y1="0" x2="451" y2="502"/>
-                <line x1="0" y1="51" x2="502" y2="51"/><line x1="0" y1="101" x2="502" y2="101"/><line x1="0" y1="151" x2="502" y2="151"/><line x1="0" y1="201" x2="502" y2="201"/><line x1="0" y1="251" x2="502" y2="251"/><line x1="0" y1="301" x2="502" y2="301"/><line x1="0" y1="351" x2="502" y2="351"/><line x1="0" y1="401" x2="502" y2="401"/><line x1="0" y1="451" x2="502" y2="451"/>
+                <line x1="51" y1="0" x2="51" y2="602"/><line x1="101" y1="0" x2="101" y2="602"/><line x1="151" y1="0" x2="151" y2="602"/><line x1="201" y1="0" x2="201" y2="602"/><line x1="251" y1="0" x2="251" y2="602"/><line x1="301" y1="0" x2="301" y2="602"/><line x1="351" y1="0" x2="351" y2="602"/><line x1="401" y1="0" x2="401" y2="602"/><line x1="451" y1="0" x2="451" y2="602"/><line x1="501" y1="0" x2="501" y2="602"/><line x1="551" y1="0" x2="551" y2="602"/>
+                <line x1="0" y1="51" x2="602" y2="51"/><line x1="0" y1="101" x2="602" y2="101"/><line x1="0" y1="151" x2="602" y2="151"/><line x1="0" y1="201" x2="602" y2="201"/><line x1="0" y1="251" x2="602" y2="251"/><line x1="0" y1="301" x2="602" y2="301"/><line x1="0" y1="351" x2="602" y2="351"/><line x1="0" y1="401" x2="602" y2="401"/><line x1="0" y1="451" x2="602" y2="451"/><line x1="0" y1="501" x2="602" y2="501"/><line x1="0" y1="551" x2="602" y2="551"/>
               </g>
               <g fill="#464645">
-                <rect x="201" y="151" width="50" height="50"/><rect x="151" y="151" width="50" height="50"/><rect x="101" y="151" width="50" height="50"/><rect x="101" y="201" width="50" height="50"/><rect x="101" y="251" width="50" height="50"/><rect x="101" y="301" width="50" height="50"/><rect x="51" y="351" width="50" height="50"/><rect x="51" y="401" width="50" height="50"/><rect x="151" y="301" width="50" height="50"/><rect x="201" y="301" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="251" y="301" width="50" height="50"/><rect x="301" y="301" width="50" height="50"/><rect x="301" y="351" width="50" height="50"/><rect x="351" y="301" width="50" height="50"/><rect x="401" y="351" width="50" height="50"/><rect x="401" y="401" width="50" height="50"/><rect x="351" y="201" width="50" height="50"/><rect x="351" y="251" width="50" height="50"/><rect x="351" y="151" width="50" height="50"/><rect x="151" y="101" width="50" height="50"/><rect x="151" y="51" width="50" height="50"/><rect x="201" y="201" width="50" height="50"/><rect x="201" y="251" width="50" height="50"/><rect x="251" y="151" width="50" height="50"/><rect x="301" y="151" width="50" height="50"/><rect x="301" y="101" width="50" height="50"/><rect x="301" y="51" width="50" height="50"/><rect x="251" y="201" width="50" height="50"/><rect x="251" y="251" width="50" height="50"/>
+                <rect x="251" y="201" width="50" height="50"/><rect x="201" y="201" width="50" height="50"/><rect x="151" y="201" width="50" height="50"/><rect x="151" y="251" width="50" height="50"/><rect x="151" y="301" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="101" y="401" width="50" height="50"/><rect x="101" y="451" width="50" height="50"/><rect x="201" y="351" width="50" height="50"/><rect x="251" y="351" width="50" height="50"/><rect x="201" y="401" width="50" height="50"/><rect x="301" y="351" width="50" height="50"/><rect x="351" y="351" width="50" height="50"/><rect x="351" y="401" width="50" height="50"/><rect x="401" y="351" width="50" height="50"/><rect x="451" y="401" width="50" height="50"/><rect x="451" y="451" width="50" height="50"/><rect x="401" y="251" width="50" height="50"/><rect x="401" y="301" width="50" height="50"/><rect x="401" y="201" width="50" height="50"/><rect x="201" y="151" width="50" height="50"/><rect x="201" y="101" width="50" height="50"/><rect x="251" y="251" width="50" height="50"/><rect x="251" y="301" width="50" height="50"/><rect x="301" y="201" width="50" height="50"/><rect x="351" y="201" width="50" height="50"/><rect x="351" y="151" width="50" height="50"/><rect x="351" y="101" width="50" height="50"/><rect x="301" y="251" width="50" height="50"/><rect x="301" y="301" width="50" height="50"/>
               </g>
             </svg>
           </div>
@@ -1253,14 +1253,14 @@
         <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
-            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <rect width="502" height="502" fill="black"/>
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 602 602" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect width="602" height="602" fill="black"/>
               <g stroke="#464645" stroke-width="2">
-                <line x1="51" y1="0" x2="51" y2="502"/><line x1="101" y1="0" x2="101" y2="502"/><line x1="151" y1="0" x2="151" y2="502"/><line x1="201" y1="0" x2="201" y2="502"/><line x1="251" y1="0" x2="251" y2="502"/><line x1="301" y1="0" x2="301" y2="502"/><line x1="351" y1="0" x2="351" y2="502"/><line x1="401" y1="0" x2="401" y2="502"/><line x1="451" y1="0" x2="451" y2="502"/>
-                <line x1="0" y1="51" x2="502" y2="51"/><line x1="0" y1="101" x2="502" y2="101"/><line x1="0" y1="151" x2="502" y2="151"/><line x1="0" y1="201" x2="502" y2="201"/><line x1="0" y1="251" x2="502" y2="251"/><line x1="0" y1="301" x2="502" y2="301"/><line x1="0" y1="351" x2="502" y2="351"/><line x1="0" y1="401" x2="502" y2="401"/><line x1="0" y1="451" x2="502" y2="451"/>
+                <line x1="51" y1="0" x2="51" y2="602"/><line x1="101" y1="0" x2="101" y2="602"/><line x1="151" y1="0" x2="151" y2="602"/><line x1="201" y1="0" x2="201" y2="602"/><line x1="251" y1="0" x2="251" y2="602"/><line x1="301" y1="0" x2="301" y2="602"/><line x1="351" y1="0" x2="351" y2="602"/><line x1="401" y1="0" x2="401" y2="602"/><line x1="451" y1="0" x2="451" y2="602"/><line x1="501" y1="0" x2="501" y2="602"/><line x1="551" y1="0" x2="551" y2="602"/>
+                <line x1="0" y1="51" x2="602" y2="51"/><line x1="0" y1="101" x2="602" y2="101"/><line x1="0" y1="151" x2="602" y2="151"/><line x1="0" y1="201" x2="602" y2="201"/><line x1="0" y1="251" x2="602" y2="251"/><line x1="0" y1="301" x2="602" y2="301"/><line x1="0" y1="351" x2="602" y2="351"/><line x1="0" y1="401" x2="602" y2="401"/><line x1="0" y1="451" x2="602" y2="451"/><line x1="0" y1="501" x2="602" y2="501"/><line x1="0" y1="551" x2="602" y2="551"/>
               </g>
               <g fill="#464645">
-                <rect x="51" y="201" width="50" height="50"/><rect x="51" y="251" width="50" height="50"/><rect x="101" y="151" width="50" height="50"/><rect x="151" y="151" width="50" height="50"/><rect x="151" y="251" width="50" height="50"/><rect x="201" y="251" width="50" height="50"/><rect x="201" y="201" width="50" height="50"/><rect x="201" y="151" width="50" height="50"/><rect x="251" y="201" width="50" height="50"/><rect x="251" y="151" width="50" height="50"/><rect x="301" y="151" width="50" height="50"/><rect x="351" y="151" width="50" height="50"/><rect x="351" y="201" width="50" height="50"/><rect x="301" y="251" width="50" height="50"/><rect x="251" y="251" width="50" height="50"/><rect x="351" y="251" width="50" height="50"/><rect x="351" y="301" width="50" height="50"/><rect x="101" y="251" width="50" height="50"/><rect x="101" y="201" width="50" height="50"/><rect x="101" y="301" width="50" height="50"/><rect x="101" y="351" width="50" height="50"/><rect x="401" y="201" width="50" height="50"/><rect x="301" y="351" width="50" height="50"/><rect x="301" y="401" width="50" height="50"/><rect x="401" y="251" width="50" height="50"/><rect x="451" y="301" width="50" height="50"/><rect x="451" y="251" width="50" height="50"/><rect x="1" y="301" width="50" height="50"/><rect x="1" y="251" width="50" height="50"/><rect x="451" y="351" width="50" height="50"/><rect x="1" y="351" width="50" height="50"/><rect x="301" y="101" width="50" height="50"/><rect x="351" y="51" width="50" height="50"/><rect x="351" y="351" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="151" y="401" width="50" height="50"/><rect x="101" y="51" width="50" height="50"/><rect x="151" y="101" width="50" height="50"/>
+                <rect x="101" y="251" width="50" height="50"/><rect x="101" y="301" width="50" height="50"/><rect x="151" y="201" width="50" height="50"/><rect x="201" y="201" width="50" height="50"/><rect x="201" y="301" width="50" height="50"/><rect x="251" y="301" width="50" height="50"/><rect x="251" y="251" width="50" height="50"/><rect x="251" y="201" width="50" height="50"/><rect x="301" y="251" width="50" height="50"/><rect x="301" y="201" width="50" height="50"/><rect x="351" y="201" width="50" height="50"/><rect x="401" y="201" width="50" height="50"/><rect x="401" y="251" width="50" height="50"/><rect x="351" y="301" width="50" height="50"/><rect x="301" y="301" width="50" height="50"/><rect x="401" y="301" width="50" height="50"/><rect x="401" y="351" width="50" height="50"/><rect x="151" y="301" width="50" height="50"/><rect x="151" y="251" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="151" y="401" width="50" height="50"/><rect x="451" y="251" width="50" height="50"/><rect x="351" y="401" width="50" height="50"/><rect x="351" y="451" width="50" height="50"/><rect x="451" y="301" width="50" height="50"/><rect x="501" y="351" width="50" height="50"/><rect x="501" y="301" width="50" height="50"/><rect x="51" y="351" width="50" height="50"/><rect x="51" y="301" width="50" height="50"/><rect x="501" y="401" width="50" height="50"/><rect x="51" y="401" width="50" height="50"/><rect x="351" y="151" width="50" height="50"/><rect x="401" y="101" width="50" height="50"/><rect x="401" y="401" width="50" height="50"/><rect x="201" y="401" width="50" height="50"/><rect x="201" y="451" width="50" height="50"/><rect x="151" y="101" width="50" height="50"/><rect x="201" y="151" width="50" height="50"/>
               </g>
             </svg>
           </div>
@@ -1293,14 +1293,14 @@
         <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
-            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <rect width="502" height="502" fill="black"/>
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 602 602" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect width="602" height="602" fill="black"/>
               <g stroke="#464645" stroke-width="2">
-                <line x1="51" y1="0" x2="51" y2="502"/><line x1="101" y1="0" x2="101" y2="502"/><line x1="151" y1="0" x2="151" y2="502"/><line x1="201" y1="0" x2="201" y2="502"/><line x1="251" y1="0" x2="251" y2="502"/><line x1="301" y1="0" x2="301" y2="502"/><line x1="351" y1="0" x2="351" y2="502"/><line x1="401" y1="0" x2="401" y2="502"/><line x1="451" y1="0" x2="451" y2="502"/>
-                <line x1="0" y1="51" x2="502" y2="51"/><line x1="0" y1="101" x2="502" y2="101"/><line x1="0" y1="151" x2="502" y2="151"/><line x1="0" y1="201" x2="502" y2="201"/><line x1="0" y1="251" x2="502" y2="251"/><line x1="0" y1="301" x2="502" y2="301"/><line x1="0" y1="351" x2="502" y2="351"/><line x1="0" y1="401" x2="502" y2="401"/><line x1="0" y1="451" x2="502" y2="451"/>
+                <line x1="51" y1="0" x2="51" y2="602"/><line x1="101" y1="0" x2="101" y2="602"/><line x1="151" y1="0" x2="151" y2="602"/><line x1="201" y1="0" x2="201" y2="602"/><line x1="251" y1="0" x2="251" y2="602"/><line x1="301" y1="0" x2="301" y2="602"/><line x1="351" y1="0" x2="351" y2="602"/><line x1="401" y1="0" x2="401" y2="602"/><line x1="451" y1="0" x2="451" y2="602"/><line x1="501" y1="0" x2="501" y2="602"/><line x1="551" y1="0" x2="551" y2="602"/>
+                <line x1="0" y1="51" x2="602" y2="51"/><line x1="0" y1="101" x2="602" y2="101"/><line x1="0" y1="151" x2="602" y2="151"/><line x1="0" y1="201" x2="602" y2="201"/><line x1="0" y1="251" x2="602" y2="251"/><line x1="0" y1="301" x2="602" y2="301"/><line x1="0" y1="351" x2="602" y2="351"/><line x1="0" y1="401" x2="602" y2="401"/><line x1="0" y1="451" x2="602" y2="451"/><line x1="0" y1="501" x2="602" y2="501"/><line x1="0" y1="551" x2="602" y2="551"/>
               </g>
               <g fill="#464645">
-                <rect x="201" y="101" width="50" height="50"/><rect x="151" y="51" width="50" height="50"/><rect x="101" y="101" width="50" height="50"/><rect x="101" y="251" width="50" height="50"/><rect x="101" y="151" width="50" height="50"/><rect x="101" y="201" width="50" height="50"/><rect x="101" y="301" width="50" height="50"/><rect x="51" y="151" width="50" height="50"/><rect x="1" y="101" width="50" height="50"/><rect x="51" y="351" width="50" height="50"/><rect x="1" y="351" width="50" height="50"/><rect x="151" y="301" width="50" height="50"/><rect x="151" y="251" width="50" height="50"/><rect x="51" y="301" width="50" height="50"/><rect x="201" y="301" width="50" height="50"/><rect x="401" y="151" width="50" height="50"/><rect x="401" y="301" width="50" height="50"/><rect x="451" y="351" width="50" height="50"/><rect x="401" y="351" width="50" height="50"/><rect x="351" y="251" width="50" height="50"/><rect x="351" y="151" width="50" height="50"/><rect x="351" y="201" width="50" height="50"/><rect x="351" y="301" width="50" height="50"/><rect x="301" y="301" width="50" height="50"/><rect x="301" y="251" width="50" height="50"/><rect x="301" y="351" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="451" y="101" width="50" height="50"/><rect x="251" y="301" width="50" height="50"/><rect x="351" y="101" width="50" height="50"/><rect x="201" y="151" width="50" height="50"/><rect x="201" y="201" width="50" height="50"/><rect x="151" y="101" width="50" height="50"/><rect x="251" y="101" width="50" height="50"/><rect x="301" y="51" width="50" height="50"/><rect x="301" y="101" width="50" height="50"/><rect x="251" y="151" width="50" height="50"/><rect x="251" y="201" width="50" height="50"/>
+                <rect x="251" y="151" width="50" height="50"/><rect x="201" y="101" width="50" height="50"/><rect x="151" y="151" width="50" height="50"/><rect x="151" y="301" width="50" height="50"/><rect x="151" y="201" width="50" height="50"/><rect x="151" y="251" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="101" y="201" width="50" height="50"/><rect x="51" y="151" width="50" height="50"/><rect x="101" y="401" width="50" height="50"/><rect x="51" y="401" width="50" height="50"/><rect x="201" y="351" width="50" height="50"/><rect x="201" y="301" width="50" height="50"/><rect x="101" y="351" width="50" height="50"/><rect x="251" y="351" width="50" height="50"/><rect x="451" y="201" width="50" height="50"/><rect x="451" y="351" width="50" height="50"/><rect x="501" y="401" width="50" height="50"/><rect x="451" y="401" width="50" height="50"/><rect x="401" y="301" width="50" height="50"/><rect x="401" y="201" width="50" height="50"/><rect x="401" y="251" width="50" height="50"/><rect x="401" y="351" width="50" height="50"/><rect x="351" y="351" width="50" height="50"/><rect x="351" y="301" width="50" height="50"/><rect x="351" y="401" width="50" height="50"/><rect x="201" y="401" width="50" height="50"/><rect x="501" y="151" width="50" height="50"/><rect x="301" y="351" width="50" height="50"/><rect x="401" y="151" width="50" height="50"/><rect x="251" y="201" width="50" height="50"/><rect x="251" y="251" width="50" height="50"/><rect x="201" y="151" width="50" height="50"/><rect x="301" y="151" width="50" height="50"/><rect x="351" y="101" width="50" height="50"/><rect x="351" y="151" width="50" height="50"/><rect x="301" y="201" width="50" height="50"/><rect x="301" y="251" width="50" height="50"/>
               </g>
             </svg>
           </div>
@@ -1333,11 +1333,11 @@
         <div class="step-item flex flex-col lg:aspect-square lg:opacity-[0.24] transition-opacity duration-500">
           <!-- Illustration mobile -->
           <div class="step-blob lg:hidden aspect-square bg-black relative overflow-hidden">
-            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 502 502" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <rect width="502" height="502" fill="black"/>
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 602 602" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect width="602" height="602" fill="black"/>
               <g stroke="#464645" stroke-width="2">
-                <line x1="51" y1="0" x2="51" y2="502"/><line x1="101" y1="0" x2="101" y2="502"/><line x1="151" y1="0" x2="151" y2="502"/><line x1="201" y1="0" x2="201" y2="502"/><line x1="251" y1="0" x2="251" y2="502"/><line x1="301" y1="0" x2="301" y2="502"/><line x1="351" y1="0" x2="351" y2="502"/><line x1="401" y1="0" x2="401" y2="502"/><line x1="451" y1="0" x2="451" y2="502"/>
-                <line x1="0" y1="51" x2="502" y2="51"/><line x1="0" y1="101" x2="502" y2="101"/><line x1="0" y1="151" x2="502" y2="151"/><line x1="0" y1="201" x2="502" y2="201"/><line x1="0" y1="251" x2="502" y2="251"/><line x1="0" y1="301" x2="502" y2="301"/><line x1="0" y1="351" x2="502" y2="351"/><line x1="0" y1="401" x2="502" y2="401"/><line x1="0" y1="451" x2="502" y2="451"/>
+                <line x1="51" y1="0" x2="51" y2="602"/><line x1="101" y1="0" x2="101" y2="602"/><line x1="151" y1="0" x2="151" y2="602"/><line x1="201" y1="0" x2="201" y2="602"/><line x1="251" y1="0" x2="251" y2="602"/><line x1="301" y1="0" x2="301" y2="602"/><line x1="351" y1="0" x2="351" y2="602"/><line x1="401" y1="0" x2="401" y2="602"/><line x1="451" y1="0" x2="451" y2="602"/><line x1="501" y1="0" x2="501" y2="602"/><line x1="551" y1="0" x2="551" y2="602"/>
+                <line x1="0" y1="51" x2="602" y2="51"/><line x1="0" y1="101" x2="602" y2="101"/><line x1="0" y1="151" x2="602" y2="151"/><line x1="0" y1="201" x2="602" y2="201"/><line x1="0" y1="251" x2="602" y2="251"/><line x1="0" y1="301" x2="602" y2="301"/><line x1="0" y1="351" x2="602" y2="351"/><line x1="0" y1="401" x2="602" y2="401"/><line x1="0" y1="451" x2="602" y2="451"/><line x1="0" y1="501" x2="602" y2="501"/><line x1="0" y1="551" x2="602" y2="551"/>
               </g>
               <g fill="#464645">
                 <rect x="251" y="151" width="50" height="50"/><rect x="251" y="101" width="50" height="50"/><rect x="251" y="201" width="50" height="50"/><rect x="201" y="201" width="50" height="50"/><rect x="201" y="251" width="50" height="50"/><rect x="151" y="251" width="50" height="50"/><rect x="151" y="301" width="50" height="50"/><rect x="151" y="351" width="50" height="50"/><rect x="101" y="351" width="50" height="50"/><rect x="51" y="401" width="50" height="50"/><rect x="151" y="401" width="50" height="50"/><rect x="201" y="401" width="50" height="50"/><rect x="201" y="451" width="50" height="50"/><rect x="151" y="501" width="50" height="50"/><rect x="151" y="151" width="50" height="50"/><rect x="101" y="151" width="50" height="50"/><rect x="101" y="101" width="50" height="50"/><rect x="51" y="51" width="50" height="50"/><rect x="301" y="151" width="50" height="50"/><rect x="301" y="101" width="50" height="50"/><rect x="401" y="151" width="50" height="50"/><rect x="451" y="151" width="50" height="50"/><rect x="501" y="101" width="50" height="50"/><rect x="501" y="51" width="50" height="50"/><rect x="301" y="201" width="50" height="50"/><rect x="301" y="251" width="50" height="50"/><rect x="251" y="251" width="50" height="50"/><rect x="301" y="301" width="50" height="50"/><rect x="301" y="351" width="50" height="50"/><rect x="251" y="301" width="50" height="50"/><rect x="251" y="351" width="50" height="50"/><rect x="301" y="401" width="50" height="50"/><rect x="251" y="401" width="50" height="50"/><rect x="351" y="201" width="50" height="50"/><rect x="351" y="251" width="50" height="50"/><rect x="351" y="401" width="50" height="50"/><rect x="351" y="451" width="50" height="50"/><rect x="401" y="501" width="50" height="50"/><rect x="401" y="401" width="50" height="50"/><rect x="401" y="301" width="50" height="50"/><rect x="401" y="351" width="50" height="50"/><rect x="451" y="351" width="50" height="50"/><rect x="501" y="401" width="50" height="50"/><rect x="401" y="251" width="50" height="50"/>
@@ -2865,11 +2865,11 @@
 
       </div><!-- /Cartes de prix -->
 
-      <!-- Features row (coin coupé de l'icône différent pour chaque colonne, dans le sens horaire) -->
-      <div class="flex flex-wrap justify-center gap-6 w-full max-w-[990px] z-10">
+      <!-- Features row (coin coupé de l'icône différent pour chaque colonne, dans le sens horaire) : 2×2 jusqu'à 1023px, 4 colonnes en desktop -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 lg:gap-6 w-full max-w-[990px] z-10">
 
         <!-- Feature 1 -->
-        <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
+        <div class="flex flex-col gap-6 items-start min-w-0">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
             <div class="absolute top-0 left-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(0_0,100%_0,0_100%)]"></div>
             <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
@@ -2885,7 +2885,7 @@
         </div>
 
         <!-- Feature 2 -->
-        <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
+        <div class="flex flex-col gap-6 items-start min-w-0">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
             <div class="absolute top-0 right-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(0_0,100%_0,100%_100%)]"></div>
             <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
@@ -2901,7 +2901,7 @@
         </div>
 
         <!-- Feature 3 -->
-        <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
+        <div class="flex flex-col gap-6 items-start min-w-0">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
             <div class="absolute bottom-0 right-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(100%_0,100%_100%,0_100%)]"></div>
             <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
@@ -2917,7 +2917,7 @@
         </div>
 
         <!-- Feature 4 -->
-        <div class="flex flex-col gap-6 items-start flex-1 min-w-[200px]">
+        <div class="flex flex-col gap-6 items-start min-w-0">
           <div class="relative w-10 h-10 border-[3px] border-neutral-400 bg-neutral-700">
             <div class="absolute bottom-0 left-0 w-[10px] h-[10px] bg-neutral-400 [clip-path:polygon(0_0,100%_100%,0_100%)]"></div>
             <div class="absolute inset-0 flex items-center justify-center text-neutral-50">
@@ -3368,39 +3368,56 @@
   <script>
     (function() {
       const grid = document.getElementById('testimonials-grid');
-      if (!grid) return;
+      if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      const cols = grid.querySelectorAll('.testimonial-col-up, .testimonial-col-down');
-      const baseSpeed = 40; // secondes (vitesse idle)
-      const acceleratedSpeed = 15; // secondes (vitesse pendant le scroll)
+      // Les colonnes avancent en continu (un tour en 40 s, en 15 s pendant qu'on scrolle) ; la vitesse change
+      // en douceur. Avant, on changeait la durée de l'animation CSS, ce qui la faisait sauter (jusqu'à 300 px)
+      // à chaque début et fin de scroll.
+      const BASE = 40, FAST = 15; // secondes pour un tour
+      const cols = Array.from(grid.querySelectorAll('.testimonial-col-up, .testimonial-col-down'), (el) => {
+        el.style.animation = 'none';
+        const col = { el, up: el.classList.contains('testimonial-col-up'), pos: 0, loop: 0, hover: false };
+        el.addEventListener('mouseenter', () => { col.hover = true; });
+        el.addEventListener('mouseleave', () => { col.hover = false; });
+        return col;
+      });
 
-      let isScrolling = false;
-      let scrollTimeout;
-
-      function setSpeed(fast) {
-        const duration = fast ? acceleratedSpeed : baseSpeed;
-        cols.forEach(col => {
-          col.style.setProperty('--scroll-duration', duration + 's');
+      // Longueur d'un tour = écart entre la 1re carte et sa copie (moitié de la colonne, espace compris)
+      function measure() {
+        cols.forEach((col) => {
+          const cards = col.el.children;
+          const half = cards.length / 2;
+          col.loop = cards[half] ? cards[half].offsetTop - cards[0].offsetTop : 0;
         });
       }
 
-      function onScroll() {
-        // Accélérer pendant le scroll (quelle que soit la direction)
-        if (!isScrolling) {
-          isScrolling = true;
-          setSpeed(true);
-        }
-
-        // Reset après 150ms sans scroll
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          isScrolling = false;
-          setSpeed(false);
-        }, 150);
+      let rate = 1 / BASE, lastScroll = -1e4, last = 0, visible = false, running = false;
+      function frame(t) {
+        const dt = Math.min(0.05, (t - last) / 1000);
+        last = t;
+        const target = t - lastScroll < 150 ? 1 / FAST : 1 / BASE;
+        rate += (target - rate) * Math.min(1, dt * 4); // ~0,25 s pour changer de vitesse
+        cols.forEach((col) => {
+          if (!col.loop) return;
+          col.speed = (col.speed ?? 1) + ((col.hover ? 0 : 1) - (col.speed ?? 1)) * Math.min(1, dt * 6);
+          col.pos = (col.pos + rate * col.loop * col.speed * dt) % col.loop;
+          const y = col.up ? -col.pos : col.pos - col.loop;
+          col.el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        });
+        if (visible) requestAnimationFrame(frame); else running = false;
+      }
+      function start() {
+        if (running || !visible) return;
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
       }
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      setSpeed(false); // Vitesse idle au départ
+      measure();
+      window.addEventListener('load', measure);
+      window.addEventListener('resize', measure);
+      window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; start(); }).observe(grid);
     })();
   </script>
 
@@ -3463,7 +3480,7 @@
       const steps = document.querySelectorAll('.step-item');
       if (!group || !steps.length) return;
 
-      // Dessin de chaque étape = pixels de son illustration mobile (viewBox 502×502, cases de 50),
+      // Dessin de chaque étape = pixels de son illustration mobile (viewBox 602×602, grille 12×12, cases de 50),
       // triés dans l'ordre de lecture pour que chaque pixel ait un trajet court d'un dessin à l'autre
       const shapes = Array.from(steps, (step) =>
         Array.from(step.querySelectorAll('.step-blob g[fill] rect'), (r) => [+r.getAttribute('x'), +r.getAttribute('y')])
@@ -3483,7 +3500,7 @@
       const DURATION = 350; // durée du clignotement (ms)
       const FRAME = 35;     // une image toutes les 35 ms
       const cells = [];
-      for (let x = 1; x <= 451; x += 50) for (let y = 1; y <= 451; y += 50) cells.push([x, y]);
+      for (let x = 1; x <= 551; x += 50) for (let y = 1; y <= 551; y += 50) cells.push([x, y]);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function place(r, p) {
@@ -3657,7 +3674,7 @@
         led.dots[led.lit].style.backgroundColor = gray;
         led.mover = document.createElement('div');
         led.mover.setAttribute('aria-hidden', 'true');
-        Object.assign(led.mover.style, { position: 'absolute', width: '10px', height: '10px', pointerEvents: 'none' });
+        Object.assign(led.mover.style, { position: 'absolute', pointerEvents: 'none' });
         led.dots[0].parentElement.appendChild(led.mover);
         led.on = false;
         place(led, false);
@@ -3670,6 +3687,9 @@
         led.mover.style.transition = animate ? 'top .6s cubic-bezier(.65, 0, .35, 1), background-color .6s ease' : 'none';
         led.mover.style.left = dot.offsetLeft + 'px';
         led.mover.style.top = dot.offsetTop + 'px';
+        // Même taille que les cases (6px en mobile, 10px en desktop)
+        led.mover.style.width = dot.offsetWidth + 'px';
+        led.mover.style.height = dot.offsetHeight + 'px';
         led.mover.style.backgroundColor = color;
         led.tri.style.transition = animate ? 'background-color .6s ease' : 'none';
         led.tri.style.backgroundColor = color;
@@ -3713,7 +3733,7 @@
   </script>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="flex flex-col gap-6 p-6 bg-neutral-500 lg:bg-transparent">
+  <footer class="flex flex-col gap-6 px-4 py-6 sm:p-6 bg-neutral-500 lg:bg-transparent">
 
     <!-- CTA Affiliation (hauteur minimale : 38 % de l'écran ; contenu centré verticalement ;
          espacé au-dessus et en dessous comme les sections : 24px en mobile → 124px en 1440 ;
@@ -3803,7 +3823,7 @@
 
       <!-- Contenu CTA -->
       <!-- Desktop : marges de la maquette (114px en haut, 66px en bas → 566px de haut), le surplus se répartit autour -->
-      <div class="relative px-6 pt-16 pb-24 lg:ml-[329px] lg:max-w-[763px] lg:pt-[114px] lg:pb-[66px] lg:pl-0 lg:pr-6 flex flex-col gap-12">
+      <div class="relative px-4 sm:px-6 pt-16 pb-24 lg:ml-[329px] lg:max-w-[763px] lg:pt-[114px] lg:pb-[66px] lg:pl-0 lg:pr-6 flex flex-col gap-12">
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
             <h2 class="font-display text-display text-neutral-50">Fais passer le mot</h2>
@@ -3811,16 +3831,17 @@
           </div>
           <p class="font-body text-body-md text-neutral-200 max-w-[566px]">T'as un pote, un client, ou une boîte qui galère avec leurs projets web ou qui cherche à passer un cap ? Fais les passer par moi ! Pour chaque affaire que tu me présentes, je te file 15% de commission. Tu m'apportes du business, je te remercie comme il se doit. Basique, simple, carré, efficace.</p>
         </div>
-        <div class="flex flex-col gap-4">
+        <!-- Bouton + mention centrée dessous (le bloc prend la largeur du bouton) -->
+        <div class="flex flex-col items-center gap-4 w-fit">
           <!-- Bouton avec coins coupés via clip-path -->
           <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
             <span class="absolute inset-0 bg-neutral-400"></span>
             <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
               <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
-              J'AI QUELQU'UN À TE PRÉSENTER
+              J'AI UN NOM POUR TOI
             </span>
           </a>
-          <p class="font-body text-body-sm text-neutral-200">Reçoit 15% du deal</p>
+          <p class="font-body text-body-sm text-neutral-200 text-center">Reçois 15% du deal</p>
         </div>
       </div>
     </div>
