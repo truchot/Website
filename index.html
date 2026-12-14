@@ -1648,7 +1648,8 @@
 
     <!-- Pattern desktop en miroir (scale Y -1) du bas des use cases : transition en pixels depuis la section des mots-clés.
          Dégradé en pixels : chaque rangée fonce d'un cran (#f6f6f6 en haut, fond de la section précédente, vers #0e0e0e),
-         en deux tons voisins par rangée pour garder le dessin ; les pixels de couleur sont à leur place en miroir.
+         en deux tons voisins par rangée pour garder le dessin ; les pixels de couleur du motif d'origine deviennent des carrés
+         blancs (#f6f6f6, le fond de la section précédente).
          Le motif fait 5 cases de 6,25vw : le contenu commence en dessous (lg:pt) pour qu'aucune case ne passe sous le titre -->
     <div class="absolute inset-x-0 top-0 hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw] -scale-y-100 pointer-events-none" aria-hidden="true">
       <!-- Rangée 1 -->
@@ -1669,12 +1670,12 @@
       <div class="bg-[#0e0e0e]"></div>
       <div class="bg-[#0e0e0e]"></div>
       <!-- Rangée 2 -->
-      <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#6b6b6b]"></div>
       <div class="bg-[#6b6b6b]"></div>
       <div class="bg-[#3c3c3c]"></div>
       <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#3c3c3c]"></div>
       <div class="bg-[#3c3c3c]"></div>
       <div class="bg-[#3c3c3c]"></div>
@@ -1687,7 +1688,7 @@
       <div class="bg-[#3c3c3c]"></div>
       <!-- Rangée 3 -->
       <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#999999]"></div>
       <div class="bg-[#6b6b6b]"></div>
       <div class="bg-[#6b6b6b]"></div>
@@ -1695,12 +1696,12 @@
       <div class="bg-[#999999]"></div>
       <div class="bg-[#6b6b6b]"></div>
       <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#999999]"></div>
       <div class="bg-[#999999]"></div>
       <div class="bg-[#6b6b6b]"></div>
       <div class="bg-[#999999]"></div>
-      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#6b6b6b]"></div>
       <!-- Rangée 4 -->
       <div class="bg-[#999999]"></div>
@@ -1708,12 +1709,12 @@
       <div class="bg-[#c8c8c8]"></div>
       <div class="bg-[#c8c8c8]"></div>
       <div class="bg-[#999999]"></div>
-      <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#999999]"></div>
       <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#999999]"></div>
-      <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#c8c8c8]"></div>
       <div class="bg-[#999999]"></div>
       <div class="bg-[#999999]"></div>
@@ -1722,7 +1723,7 @@
       <!-- Rangée 5 -->
       <div class="bg-[#c8c8c8]"></div>
       <div class="bg-[#f6f6f6]"></div>
-      <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#c8c8c8]"></div>
       <div class="bg-[#c8c8c8]"></div>
       <div class="bg-[#f6f6f6]"></div>
@@ -1734,7 +1735,7 @@
       <div class="bg-[#f6f6f6]"></div>
       <div class="bg-[#f6f6f6]"></div>
       <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-100"></div>
       <div class="bg-[#f6f6f6]"></div>
     </div>
 
