@@ -1646,97 +1646,98 @@
   <!-- Section « Opérationnel dès la première semaine » (ex « Démarrer en moins de 5 minutes », Figma 2038:1532) -->
   <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:pt-[calc(31.25vw+2rem)] lg:min-h-[900px]">
 
-    <!-- Pattern desktop en miroir (scale Y -1) du bas des use cases : transition en pixels depuis la section des mots-clés.
-         Dégradé en pixels : chaque rangée fonce d'un cran (#f6f6f6 en haut, fond de la section précédente, vers #0e0e0e),
-         en deux tons voisins par rangée pour garder le dessin ; les pixels de couleur du motif d'origine deviennent des carrés
-         blancs (#f6f6f6, le fond de la section précédente).
-         Le motif fait 5 cases de 6,25vw : le contenu commence en dessous (lg:pt) pour qu'aucune case ne passe sous le titre -->
-    <div class="absolute inset-x-0 top-0 hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw] -scale-y-100 pointer-events-none" aria-hidden="true">
+    <!-- Transition en pixels depuis la section des mots-clés (desktop) : le motif du bas des use cases en miroir, rangées
+         écrites de haut en bas (pas de transformation). Dégradé de gris de #f6f6f6 (fond de la section précédente) vers le noir
+         de la section, carrés blancs #f6f6f6 ; par endroits le noir remonte directement, pour une arrivée dissymétrique,
+         et quelques cases noires isolées plus haut, comme des particules désintégrées avant la section.
+         Cases noires transparentes (fond de la section) ; les autres débordent de 0,5px pour qu'aucun joint ne laisse voir le fond.
+         5 cases de 6,25vw : le contenu de la section commence en dessous (lg:pt) -->
+    <div class="absolute inset-x-0 top-0 hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw] overflow-hidden pointer-events-none" aria-hidden="true">
       <!-- Rangée 1 -->
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
-      <div class="bg-[#0e0e0e]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#f6f6f6] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#f6f6f6] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#f6f6f6] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#f6f6f6] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#f6f6f6] -m-[0.5px]"></div>
       <!-- Rangée 2 -->
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#3c3c3c]"></div>
-      <div class="bg-[#3c3c3c]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
+      <div class="bg-[#c8c8c8] -m-[0.5px]"></div>
       <!-- Rangée 3 -->
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#6b6b6b]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#6b6b6b]"></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div class="bg-[#999999] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div></div>
       <!-- Rangée 4 -->
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#999999]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#c8c8c8]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div class="bg-[#3c3c3c] -m-[0.5px]"></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div class="bg-[#6b6b6b] -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
       <!-- Rangée 5 -->
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#f6f6f6]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#f6f6f6]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#f6f6f6]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-[#f6f6f6]"></div>
-      <div class="bg-[#f6f6f6]"></div>
-      <div class="bg-[#c8c8c8]"></div>
-      <div class="bg-neutral-100"></div>
-      <div class="bg-[#f6f6f6]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-[#3c3c3c] -m-[0.5px]"></div>
+      <div class="bg-[#3c3c3c] -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
     </div>
 
     <!-- Bloc Titre -->
@@ -2067,8 +2068,8 @@
       <!-- Rangée 1 -->
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div></div>
@@ -2083,72 +2084,72 @@
       <div></div>
       <!-- Rangée 2 -->
       <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div></div>
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div></div>
       <!-- Rangée 3 -->
       <div></div>
       <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <!-- Rangée 4 -->
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <!-- Rangée 5 -->
       <div></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="bg-neutral-500"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
-      <div class="bg-neutral-500"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
     </div>
 
 
