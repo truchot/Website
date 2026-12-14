@@ -2104,78 +2104,11 @@
 
       <!-- Pile de cartes Use Case (sticky au scroll en desktop, cartes recouvertes réduites : voir « Uses Cases Stack Script ») -->
       <div id="usecase-stack" class="flex flex-col items-center gap-6 w-full">
+      <!-- Portraits : détourés, recadrés pour que les yeux tombent au milieu de l'image, puis centrés dans le panneau
+           de couleur (même placement sur toutes les cartes) : le visage reste centré quelle que soit la largeur -->
 
-      <!-- Carte Use Case -->
+      <!-- Carte Use Case 001 : HOVTA, recommandation LinkedIn de Bertrand Beauregard (2018) -->
       <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-24">
-
-        <!-- Partie gauche - Contenu -->
-        <div class="flex-[2] flex flex-col min-w-0">
-
-          <!-- En-tête avec labels et icône -->
-          <div class="flex items-stretch">
-            <!-- Labels 14px Geist Mono -->
-            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN SYSTEM</span>
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">PRODUCT</span>
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">FRONT-END</span>
-            </div>
-            <!-- Icône parapluie -->
-            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
-              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
-                <path d="M17.3333 2.73333C24.0707 3.40133 29.3333 9.08667 29.3333 16V17.3333H17.3333V25.3333C17.3333 26.0406 17.6143 26.7189 18.1144 27.219C18.6145 27.719 19.2928 28 20 28C20.7072 28 21.3855 27.719 21.8856 27.219C22.3857 26.7189 22.6667 26.0406 22.6667 25.3333V24H25.3333V25.3333C25.3333 26.7478 24.7714 28.1044 23.7712 29.1046C22.771 30.1048 21.4145 30.6667 20 30.6667C18.5855 30.6667 17.229 30.1048 16.2288 29.1046C15.2286 28.1044 14.6667 26.7478 14.6667 25.3333V17.3333H2.66667V16C2.66667 9.08667 7.92933 3.40133 14.6667 2.73333V2.66667C14.6667 2.31304 14.8071 1.97391 15.0572 1.72386C15.3072 1.47381 15.6464 1.33333 16 1.33333C16.3536 1.33333 16.6928 1.47381 16.9428 1.72386C17.1929 1.97391 17.3333 2.31304 17.3333 2.66667V2.73333ZM26.584 14.6667C26.2586 12.0892 25.0039 9.71903 23.0552 8.0009C21.1066 6.28277 18.5979 5.33477 16 5.33477C13.4021 5.33477 10.8934 6.28277 8.94476 8.0009C6.99611 9.71903 5.74137 12.0892 5.416 14.6667H26.584Z" fill="white"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Témoignage 24px Geist (PAS Boldonse) -->
-          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
-            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
-            </p>
-            <div class="flex flex-col">
-              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
-            </div>
-          </div>
-
-          <!-- Pied avec titre projet et numéro -->
-          <div class="flex items-stretch">
-            <!-- Titre projet 28px Boldonse -->
-            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
-              <span class="font-display text-h3 leading-[1.44] text-neutral-50">WP Umbrella</span>
-            </div>
-            <!-- Numéro 18px Geist Mono -->
-            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
-              <div class="flex items-center gap-2.5">
-                <div class="w-6 h-6 flex items-center justify-center">
-                  <div class="w-1.5 h-1.5 bg-primary-violet"></div>
-                </div>
-                <span class="font-mono text-h6 leading-normal text-neutral-50">001 //</span>
-              </div>
-              <div class="pl-[2.125rem]">
-                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Partie droite - Visuel (330px sur 990px = ~33%) -->
-        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
-          <!-- Pattern de fond (lignes diagonales) -->
-          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
-            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
-          </div>
-          <!-- Image portrait avec fond violet -->
-          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-violet">
-            <img src="./assets/usecase-portrait.png" alt="Ludovic André" class="w-[92%] h-[94%] object-cover ml-[4%] mt-[7%]">
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Carte Use Case 002 : HOVTA, recommandation LinkedIn de Bertrand Beauregard (2018) -->
-      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-28">
         <div class="flex-[2] flex flex-col min-w-0">
           <div class="flex items-stretch">
             <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
@@ -2202,9 +2135,9 @@
             <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
               <div class="flex items-center gap-2.5">
                 <div class="w-6 h-6 flex items-center justify-center">
-                  <div class="w-1.5 h-1.5 bg-primary-bleu"></div>
+                  <div class="w-1.5 h-1.5 bg-primary-rouge"></div>
                 </div>
-                <span class="font-mono text-h6 leading-normal text-neutral-50">002 //</span>
+                <span class="font-mono text-h6 leading-normal text-neutral-50">001 //</span>
               </div>
               <div class="pl-[2.125rem]">
                 <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
@@ -2216,10 +2149,79 @@
           <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
             <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
           </div>
-          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-bleu">
-            <img src="./assets/usecase-portrait-hovta.png" alt="Bertrand Beauregard" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-12.34%] md:top-[6.57%] md:w-[117.04%] md:h-[120.43%]">
+          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-rouge">
+            <img src="./assets/usecase-portrait-hovta.png" alt="Bertrand Beauregard" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-8.52%] md:top-[6.57%] md:w-[117.04%] md:h-[120.43%]">
           </div>
         </div>
+      </div>
+
+      <!-- Carte Use Case 002 : WP Umbrella, Aurélio Volle (CEO et cofondateur) ; citation à écrire -->
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-28">
+
+        <!-- Partie gauche - Contenu -->
+        <div class="flex-[2] flex flex-col min-w-0">
+
+          <!-- En-tête avec labels et icône -->
+          <div class="flex items-stretch">
+            <!-- Labels 14px Geist Mono -->
+            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN SYSTEM</span>
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">PRODUCT</span>
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">FRONT-END</span>
+            </div>
+            <!-- Icône parapluie -->
+            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
+              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
+                <path d="M17.3333 2.73333C24.0707 3.40133 29.3333 9.08667 29.3333 16V17.3333H17.3333V25.3333C17.3333 26.0406 17.6143 26.7189 18.1144 27.219C18.6145 27.719 19.2928 28 20 28C20.7072 28 21.3855 27.719 21.8856 27.219C22.3857 26.7189 22.6667 26.0406 22.6667 25.3333V24H25.3333V25.3333C25.3333 26.7478 24.7714 28.1044 23.7712 29.1046C22.771 30.1048 21.4145 30.6667 20 30.6667C18.5855 30.6667 17.229 30.1048 16.2288 29.1046C15.2286 28.1044 14.6667 26.7478 14.6667 25.3333V17.3333H2.66667V16C2.66667 9.08667 7.92933 3.40133 14.6667 2.73333V2.66667C14.6667 2.31304 14.8071 1.97391 15.0572 1.72386C15.3072 1.47381 15.6464 1.33333 16 1.33333C16.3536 1.33333 16.6928 1.47381 16.9428 1.72386C17.1929 1.97391 17.3333 2.31304 17.3333 2.66667V2.73333ZM26.584 14.6667C26.2586 12.0892 25.0039 9.71903 23.0552 8.0009C21.1066 6.28277 18.5979 5.33477 16 5.33477C13.4021 5.33477 10.8934 6.28277 8.94476 8.0009C6.99611 9.71903 5.74137 12.0892 5.416 14.6667H26.584Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Témoignage 24px Geist (PAS Boldonse) -->
+          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
+            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
+            </p>
+            <div class="flex flex-col">
+              <span class="font-mono text-h6 leading-normal text-neutral-200">Aurélio Volle</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">CEO @WP Umbrella</span>
+            </div>
+          </div>
+
+          <!-- Pied avec titre projet et numéro -->
+          <div class="flex items-stretch">
+            <!-- Titre projet 28px Boldonse -->
+            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
+              <span class="font-display text-h3 leading-[1.44] text-neutral-50">WP Umbrella</span>
+            </div>
+            <!-- Numéro 18px Geist Mono -->
+            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-primary-bleu"></div>
+                </div>
+                <span class="font-mono text-h6 leading-normal text-neutral-50">002 //</span>
+              </div>
+              <div class="pl-[2.125rem]">
+                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Partie droite - Visuel (330px sur 990px = ~33%) -->
+        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
+          <!-- Pattern de fond (lignes diagonales) -->
+          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
+            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
+          </div>
+          <!-- Image portrait avec fond violet -->
+          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-bleu">
+            <img src="./assets/usecase-portrait-wpumbrella.png" alt="Aurélio Volle" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-8.52%] md:top-[6.57%] md:w-[117.04%] md:h-[120.43%]">
+          </div>
+        </div>
+
       </div>
 
       </div>
