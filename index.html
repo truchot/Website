@@ -646,15 +646,51 @@
     <div id="slider-scroller" class="relative w-full">
       <div id="slider-sticky">
       <!-- Slider Track -->
+      <!-- Captures des sites : 1280×1280 (format carré, jamais rogné sur les côtés par le cadre, de 1,03 à 1,26 de large pour 1 de haut), alignées en haut pour garder la barre de navigation -->
       <div id="usecase-slider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-pl-fluid-section -mx-fluid-section px-fluid-section no-scrollbar">
 
-        <!-- Card 1 - WP Umbrella -->
-        <a href="/case-study/wp-umbrella.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
+        <!-- Card 1 - System Lane (lien vers le site) -->
+        <a href="https://system-lane.com/" target="_blank" rel="noopener" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
-              <img src="./assets/usecase-laptop.png" alt="WP Umbrella screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <img src="./assets/realisation-system-lane.jpg" alt="L'application System Lane : écran Import, maquettes d'un côté, cible de livraison de l'autre" class="w-full h-full object-cover object-top origin-top group-hover:scale-105 transition-transform duration-300">
+            </div>
+          </div>
+          <!-- Labels + Icône -->
+          <div class="flex items-stretch w-full">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
+              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">AGENTIC FACTORY</span>
+            </div>
+            <div class="flex items-center justify-center w-[64px] border-l border-t border-r border-neutral-400 px-2 py-4">
+              <img src="./assets/icon-ball-pen-line.svg" alt="" class="w-[32px] h-[32px]" aria-hidden="true">
+            </div>
+          </div>
+          <!-- Titre + Numéro -->
+          <div class="flex items-stretch w-full">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
+              <span class="font-display text-h4 leading-[1.44] text-neutral-50">System Lane</span>
+            </div>
+            <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
+              <div class="flex gap-0.5 items-center">
+                <div class="w-[24px] h-[24px] flex items-center justify-center">
+                  <div class="w-[6px] h-[6px] bg-primary-bleu"></div>
+                </div>
+                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">001 //</span>
+              </div>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2 - WP Umbrella (lien vers le site) -->
+        <a href="https://wp-umbrella.com/" target="_blank" rel="noopener" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
+          <!-- Visuel -->
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
+            <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
+              <img src="./assets/realisation-wp-umbrella.jpg" alt="Page d'accueil de WP Umbrella" class="w-full h-full object-cover object-top origin-top group-hover:scale-105 transition-transform duration-300">
             </div>
           </div>
           <!-- Labels + Icône -->
@@ -678,20 +714,55 @@
                 <div class="w-[24px] h-[24px] flex items-center justify-center">
                   <div class="w-[6px] h-[6px] bg-primary-violet"></div>
                 </div>
-                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">001 //</span>
+                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">002 //</span>
               </div>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
         </a>
 
-        <!-- Card 2 - Plus que Pro -->
-        <a href="/case-study/plus-que-pro.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
+        <!-- Card 3 - Owlic (lien vers le site) -->
+        <a href="https://www.owlic.fr/" target="_blank" rel="noopener" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
-              <img src="./assets/usecase-laptop.png" alt="Plus que Pro screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <img src="./assets/realisation-owlic.jpg" alt="Page d'accueil de Owlic" class="w-full h-full object-cover object-top origin-top group-hover:scale-105 transition-transform duration-300">
+            </div>
+          </div>
+          <!-- Labels + Icône -->
+          <div class="flex items-stretch w-full">
+            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
+              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">LOGICIEL POUR ORGANISMES DE FORMATION</span>
+            </div>
+            <div class="flex items-center justify-center w-[64px] border-l border-t border-r border-neutral-400 px-2 py-4">
+              <img src="./assets/icon-checkbox-circle-line.svg" alt="" class="w-[32px] h-[32px]" aria-hidden="true">
+            </div>
+          </div>
+          <!-- Titre + Numéro -->
+          <div class="flex items-stretch w-full">
+            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
+              <span class="font-display text-h4 leading-[1.44] text-neutral-50">Owlic</span>
+            </div>
+            <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
+              <div class="flex gap-0.5 items-center">
+                <div class="w-[24px] h-[24px] flex items-center justify-center">
+                  <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
+                </div>
+                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">003 //</span>
+              </div>
+              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4 - Plus que Pro (sans lien) -->
+        <div class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start">
+          <!-- Visuel -->
+          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
+            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
+            <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
+              <img src="./assets/realisation-plus-que-pro.jpg" alt="Page « Le groupe » de Plus que Pro" class="w-full h-full object-cover object-top origin-top">
             </div>
           </div>
           <!-- Labels + Icône -->
@@ -714,26 +785,26 @@
                 <div class="w-[24px] h-[24px] flex items-center justify-center">
                   <div class="w-[6px] h-[6px] bg-primary-vert"></div>
                 </div>
-                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">002 //</span>
+                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">004 //</span>
               </div>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
-        </a>
+        </div>
 
-        <!-- Card 3 - Diploma Education -->
-        <a href="/case-study/diploma-education.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
+        <!-- Card 5 - Selina (lien vers le site) -->
+        <a href="https://selina.press/" target="_blank" rel="noopener" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
-              <img src="./assets/usecase-laptop.png" alt="Diploma Education screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <img src="./assets/realisation-selina.jpg" alt="Page d'accueil de Selina" class="w-full h-full object-cover object-top origin-top group-hover:scale-105 transition-transform duration-300">
             </div>
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
             <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
-              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">MULTISITE</span>
+              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">FORMATION WEB DONT VOUS ÊTES LE HÉROS</span>
             </div>
             <div class="flex items-center justify-center w-[64px] border-l border-t border-r border-neutral-400 px-2 py-4">
               <img src="./assets/icon-education.svg" alt="" class="w-[32px] h-[32px]" aria-hidden="true">
@@ -742,84 +813,12 @@
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
             <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
-              <span class="font-display text-h4 leading-[1.44] text-neutral-50">Diploma Education</span>
+              <span class="font-display text-h4 leading-[1.44] text-neutral-50">Selina</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
               <div class="flex gap-0.5 items-center">
                 <div class="w-[24px] h-[24px] flex items-center justify-center">
                   <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
-                </div>
-                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">003 //</span>
-              </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 4 - Enki -->
-        <a href="/case-study/enki.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
-          <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
-            <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
-              <img src="./assets/usecase-laptop.png" alt="Enki screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-            </div>
-          </div>
-          <!-- Labels + Icône -->
-          <div class="flex items-stretch w-full">
-            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
-              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">BRANDING</span>
-              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">WEB APP</span>
-            </div>
-            <div class="flex items-center justify-center w-[64px] border-l border-t border-r border-neutral-400 px-2 py-4">
-              <img src="./assets/icon-umbrella.svg" alt="" class="w-[32px] h-[32px]" aria-hidden="true">
-            </div>
-          </div>
-          <!-- Titre + Numéro -->
-          <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
-              <span class="font-display text-h4 leading-[1.44] text-neutral-50">Enki</span>
-            </div>
-            <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
-              <div class="flex gap-0.5 items-center">
-                <div class="w-[24px] h-[24px] flex items-center justify-center">
-                  <div class="w-[6px] h-[6px] bg-primary-bleu"></div>
-                </div>
-                <span class="font-mono text-h6 leading-[1.5] text-neutral-50">004 //</span>
-              </div>
-              <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 5 - CIC -->
-        <a href="/case-study/cic.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
-          <!-- Visuel -->
-          <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
-            <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
-            <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
-              <img src="./assets/usecase-laptop.png" alt="CIC screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-            </div>
-          </div>
-          <!-- Labels + Icône -->
-          <div class="flex items-stretch w-full">
-            <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
-              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">FINANCE</span>
-              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">UX DESIGN</span>
-            </div>
-            <div class="flex items-center justify-center w-[64px] border-l border-t border-r border-neutral-400 px-2 py-4">
-              <img src="./assets/icon-star.svg" alt="" class="w-[32px] h-[32px]" aria-hidden="true">
-            </div>
-          </div>
-          <!-- Titre + Numéro -->
-          <div class="flex items-stretch w-full">
-            <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
-              <span class="font-display text-h4 leading-[1.44] text-neutral-50">CIC</span>
-            </div>
-            <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
-              <div class="flex gap-0.5 items-center">
-                <div class="w-[24px] h-[24px] flex items-center justify-center">
-                  <div class="w-[6px] h-[6px] bg-primary-marine"></div>
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">005 //</span>
               </div>
@@ -828,41 +827,40 @@
           </div>
         </a>
 
-        <!-- Card 6 - Bioderma -->
-        <a href="/case-study/bioderma.html" class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start group">
+        <!-- Card 6 - HOVTA (sans lien) -->
+        <div class="flex flex-col items-start w-[80vw] max-w-[482px] md:w-[482px] shrink-0 snap-start">
           <!-- Visuel -->
           <div class="relative border border-neutral-400 border-b-0 rounded-t-[24px] h-[280px] md:h-[412px] w-full p-5 overflow-hidden">
             <img src="./assets/pattern-card.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1160.61px] h-[1160.61px] max-w-none pointer-events-none" aria-hidden="true">
             <div class="relative w-full h-full rounded-t-[16px] overflow-hidden">
-              <img src="./assets/usecase-laptop.png" alt="Bioderma screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <img src="./assets/realisation-hovta.jpg" alt="Page d'accueil de HOVTA" class="w-full h-full object-cover object-top origin-top">
             </div>
           </div>
           <!-- Labels + Icône -->
           <div class="flex items-stretch w-full">
             <div class="flex-1 flex flex-wrap gap-x-2.5 gap-y-1 items-center border-l border-t border-neutral-400 px-5 py-4">
-              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">E-COMMERCE</span>
-              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">COSMÉTIQUE</span>
+              <span class="font-mono text-body-sm leading-[1.5] text-neutral-200">ÉVALUATION DES VALEURS ET DES TALENTS</span>
             </div>
             <div class="flex items-center justify-center w-[64px] border-l border-t border-r border-neutral-400 px-2 py-4">
-              <img src="./assets/icon-education.svg" alt="" class="w-[32px] h-[32px]" aria-hidden="true">
+              <img src="./assets/icon-hand-heart-line.svg" alt="" class="w-[32px] h-[32px]" aria-hidden="true">
             </div>
           </div>
           <!-- Titre + Numéro -->
           <div class="flex items-stretch w-full">
             <div class="flex-1 flex items-center border border-neutral-400 rounded-bl-[24px] px-5 py-7 lg:pt-8">
-              <span class="font-display text-h4 leading-[1.44] text-neutral-50">Bioderma</span>
+              <span class="font-display text-h4 leading-[1.44] text-neutral-50">HOVTA</span>
             </div>
             <div class="flex flex-col justify-center w-[143px] border border-neutral-400 border-l-0 rounded-br-[24px] px-4 py-4">
               <div class="flex gap-0.5 items-center">
                 <div class="w-[24px] h-[24px] flex items-center justify-center">
-                  <div class="w-[6px] h-[6px] bg-primary-rouge"></div>
+                  <div class="w-[6px] h-[6px] bg-primary-violet"></div>
                 </div>
                 <span class="font-mono text-h6 leading-[1.5] text-neutral-50">006 //</span>
               </div>
               <span class="font-mono text-h6 leading-[1.5] text-neutral-50 pl-[26px] whitespace-nowrap">USE CASE</span>
             </div>
           </div>
-        </a>
+        </div>
 
       </div>
       </div><!-- /slider-sticky -->
@@ -1050,25 +1048,6 @@
             <img src="./assets/card-lines.svg" alt="" class="shrink-0 max-w-none w-[100cqh] h-[100cqw] rotate-90">
           </div>
           <img src="./assets/triangle-vert.svg" alt="" class="absolute right-[4.2%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
-        </div>
-
-
-        <!-- Espace entre Card 4 et Card 5 : 33vh -->
-        <div class="h-[33vh]"></div>
-
-        <!-- Card 5 - No pain, no gain (gauche) -->
-        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
-          <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
-          <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
-          <img src="./assets/card-rainbow.png" alt="" class="absolute inset-0 w-full h-full" aria-hidden="true">
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[5%]">
-            <h3 class="font-display text-h2 leading-[1.4] text-neutral-50">No pain, no gain</h3>
-            <p class="font-body text-body-sm lg:text-[18px] leading-[1.42] text-neutral-200">Je transforme tes galères en process,<br>et ta dette en plan d'action.</p>
-          </div>
-          <div class="absolute left-[19.4%] top-[36.25%] w-[76.4%] h-[55.5%] [container-type:size] flex items-center justify-center pointer-events-none" aria-hidden="true">
-            <img src="./assets/card-lines.svg" alt="" class="shrink-0 max-w-none w-[100cqh] h-[100cqw] rotate-90">
-          </div>
-          <img src="./assets/triangle-blanc.svg" alt="" class="absolute right-[4.2%] bottom-[8%] w-[25px] h-[25px]" aria-hidden="true">
         </div>
 
       </div>
@@ -1665,7 +1644,101 @@
   </section>
 
   <!-- Section « Opérationnel dès la première semaine » (ex « Démarrer en moins de 5 minutes », Figma 2038:1532) -->
-  <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:min-h-[900px]">
+  <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:pt-[calc(31.25vw+2rem)] lg:min-h-[900px]">
+
+    <!-- Transition en pixels depuis la section des mots-clés (desktop) : le motif du bas des use cases en miroir, rangées
+         écrites de haut en bas (pas de transformation). Trois tons seulement : le blanc #f6f6f6 (fond de la section précédente),
+         un seul gris, #828282, pile entre les deux (246 + 14) / 2 = 130, et le noir de la section ; par endroits le noir remonte directement, pour une arrivée dissymétrique,
+         et quelques cases noires isolées plus haut, comme des particules désintégrées avant la section.
+         Cases noires transparentes (fond de la section) ; les autres débordent de 0,5px pour qu'aucun joint ne laisse voir le fond.
+         5 cases de 6,25vw : le contenu de la section commence en dessous (lg:pt) -->
+    <div class="absolute inset-x-0 top-0 hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw] overflow-hidden pointer-events-none" aria-hidden="true">
+      <!-- Rangée 1 -->
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <!-- Rangée 2 -->
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <!-- Rangée 3 -->
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div></div>
+      <!-- Rangée 4 -->
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-neutral-100 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <!-- Rangée 5 -->
+      <div></div>
+      <div></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div class="bg-[#828282] -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
 
     <!-- Bloc Titre -->
     <div class="relative flex flex-col gap-10 items-center w-full">
@@ -1989,13 +2062,14 @@
       <div class="border border-neutral-400 -m-[0.5px] hover:bg-primary-bleu transition-colors cursor-pointer"></div>
     </div>
 
-    <!-- Pattern desktop (maquette) : escalier de cases 90px + pixels de couleur, ancré en bas -->
+    <!-- Pattern desktop (maquette) : escalier de cases 90px + pixels de couleur, ancré en bas. Les cases vides prennent le gris
+         de la section Témoignages (bg-neutral-500), sans bordure : transition en pixels vers la section suivante -->
     <div class="absolute inset-x-0 bottom-[-0.35vw] hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
       <!-- Rangée 1 -->
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div></div>
@@ -2010,72 +2084,72 @@
       <div></div>
       <!-- Rangée 2 -->
       <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div></div>
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div></div>
       <!-- Rangée 3 -->
       <div></div>
       <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
       <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <!-- Rangée 4 -->
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <!-- Rangée 5 -->
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div></div>
       <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
-      <div class="border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
     </div>
 
 
@@ -2122,10 +2196,63 @@
       </div>
 
       <!-- Pile de cartes Use Case (sticky au scroll en desktop, cartes recouvertes réduites : voir « Uses Cases Stack Script ») -->
-      <div id="usecase-stack" class="flex flex-col items-center gap-6 w-full">
+      <div id="usecase-stack" class="flex flex-col items-center gap-12 w-full">
+      <!-- Portraits : détourés, recadrés pour que les yeux tombent au milieu de l'image, puis centrés dans le panneau
+           de couleur (même placement sur toutes les cartes) : le visage reste centré quelle que soit la largeur -->
 
-      <!-- Carte Use Case -->
-      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-24">
+      <!-- Carte Use Case 001 : HOVTA, recommandation LinkedIn de Bertrand Beauregard (2018) -->
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-40 lg:[@media(max-height:820px)]:top-24">
+        <div class="flex-[2] flex flex-col min-w-0">
+          <div class="flex items-stretch">
+            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN</span>
+              <span class="font-mono text-body-sm leading-normal text-neutral-200">DIRECTION TECHNIQUE</span>
+            </div>
+            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
+              <img src="./assets/icon-hand-heart-line.svg" alt="" class="w-8 h-8">
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
+            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
+              J'ai eu l'opportunité de travailler avec Florian dans le cadre des projets numériques de l'IICH. Au-delà des compétences techniques, j'ai beaucoup aimé ses qualités humaines dans la relation.
+            </p>
+            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
+              Florian est passionné, disponible et très stimulant dans l'approche orientée besoin du client.
+            </p>
+            <div class="flex flex-col">
+              <span class="font-mono text-h6 leading-normal text-neutral-200">Bertrand Beauregard</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">Master Certified Coach @IICH</span>
+            </div>
+          </div>
+          <div class="flex items-stretch">
+            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
+              <span class="font-display text-h3 leading-[1.44] text-neutral-50">HOVTA</span>
+            </div>
+            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-primary-rouge"></div>
+                </div>
+                <span class="font-mono text-h6 leading-normal text-neutral-50">001 //</span>
+              </div>
+              <div class="pl-[2.125rem]">
+                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
+          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
+            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
+          </div>
+          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-rouge">
+            <img src="./assets/usecase-portrait-hovta.png" alt="Bertrand Beauregard" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-8.52%] md:top-[6.57%] md:w-[117.04%] md:h-[120.43%]">
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte Use Case 002 : WP Umbrella, citation d'Aurélio Volle (CEO et cofondateur) -->
+      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-44 lg:[@media(max-height:820px)]:top-28">
 
         <!-- Partie gauche - Contenu -->
         <div class="flex-[2] flex flex-col min-w-0">
@@ -2149,11 +2276,14 @@
           <!-- Témoignage 24px Geist (PAS Boldonse) -->
           <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
             <p class="font-body text-h4 leading-[1.2] text-neutral-50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
+              Florian a eu un impact important sur le développement de WP Umbrella. Il fait partie de ces très rares développeurs qui allient une vraie sensibilité design à une forte empathie pour l’utilisateur. Il sait s’adapter à toutes les situations et travaille sans ego, toujours au service du produit.
+            </p>
+            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
+              Nous étions si satisfaits de notre collaboration que nous avons essayé de l’embaucher à l’issue de ses missions.
             </p>
             <div class="flex flex-col">
-              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
+              <span class="font-mono text-h6 leading-normal text-neutral-200">Aurélio Volle</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">CEO @WP Umbrella</span>
             </div>
           </div>
 
@@ -2167,9 +2297,9 @@
             <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
               <div class="flex items-center gap-2.5">
                 <div class="w-6 h-6 flex items-center justify-center">
-                  <div class="w-1.5 h-1.5 bg-primary-violet"></div>
+                  <div class="w-1.5 h-1.5 bg-primary-bleu"></div>
                 </div>
-                <span class="font-mono text-h6 leading-normal text-neutral-50">001 //</span>
+                <span class="font-mono text-h6 leading-normal text-neutral-50">002 //</span>
               </div>
               <div class="pl-[2.125rem]">
                 <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
@@ -2186,154 +2316,11 @@
             <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
           </div>
           <!-- Image portrait avec fond violet -->
-          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-violet">
-            <img src="./assets/usecase-portrait.png" alt="Ludovic André" class="w-[92%] h-[94%] object-cover ml-[4%] mt-[7%]">
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Carte Use Case 002 -->
-      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-28">
-        <div class="flex-[2] flex flex-col min-w-0">
-          <div class="flex items-stretch">
-            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN SYSTEM</span>
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">FULL SITE EDITING</span>
-            </div>
-            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
-              <img src="./assets/icon-star-line.svg" alt="" class="w-8 h-8">
-            </div>
-          </div>
-          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
-            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
-            </p>
-            <div class="flex flex-col">
-              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
-            </div>
-          </div>
-          <div class="flex items-stretch">
-            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
-              <span class="font-display text-h3 leading-[1.44] text-neutral-50">Plus que Pro</span>
-            </div>
-            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
-              <div class="flex items-center gap-2.5">
-                <div class="w-6 h-6 flex items-center justify-center">
-                  <div class="w-1.5 h-1.5 bg-primary-vert"></div>
-                </div>
-                <span class="font-mono text-h6 leading-normal text-neutral-50">002 //</span>
-              </div>
-              <div class="pl-[2.125rem]">
-                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
-          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
-            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
-          </div>
-          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-vert">
-            <img src="./assets/usecase-portrait-plusquepro.png" alt="Ludovic André" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[1.69%] md:top-[4.01%] md:w-[96.62%] md:h-[98.08%]">
-          </div>
-        </div>
-      </div>
-
-      <!-- Carte Use Case 003 -->
-      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-32">
-        <div class="flex-[2] flex flex-col min-w-0">
-          <div class="flex items-stretch">
-            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">MULTISITE</span>
-            </div>
-            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
-              <img src="./assets/icon-book-mark-line.svg" alt="" class="w-8 h-8">
-            </div>
-          </div>
-          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
-            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
-            </p>
-            <div class="flex flex-col">
-              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
-            </div>
-          </div>
-          <div class="flex items-stretch">
-            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
-              <span class="font-display text-h3 leading-[1.44] text-neutral-50">Diploma Education</span>
-            </div>
-            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
-              <div class="flex items-center gap-2.5">
-                <div class="w-6 h-6 flex items-center justify-center">
-                  <div class="w-1.5 h-1.5 bg-primary-rouge"></div>
-                </div>
-                <span class="font-mono text-h6 leading-normal text-neutral-50">003 //</span>
-              </div>
-              <div class="pl-[2.125rem]">
-                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
-          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
-            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
-          </div>
-          <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-rouge">
-            <img src="./assets/usecase-portrait-diploma.png" alt="Ludovic André" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-1.91%] md:top-[6.2%] md:w-[111.45%] md:h-[138.18%]">
-          </div>
-        </div>
-      </div>
-
-      <!-- Carte Use Case 004 -->
-      <div class="relative flex flex-col-reverse md:flex-row w-full max-w-5xl lg:max-w-[990px] bg-[#111] border border-neutral-400 rounded-3xl overflow-hidden lg:sticky lg:top-36">
-        <div class="flex-[2] flex flex-col min-w-0">
-          <div class="flex items-stretch">
-            <div class="flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-5 pr-4 pt-[1.125rem] pb-3.5 border-b border-neutral-400">
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">DESIGN</span>
-              <span class="font-mono text-body-sm leading-normal text-neutral-200">DIRECTION TECHNIQUE</span>
-            </div>
-            <div class="w-16 shrink-0 flex items-center justify-center pt-[1.125rem] pb-3.5 px-2 border-b border-l border-neutral-400">
-              <img src="./assets/icon-hand-heart-line.svg" alt="" class="w-8 h-8">
-            </div>
-          </div>
-          <div class="flex-1 flex flex-col gap-6 p-6 md:p-8">
-            <p class="font-body text-h4 leading-[1.2] text-neutral-50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation !
-            </p>
-            <div class="flex flex-col">
-              <span class="font-mono text-h6 leading-normal text-neutral-200">Ludovic André</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-300">CTO @lapetitetouche</span>
-            </div>
-          </div>
-          <div class="flex items-stretch">
-            <div class="flex-1 flex items-center px-5 pt-8 pb-7 border border-neutral-400 rounded-bl-3xl">
-              <span class="font-display text-h3 leading-[1.44] text-neutral-50">HOVTA</span>
-            </div>
-            <div class="w-[8.5rem] shrink-0 flex flex-col justify-center pl-2 pr-4 pt-[1.125rem] pb-[1.0625rem] border-t border-b border-l border-neutral-400">
-              <div class="flex items-center gap-2.5">
-                <div class="w-6 h-6 flex items-center justify-center">
-                  <div class="w-1.5 h-1.5 bg-primary-bleu"></div>
-                </div>
-                <span class="font-mono text-h6 leading-normal text-neutral-50">004 //</span>
-              </div>
-              <div class="pl-[2.125rem]">
-                <span class="font-mono text-h6 leading-normal text-neutral-50 whitespace-nowrap">USE CASE</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="relative w-full h-[320px] md:h-auto md:w-[33%] lg:w-[330px] shrink-0 p-5 border-b md:border-b-0 md:border-l md:border-t md:border-r border-neutral-400 md:rounded-tr-3xl md:rounded-br-3xl overflow-hidden">
-          <div class="absolute inset-0 overflow-hidden md:rounded-tr-3xl md:rounded-br-3xl" aria-hidden="true">
-            <img src="./assets/pattern-layer.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300%] h-[300%]">
-          </div>
           <div class="relative w-full h-full rounded-2xl md:rounded-none md:rounded-tr-2xl md:rounded-br-2xl overflow-hidden bg-primary-bleu">
-            <img src="./assets/usecase-portrait-hovta.png" alt="Ludovic André" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-12.34%] md:top-[6.57%] md:w-[117.04%] md:h-[120.43%]">
+            <img src="./assets/usecase-portrait-wpumbrella.png" alt="Aurélio Volle" class="absolute max-w-none object-cover object-top left-[4%] top-[7%] w-[92%] h-[94%] md:left-[-8.52%] md:top-[6.57%] md:w-[117.04%] md:h-[120.43%]">
           </div>
         </div>
+
       </div>
 
       </div>
@@ -2416,7 +2403,26 @@
                   </div>
                 </div>
               </article>
-              <!-- Carte 1.2 -->
+              <!-- Carte 1.2 : Nicolas Rivière (WP Community), citation à écrire -->
+              <article class="testimonial-card">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                  <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
+                </svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">
+                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                  </p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto">
+                    <div class="text-right">
+                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Nicolas Rivière</p>
+                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ WP Community</p>
+                    </div>
+                    <img src="./assets/avatar-nicolas-riviere.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
+                  </div>
+                </div>
+              </article>
+              <!-- Carte 1.3 : Sophie Sapin (Sevanova), citation à écrire -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
                 <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
@@ -2428,14 +2434,14 @@
                   </p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto">
                     <div class="text-right">
-                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p>
-                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p>
+                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Sophie Sapin</p>
+                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Directrice des opérations @ Sevanova</p>
                     </div>
-                    <img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <img src="./assets/avatar-sophie-sapin.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
                   </div>
                 </div>
               </article>
-              <!-- Carte 1.3 -->
+              <!-- Carte 1.4 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
                 <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none" aria-hidden="true">
@@ -2465,10 +2471,18 @@
               </article>
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Nicolas Rivière</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ WP Community</p></div><img src="./assets/avatar-nicolas-riviere.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                </div>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
                 <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat.</p>
-                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Sophie Sapin</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Directrice des opérations @ Sevanova</p></div><img src="./assets/avatar-sophie-sapin.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
                 </div>
               </article>
               <article class="testimonial-card" aria-hidden="true">
@@ -2485,45 +2499,26 @@
           <!-- Colonne 2 - défile vers le bas (à partir de md) -->
           <div class="hidden md:block flex-1 overflow-hidden">
             <div class="testimonial-col-down flex flex-col gap-4">
-              <!-- Carte 2.1 -->
+              <!-- Carte 2.1 : Brandon Asmussen (BSA Web), citation à écrire -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
                 </svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">
-                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.
                   </p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto">
                     <div class="text-right">
-                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p>
-                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p>
+                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Brandon Asmussen</p>
+                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ BSA Web</p>
                     </div>
-                    <img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <img src="./assets/avatar-brandon-asmussen.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
                   </div>
                 </div>
               </article>
-              <!-- Carte 2.2 -->
-              <article class="testimonial-card">
-                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none" aria-hidden="true">
-                  <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
-                </svg>
-                <div class="testimonial-card-content">
-                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  </p>
-                  <div class="flex items-center justify-end gap-[17px] mt-auto">
-                    <div class="text-right">
-                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p>
-                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p>
-                    </div>
-                    <img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
-                  </div>
-                </div>
-              </article>
-              <!-- Carte 2.3 -->
+              <!-- Carte 2.2 : Martin Leclercq (DevRel chez iExec), citation à écrire -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
                 <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none" aria-hidden="true">
@@ -2531,40 +2526,65 @@
                 </svg>
                 <div class="testimonial-card-content">
                   <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">
-                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
+                    Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.
                   </p>
                   <div class="flex items-center justify-end gap-[17px] mt-auto">
                     <div class="text-right">
-                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p>
-                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p>
+                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Martin Leclercq</p>
+                    <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">DevRel @ iExec</p>
                     </div>
-                    <img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
+                    <img src="./assets/avatar-martin-leclercq.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
                   </div>
                 </div>
               </article>
-              <!-- Duplication complète -->
+              <!-- Brandon et Martin répétés (copies masquées aux lecteurs d'écran) : une série doit être plus haute que la zone visible, sinon un trou passe dans la boucle -->
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
-                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
-                </div>
-              </article>
-              <article class="testimonial-card" aria-hidden="true">
-                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
-                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
-                <div class="testimonial-card-content">
-                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Brandon Asmussen</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ BSA Web</p></div><img src="./assets/avatar-brandon-asmussen.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
                 </div>
               </article>
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
                 <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
                 <div class="testimonial-card-content">
-                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
-                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Hannah Peters</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondatrice @ Digi Atlas</p></div><img src="./assets/avatar-hannah.png" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Martin Leclercq</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">DevRel @ iExec</p></div><img src="./assets/avatar-martin-leclercq.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                </div>
+              </article>
+              <!-- Duplication complète -->
+              <article class="testimonial-card" aria-hidden="true">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Brandon Asmussen</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ BSA Web</p></div><img src="./assets/avatar-brandon-asmussen.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                </div>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Martin Leclercq</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">DevRel @ iExec</p></div><img src="./assets/avatar-martin-leclercq.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                </div>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
+                <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Brandon Asmussen</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ BSA Web</p></div><img src="./assets/avatar-brandon-asmussen.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                </div>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
+                <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Martin Leclercq</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">DevRel @ iExec</p></div><img src="./assets/avatar-martin-leclercq.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
                 </div>
               </article>
             </div>
@@ -2573,7 +2593,45 @@
           <!-- Colonne 3 - défile vers le haut (à partir de lg) -->
           <div class="hidden lg:block flex-1 overflow-hidden">
             <div class="testimonial-col-up flex flex-col gap-4">
-              <!-- Carte 3.1 -->
+              <!-- Carte 3.1 : Maïté Armengaud (développeuse front-end freelance), citation à écrire -->
+              <article class="testimonial-card">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                  <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
+                </svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">
+                    Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem.
+                  </p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto">
+                    <div class="text-right">
+                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Maïté Armengaud</p>
+                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Développeuse front-end freelance</p>
+                    </div>
+                    <img src="./assets/avatar-maite-armengaud.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
+                  </div>
+                </div>
+              </article>
+              <!-- Carte 3.2 : Maxime Bernard-Jacquet (WP Capitaine) -->
+              <article class="testimonial-card">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+                  <path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/>
+                </svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">
+                    Florian maîtrise ses sujets à la perfection grâce à une veille poussée et avant-gardiste. Il est le mieux placé pour conseiller et aider à la mise en place de solutions efficaces et pérennes.
+                  </p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto">
+                    <div class="text-right">
+                      <p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Maxime B.-J.</p>
+                      <p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ WP Capitaine</p>
+                    </div>
+                    <img src="./assets/avatar-maxime-bernard-jacquet.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
+                  </div>
+                </div>
+              </article>
+              <!-- Carte 3.3 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
                 <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none" aria-hidden="true">
@@ -2592,7 +2650,7 @@
                   </div>
                 </div>
               </article>
-              <!-- Carte 3.2 -->
+              <!-- Carte 3.4 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
                 <svg class="testimonial-card-triangle text-primary-violet" viewBox="0 0 25 25" fill="none" aria-hidden="true">
@@ -2611,7 +2669,7 @@
                   </div>
                 </div>
               </article>
-              <!-- Carte 3.3 -->
+              <!-- Carte 3.5 -->
               <article class="testimonial-card">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid" aria-hidden="true">
                 <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none" aria-hidden="true">
@@ -2631,6 +2689,22 @@
                 </div>
               </article>
               <!-- Duplication complète -->
+              <article class="testimonial-card" aria-hidden="true">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
+                <svg class="testimonial-card-triangle text-primary-vert" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Maïté Armengaud</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Développeuse front-end freelance</p></div><img src="./assets/avatar-maite-armengaud.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                </div>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
+                <svg class="testimonial-card-triangle text-primary-rouge" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
+                <div class="testimonial-card-content">
+                  <p class="font-body text-neutral-50 text-body-lg leading-[1.42]">Florian maîtrise ses sujets à la perfection grâce à une veille poussée et avant-gardiste. Il est le mieux placé pour conseiller et aider à la mise en place de solutions efficaces et pérennes.</p>
+                  <div class="flex items-center justify-end gap-[17px] mt-auto"><div class="text-right"><p class="font-mono text-neutral-200 text-body-lg leading-[1.5]">Maxime B.-J.</p><p class="font-body text-neutral-300 text-body-sm leading-[1.5]">Fondateur @ WP Capitaine</p></div><img src="./assets/avatar-maxime-bernard-jacquet.jpg" alt="" class="w-12 h-12 rounded-full object-cover shrink-0"></div>
+                </div>
+              </article>
               <article class="testimonial-card" aria-hidden="true">
                 <img src="./assets/testimonial-grid.svg" alt="" class="testimonial-card-grid">
                 <svg class="testimonial-card-triangle text-primary-bleu" viewBox="0 0 25 25" fill="none"><path d="M24.9998 22.8619C25.0164 24.0494 24.0494 25.0164 22.8619 24.9998L2.0831 24.7088C0.218908 24.6827 -0.696708 22.4277 0.621603 21.1094L21.1094 0.621604C22.4277 -0.696707 24.6827 0.218906 24.7088 2.0831L24.9998 22.8619Z" fill="currentColor"/></svg>
@@ -2731,8 +2805,9 @@
       <!-- Cartes de prix + avantages (maquette : 990px, 24px entre cartes et avantages) -->
       <div class="relative z-10 flex flex-col items-center gap-fluid-section lg:gap-6 w-full lg:max-w-[990px]">
 
-      <!-- Cartes de prix. À valider avant la mise en ligne : les prix (2 500 € HT sur les deux cartes, repris de la
-           maquette), le nom de la formule 2 et les inclusions (exemples tirés de la proposition de copy) -->
+      <!-- Cartes de prix : demandes et retours illimités dans les deux formules ; du code livré en prod dans les deux ;
+           elles se distinguent par le nombre de sujets en parallèle et le périmètre (toi / toute ton équipe).
+           Noms : Build (startup qui cherche son product-market fit), Scale (SaaS qui grandit) -->
       <div class="flex flex-col lg:flex-row items-center justify-center gap-6 w-full">
 
       <!-- Carte de prix -->
@@ -2745,19 +2820,19 @@
         <!-- Card content -->
         <div class="relative flex flex-col gap-6 items-center p-6 md:p-8">
 
-          <!-- Badge "Essentiel" -->
+          <!-- Badge « Build » -->
           <div class="relative flex items-start">
             <img src="./assets/badge-slash-gris-sm.svg" alt="" class="h-6 w-[14px] -mr-[7px]">
             <img src="./assets/badge-slash-gris-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
             <img src="./assets/badge-fond-gris.svg" alt="" class="h-6 w-[110px] -mr-[7px]">
             <img src="./assets/badge-slash-gris-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
             <img src="./assets/badge-slash-gris-sm.svg" alt="" class="h-6 w-[14px]">
-            <span class="absolute inset-0 flex items-center justify-center font-body text-body-md text-neutral-50">Essentiel</span>
+            <span class="absolute inset-0 flex items-center justify-center font-body text-body-md text-neutral-50">Build</span>
           </div>
 
           <!-- Prix -->
           <p class="text-center">
-            <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+            <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">1&nbsp;970</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€&nbsp;HT</span><span class="font-body text-body-md leading-[1.4] text-neutral-200"> / mois</span>
           </p>
 
           <!-- Description -->
@@ -2781,22 +2856,22 @@
 
             <div class="flex items-center gap-2">
               <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-              <span class="font-body text-body-sm text-neutral-50">Direction technique à temps partagé</span>
+              <span class="font-body text-body-sm text-neutral-50">Du code en prod, pas des slides</span>
             </div>
 
             <div class="flex items-center gap-2">
               <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-              <span class="font-body text-body-sm text-neutral-50">Revue d'archi et plan de dette</span>
+              <span class="font-body text-body-sm text-neutral-50">Demandes et retours illimités</span>
             </div>
 
             <div class="flex items-center gap-2">
               <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-              <span class="font-body text-body-sm text-neutral-50">Rituels produit avec ton équipe</span>
+              <span class="font-body text-body-sm text-neutral-50">Un sujet en cours à la fois</span>
             </div>
 
             <div class="flex items-center gap-2">
               <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-              <span class="font-body text-body-sm text-neutral-50">Accès direct sur Slack</span>
+              <span class="font-body text-body-sm text-neutral-50">Direction technique et plan de dette</span>
             </div>
           </div>
         </div>
@@ -2810,19 +2885,19 @@
 
           <div class="relative flex flex-col gap-6 items-center p-6 md:p-8">
 
-            <!-- Badge « Associé » (nom proposé, à valider) -->
+            <!-- Badge « Scale » -->
             <div class="relative flex items-start">
               <img src="./assets/badge-slash-rouge-sm.svg" alt="" class="h-6 w-[14px] -mr-[7px]">
               <img src="./assets/badge-slash-rouge-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
               <img src="./assets/badge-fond-rouge.svg" alt="" class="h-6 w-[110px] -mr-[7px]">
               <img src="./assets/badge-slash-rouge-md.svg" alt="" class="h-6 w-5 -mr-[7px]">
               <img src="./assets/badge-slash-rouge-sm.svg" alt="" class="h-6 w-[14px]">
-              <span class="absolute inset-0 flex items-center justify-center font-body text-body-md text-neutral-50">Associé</span>
+              <span class="absolute inset-0 flex items-center justify-center font-body text-body-md text-neutral-50">Scale</span>
             </div>
 
             <!-- Prix -->
             <p class="text-center">
-              <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">2 500</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€ HT</span>
+              <span class="font-price font-black text-[45px] leading-[1.4] text-neutral-50">4&nbsp;700</span><span class="font-display text-h2 leading-[1.4] text-neutral-50">€&nbsp;HT</span><span class="font-body text-body-md leading-[1.4] text-neutral-200"> / mois</span>
             </p>
 
             <!-- Description -->
@@ -2845,19 +2920,19 @@
               <p class="font-mono text-body-sm text-neutral-200 text-center">INCLUS</p>
               <div class="flex items-center gap-2">
                 <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span class="font-body text-body-sm text-neutral-50">Tout ce qu'il y a dans Essentiel</span>
+                <span class="font-body text-body-sm text-neutral-50">Du code en prod, pas des slides</span>
               </div>
               <div class="flex items-center gap-2">
                 <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span class="font-body text-body-sm text-neutral-50">Développement de features</span>
+                <span class="font-body text-body-sm text-neutral-50">Demandes et retours illimités</span>
               </div>
               <div class="flex items-center gap-2">
                 <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span class="font-body text-body-sm text-neutral-50">Design system</span>
+                <span class="font-body text-body-sm text-neutral-50">Deux sujets en parallèle</span>
               </div>
               <div class="flex items-center gap-2">
                 <img src="./assets/icon-check-fill.svg" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span class="font-body text-body-sm text-neutral-50">Aide au recrutement tech</span>
+                <span class="font-body text-body-sm text-neutral-50">Direction technique de toute l'équipe</span>
               </div>
             </div>
           </div>
@@ -3142,7 +3217,7 @@
             <div class="faq-content">
               <div>
                 <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
-                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Un abonnement mensuel, le même montant chaque mois : pas de devis à rallonge à chaque nouvelle idée. Les formules sont détaillées dans les tarifs, et on choisit ensemble celle qui colle à ton stade pendant l'appel.</p>
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Tu envoies autant de demandes et de retours que tu veux, et je les traite par ordre de priorité : un sujet à la fois avec Build, deux en parallèle avec Scale. Dans les deux cas, je code et je livre en prod. Un sujet, c'est une demande avec un résultat clair : une décision d'archi, une feature, un audit. Le montant est le même chaque mois, sans devis à rallonge.</p>
                 </div>
               </div>
             </div>
@@ -3159,7 +3234,7 @@
             <div class="faq-content">
               <div>
                 <div class="px-5 pb-5 md:px-6 md:pb-6 lg:pb-[3px] lg:pr-16 pt-0">
-                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Oui. C'est sans engagement : pas de préavis de trois mois, pas de petites lignes. Et quand on arrête, le code, la doc et les décisions restent chez toi. Rien ne part avec moi.</p>
+                  <p class="font-body text-body-sm lg:text-base text-neutral-200">Oui. C'est sans engagement : tu arrêtes à la fin du mois en cours, sans préavis de trois mois ni petites lignes. Et quand on arrête, le code, la doc et les décisions restent chez toi. Rien ne part avec moi.</p>
                 </div>
               </div>
             </div>
@@ -3916,7 +3991,7 @@
             <h2 class="font-display text-display text-neutral-50">Fais passer le mot</h2>
             <p class="font-display text-h3 text-neutral-50">(et touche ta part du gâteau)</p>
           </div>
-          <p class="font-body text-body-md text-neutral-200 max-w-[566px]">T'as un pote fondateur dont le produit rame, ou une boîte qui cherche à passer un cap ? Fais-les passer par moi ! Pour chaque affaire signée, je te file 15% de commission. Tu m'apportes du business, je te remercie comme il se doit. Basique, simple, carré, efficace.</p>
+          <p class="font-body text-body-md text-neutral-200 max-w-[566px]">T'as un pote fondateur dont le produit rame, ou une boîte qui cherche à passer un cap ? Fais-les passer par moi ! Pour chaque affaire signée, je te file 15% des trois premiers mois. Tu m'apportes du business, je te remercie comme il se doit. Basique, simple, carré, efficace.</p>
         </div>
         <!-- Bouton + mention centrée dessous (le bloc prend la largeur du bouton) -->
         <div class="flex flex-col items-center gap-4 w-fit">
@@ -3937,7 +4012,7 @@
     <div class="flex flex-col gap-10 p-6 lg:flex-row lg:gap-6">
       <div class="lg:flex-1 lg:min-w-0">
         <a href="/" class="inline-block max-w-full" aria-label="Florian Truchot - Accueil">
-          <img src="./assets/logo-florian-truchot-wordmark.svg" alt="Florian Truchot" class="w-[271px] max-w-full h-auto">
+          <img src="./assets/logo-ft.svg" alt="Florian Truchot" class="w-[54px] h-[39px] xl:w-[66px] xl:h-[48px]">
         </a>
       </div>
       <div class="flex flex-col gap-3 lg:flex-1 lg:min-w-0">
@@ -3951,7 +4026,7 @@
             </li>
             <li class="flex items-center gap-0.5">
               <span class="flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 bg-primary-rouge"></span></span>
-              <span class="flex-1 min-w-0"><a href="https://system-lane.com/" target="_blank" rel="noopener" class="underline hover:text-neutral-50 transition-colors">System Lane</a> : l'outil de design-to-code qui fait d'une maquette Figma un design system, jusqu'à WordPress.</span>
+              <span class="flex-1 min-w-0"><a href="https://system-lane.com/" target="_blank" rel="noopener" class="underline hover:text-neutral-50 transition-colors">System Lane</a> : l'agentic factory qui compresse le temps de production des agences web. Pas la qualité.</span>
             </li>
             <li class="flex items-center gap-0.5">
               <span class="flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 bg-primary-rouge"></span></span>
