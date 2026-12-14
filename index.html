@@ -353,6 +353,14 @@
       background-position: 0 0, 0 50%;
       background-size: 200% 100%, 100% calc(100% - 0.3em);
     }
+  
+    /* Transition en pixels entre « Opérationnel dès la première semaine » et les use cases (desktop) : pleine largeur,
+       cases de 6,25vw. La ligne entre ses deux dernières rangées tombe sur le bord haut de l'encadré des use cases (24px
+       sous la limite) ; la marge du bas de la section lui fait place sous le texte (32px). */
+    @media (min-width: 1024px) {
+      #cinq-minutes { padding-bottom: calc(25vw + 8px); }
+      #transition-use-cases { bottom: calc(-24px - 6.25vw); }
+    }
   </style>
 </head>
 <body class="bg-neutral-700 text-neutral-50 antialiased overflow-x-hidden">
@@ -1644,7 +1652,7 @@
   </section>
 
   <!-- Section « Opérationnel dès la première semaine » (ex « Démarrer en moins de 5 minutes », Figma 2038:1532) -->
-  <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:pt-[calc(31.25vw+2rem)] lg:min-h-[900px]">
+  <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:pt-[calc(31.25vw+2rem)] lg:min-h-[max(900px,81vh)]">
 
     <!-- Transition en pixels depuis la section des mots-clés (desktop) : le motif du bas des use cases en miroir, rangées
          écrites de haut en bas (pas de transformation). Trois tons seulement : le blanc #f6f6f6 (fond de la section précédente),
@@ -1781,10 +1789,102 @@
         <p class="font-body text-h5 leading-[1.2] text-neutral-200 px-6 text-balance">Pas de recrutement, pas de cahier des charges de 80 pages. Un appel, un accès à ton repo, et on attaque le problème qui compte le plus.</p>
       </div>
     </div>
+
+    <!-- Transition vers les use cases (desktop) : le motif du bas des use cases, retourné. Pleine largeur, en miroir horizontal ; il est sous le texte
+         de cette section et la ligne entre ses deux dernières rangées tombe sur le bord haut de l'encadré (voir le CSS #transition-use-cases) :
+         z-[1] le place au-dessus du fond des use cases mais sous leur contenu (z-10). Cases grises #161616 sans bordure,
+         pixels de couleur seulement sur les côtés, hors du titre -->
+    <div id="transition-use-cases" class="absolute inset-x-0 z-[1] hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw] overflow-hidden pointer-events-none" aria-hidden="true">
+      <!-- Rangée 1 -->
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <!-- Rangée 2 -->
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
+      <!-- Rangée 3 -->
+      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <!-- Rangée 4 -->
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
+      <!-- Rangée 5 -->
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+    </div>
   </section>
 
   <!-- Section Uses Cases -->
-  <section id="uses-cases" class="relative bg-neutral-700 min-h-screen overflow-clip lg:px-6 lg:pt-6 lg:pb-[124px]">
+  <section id="uses-cases" class="relative bg-neutral-700 min-h-screen overflow-clip lg:px-6 lg:pt-6 lg:pb-[18.4vw]">
 
     <!-- Pattern de fond - grille 16 colonnes x 16 rangées = 100vw x 100vw, hover only -->
     <div class="absolute inset-0 grid lg:hidden grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
@@ -2062,7 +2162,8 @@
       <div class="border border-neutral-400 -m-[0.5px] hover:bg-primary-bleu transition-colors cursor-pointer"></div>
     </div>
 
-    <!-- Pattern desktop (maquette) : escalier de cases 90px + pixels de couleur, ancré en bas. Les cases vides prennent le gris
+    <!-- Pattern desktop (maquette) : escalier de cases 90px + pixels de couleur, ancré en bas ; la marge du bas de la section
+         (lg:pb-[18.4vw]) fait tomber la ligne entre ses rangées 2 et 3 pile sur le bord bas de l'encadré : deux rangées le chevauchent. Les cases vides prennent le gris
          de la section Témoignages (bg-neutral-500), sans bordure : transition en pixels vers la section suivante -->
     <div class="absolute inset-x-0 bottom-[-0.35vw] hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
       <!-- Rangée 1 -->
@@ -2221,7 +2322,7 @@
             </p>
             <div class="flex flex-col">
               <span class="font-mono text-h6 leading-normal text-neutral-200">Bertrand Beauregard</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-300">Master Certified Coach @IICH</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">Master Certified Coach @ IICH</span>
             </div>
           </div>
           <div class="flex items-stretch">
@@ -2283,7 +2384,7 @@
             </p>
             <div class="flex flex-col">
               <span class="font-mono text-h6 leading-normal text-neutral-200">Aurélio Volle</span>
-              <span class="font-body text-body-sm leading-normal text-neutral-300">CEO @WP Umbrella</span>
+              <span class="font-body text-body-sm leading-normal text-neutral-300">CEO @ WP Umbrella</span>
             </div>
           </div>
 
