@@ -1644,7 +1644,7 @@
   </section>
 
   <!-- Section « Opérationnel dès la première semaine » (ex « Démarrer en moins de 5 minutes », Figma 2038:1532) -->
-  <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:pt-[calc(31.25vw+2rem)] lg:min-h-[900px]">
+  <section id="cinq-minutes" class="relative bg-neutral-700 flex flex-col items-center justify-center p-fluid-section lg:pt-[calc(31.25vw+2rem)] lg:min-h-[max(900px,81vh)]">
 
     <!-- Transition en pixels depuis la section des mots-clés (desktop) : le motif du bas des use cases en miroir, rangées
          écrites de haut en bas (pas de transformation). Trois tons seulement : le blanc #f6f6f6 (fond de la section précédente),
@@ -2152,6 +2152,98 @@
       <div class="bg-neutral-500 -m-[0.5px]"></div>
     </div>
 
+
+    <!-- Transition en haut des use cases (desktop) : le motif du bas de la section, retourné (rangées denses contre la
+         limite avec « Opérationnel dès la première semaine »), derrière l'encadré. Cases grises #161616 sans bordure,
+         pixels de couleur seulement sur les côtés pour laisser le titre lisible ; à hauteur du bloc titre, ils restent dans
+         les colonnes 1 et 16, hors de son fond (qui assombrit ses bords) à toutes les largeurs -->
+    <div class="absolute inset-x-0 top-0 hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw] overflow-hidden pointer-events-none" aria-hidden="true">
+      <!-- Rangée 1 -->
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <!-- Rangée 2 -->
+      <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <!-- Rangée 3 -->
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <!-- Rangée 4 -->
+      <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <!-- Rangée 5 -->
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
 
     <!-- Contenu de la section (au-dessus du pattern) -->
     <div class="relative z-10 flex flex-col gap-12 md:gap-20 items-center px-6 pt-6 pb-20 md:pb-32 lg:p-20 lg:border lg:border-neutral-400 lg:rounded-[64px]">
