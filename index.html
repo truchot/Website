@@ -354,17 +354,17 @@
       background-size: 200% 100%, 100% calc(100% - 0.3em);
     }
   
-    /* Transition en pixels entre « Opérationnel dès la première semaine » et les use cases (desktop) : de la largeur du titre
-       (min(largeur du bloc titre, 1040px)), 16 × 5 cases carrées. La ligne entre ses deux dernières rangées tombe sur le bord
-       haut de l'encadré des use cases (24px sous la limite) ; la marge du bas de la section lui fait place sous le texte (32px). */
+    /* Transition en pixels entre « Opérationnel dès la première semaine » et les use cases (desktop) : cases de 1/18 de la
+       largeur d'écran, pour que les 16 colonnes laissent exactement une case d'écart avec chaque bord. La ligne entre ses
+       deux dernières rangées tombe sur le bord haut de l'encadré des use cases (24px sous la limite) ; la marge du bas de
+       la section lui fait place sous le texte (32px). */
     @media (min-width: 1024px) {
       #cinq-minutes {
-        --tr-w: min(100vw - 2 * clamp(1.5rem, -0.7rem + 9.39vw, 7.75rem), 1040px);
-        padding-bottom: calc(var(--tr-w) / 4 + 8px);
+        --c: calc(100vw / 18);
+        padding-bottom: calc(4 * var(--c) + 8px);
       }
       #transition-use-cases {
-        --c: calc(var(--tr-w) / 16);
-        width: var(--tr-w);
+        width: calc(16 * var(--c));
         bottom: calc(-24px - var(--c));
         grid-template-columns: repeat(16, var(--c));
         grid-auto-rows: var(--c);
@@ -1799,7 +1799,7 @@
       </div>
     </div>
 
-    <!-- Transition vers les use cases (desktop) : le motif du bas des use cases, retourné. De la largeur du titre ; il est sous le texte
+    <!-- Transition vers les use cases (desktop) : le motif du bas des use cases, retourné. Une case d'écart avec chaque bord de l'écran ; il est sous le texte
          de cette section et la ligne entre ses deux dernières rangées tombe sur le bord haut de l'encadré (voir le CSS #transition-use-cases) :
          z-[1] le place au-dessus du fond des use cases mais sous leur contenu (z-10). Cases grises #161616 sans bordure,
          pixels de couleur seulement sur les côtés, hors du titre -->
@@ -1893,7 +1893,7 @@
   </section>
 
   <!-- Section Uses Cases -->
-  <section id="uses-cases" class="relative bg-neutral-700 min-h-screen overflow-clip lg:px-6 lg:pt-6 lg:pb-[30.9vw]">
+  <section id="uses-cases" class="relative bg-neutral-700 min-h-screen overflow-clip lg:px-6 lg:pt-6 lg:pb-[18.4vw]">
 
     <!-- Pattern de fond - grille 16 colonnes x 16 rangées = 100vw x 100vw, hover only -->
     <div class="absolute inset-0 grid lg:hidden grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
@@ -2172,7 +2172,7 @@
     </div>
 
     <!-- Pattern desktop (maquette) : escalier de cases 90px + pixels de couleur, ancré en bas ; la marge du bas de la section
-         (lg:pb-[30.9vw]) place son haut pile au bord bas de l'encadré. Les cases vides prennent le gris
+         (lg:pb-[18.4vw]) fait tomber la ligne entre ses rangées 2 et 3 pile sur le bord bas de l'encadré : deux rangées le chevauchent. Les cases vides prennent le gris
          de la section Témoignages (bg-neutral-500), sans bordure : transition en pixels vers la section suivante -->
     <div class="absolute inset-x-0 bottom-[-0.35vw] hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw]" aria-hidden="true">
       <!-- Rangée 1 -->
