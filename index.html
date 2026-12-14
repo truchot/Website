@@ -354,21 +354,12 @@
       background-size: 200% 100%, 100% calc(100% - 0.3em);
     }
   
-    /* Transition en pixels entre « Opérationnel dès la première semaine » et les use cases (desktop) : cases de 1/18 de la
-       largeur d'écran, pour que les 16 colonnes laissent exactement une case d'écart avec chaque bord. La ligne entre ses
-       deux dernières rangées tombe sur le bord haut de l'encadré des use cases (24px sous la limite) ; la marge du bas de
-       la section lui fait place sous le texte (32px). */
+    /* Transition en pixels entre « Opérationnel dès la première semaine » et les use cases (desktop) : pleine largeur,
+       cases de 6,25vw. La ligne entre ses deux dernières rangées tombe sur le bord haut de l'encadré des use cases (24px
+       sous la limite) ; la marge du bas de la section lui fait place sous le texte (32px). */
     @media (min-width: 1024px) {
-      #cinq-minutes {
-        --c: calc(100vw / 18);
-        padding-bottom: calc(4 * var(--c) + 8px);
-      }
-      #transition-use-cases {
-        width: calc(16 * var(--c));
-        bottom: calc(-24px - var(--c));
-        grid-template-columns: repeat(16, var(--c));
-        grid-auto-rows: var(--c);
-      }
+      #cinq-minutes { padding-bottom: calc(25vw + 8px); }
+      #transition-use-cases { bottom: calc(-24px - 6.25vw); }
     }
   </style>
 </head>
@@ -1799,94 +1790,94 @@
       </div>
     </div>
 
-    <!-- Transition vers les use cases (desktop) : le motif du bas des use cases, retourné. Une case d'écart avec chaque bord de l'écran ; il est sous le texte
+    <!-- Transition vers les use cases (desktop) : le motif du bas des use cases, retourné. Pleine largeur, en miroir horizontal ; il est sous le texte
          de cette section et la ligne entre ses deux dernières rangées tombe sur le bord haut de l'encadré (voir le CSS #transition-use-cases) :
          z-[1] le place au-dessus du fond des use cases mais sous leur contenu (z-10). Cases grises #161616 sans bordure,
          pixels de couleur seulement sur les côtés, hors du titre -->
-    <div id="transition-use-cases" class="absolute inset-x-0 mx-auto z-[1] hidden lg:grid overflow-hidden pointer-events-none" aria-hidden="true">
+    <div id="transition-use-cases" class="absolute inset-x-0 z-[1] hidden lg:grid grid-cols-[repeat(16,_6.25vw)] auto-rows-[6.25vw] overflow-hidden pointer-events-none" aria-hidden="true">
       <!-- Rangée 1 -->
-      <div></div>
       <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
       <div class="bg-primary-violet border border-neutral-400 -m-[0.5px]"></div>
+      <div></div>
       <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-primary-marine border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
       <!-- Rangée 2 -->
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
       <div class="bg-primary-bleu border border-neutral-400 -m-[0.5px]"></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <!-- Rangée 3 -->
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-vert border border-neutral-400 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
       <!-- Rangée 4 -->
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
+      <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-primary-rouge border border-neutral-400 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div></div>
       <!-- Rangée 5 -->
       <div></div>
       <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
       <div class="bg-neutral-500 -m-[0.5px]"></div>
       <div class="bg-neutral-500 -m-[0.5px]"></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
       <div></div>
       <div></div>
     </div>
