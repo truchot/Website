@@ -963,14 +963,15 @@
         </div>
       </div>
 
-      <!-- Cards qui scrollent par-dessus le titre (z-index haut) -->
-      <div class="relative z-10 flex flex-col pb-[15vh] -mx-fluid-section px-[24px] lg:px-[51px]">
+      <!-- Cards qui scrollent par-dessus le titre (z-index haut). Le conteneur et ses espaces laissent passer les clics
+           (pointer-events-none) pour que le bouton du titre reste cliquable ; seules les cartes les captent -->
+      <div class="relative z-10 flex flex-col pb-[15vh] -mx-fluid-section px-[24px] lg:px-[51px] pointer-events-none">
 
         <!-- Espace avant Card 1 : 50vh -->
         <div class="h-[50vh]"></div>
 
         <!-- Card 1 - Organisation technique (gauche) -->
-        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
@@ -993,7 +994,7 @@
         <div class="h-[33vh]"></div>
 
         <!-- Card 2 - Création de process (droite) -->
-        <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
@@ -1016,7 +1017,7 @@
         <div class="h-[75vh]"></div>
 
         <!-- Card 3 - Design System (gauche) -->
-        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
@@ -1039,7 +1040,7 @@
         <div class="h-[50vh]"></div>
 
         <!-- Card 4 - Intégration Front (droite) -->
-        <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
