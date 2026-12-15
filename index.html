@@ -484,7 +484,7 @@
             </ul>
 
             <!-- CTA Navbar - Bouton avec coins coupés via clip-path -->
-            <a href="#contact" class="hidden lg:inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+            <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="hidden lg:inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
               <!-- Bordure (fond) -->
               <span class="absolute inset-0 bg-neutral-400"></span>
               <!-- Contenu -->
@@ -509,7 +509,7 @@
               <li><a href="#tarifs" class="flex items-center h-14 px-6 border-b border-neutral-400 hover:bg-neutral-400 transition-colors">TARIFS</a></li>
             </ul>
             <div class="p-6">
-              <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+              <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
                 <span class="absolute inset-0 bg-neutral-400"></span>
                 <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
                   <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
@@ -544,7 +544,7 @@
           </div>
 
           <!-- CTA Button - Bouton avec coins coupés via clip-path -->
-          <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+          <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
             <!-- Bordure (fond) -->
             <span class="absolute inset-0 bg-neutral-400"></span>
             <!-- Contenu -->
@@ -953,7 +953,7 @@
           </div>
 
           <!-- Bouton CTA -->
-          <a href="#contact" class="inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+          <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="inline-flex relative h-12 shrink-0 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
             <span class="absolute inset-0 bg-neutral-600"></span>
             <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-600 group-hover:bg-neutral-50 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
               <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
@@ -963,14 +963,15 @@
         </div>
       </div>
 
-      <!-- Cards qui scrollent par-dessus le titre (z-index haut) -->
-      <div class="relative z-10 flex flex-col pb-[15vh] -mx-fluid-section px-[24px] lg:px-[51px]">
+      <!-- Cards qui scrollent par-dessus le titre (z-index haut). Le conteneur et ses espaces laissent passer les clics
+           (pointer-events-none) pour que le bouton du titre reste cliquable ; seules les cartes les captent -->
+      <div class="relative z-10 flex flex-col pb-[15vh] -mx-fluid-section px-[24px] lg:px-[51px] pointer-events-none">
 
         <!-- Espace avant Card 1 : 50vh -->
         <div class="h-[50vh]"></div>
 
         <!-- Card 1 - Organisation technique (gauche) -->
-        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
@@ -993,7 +994,7 @@
         <div class="h-[33vh]"></div>
 
         <!-- Card 2 - Création de process (droite) -->
-        <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
@@ -1016,7 +1017,7 @@
         <div class="h-[75vh]"></div>
 
         <!-- Card 3 - Design System (gauche) -->
-        <div class="etat-card self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-start w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden rotate-2 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
@@ -1039,7 +1040,7 @@
         <div class="h-[50vh]"></div>
 
         <!-- Card 4 - Intégration Front (droite) -->
-        <div class="etat-card self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
+        <div class="etat-card pointer-events-auto self-end w-[88%] max-w-[420px] md:max-w-none md:w-[42.4%] lg:w-[567px] aspect-[567/320] overflow-hidden -rotate-3 lg:rotate-0 relative">
           <img src="./assets/card-shape.svg" alt="" class="absolute inset-0 w-full h-full -scale-y-100" aria-hidden="true">
           <img src="./assets/card-grid.svg" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[73%] h-full" aria-hidden="true">
           <div class="etat-leds absolute left-0 top-0 w-[16%] h-[68%] flex flex-col items-center justify-between py-[6.9%]">
@@ -2463,7 +2464,7 @@
         </h2>
 
         <!-- Bouton CTA -->
-        <a href="#contact" class="inline-flex relative h-12 w-fit z-10 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+        <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="inline-flex relative h-12 w-fit z-10 group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
           <span class="absolute inset-0 bg-neutral-600"></span>
           <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-600 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
             <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
@@ -2943,7 +2944,7 @@
           </p>
 
           <!-- CTA Button -->
-          <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+          <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
             <span class="absolute inset-0 bg-neutral-400"></span>
             <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
               <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
@@ -3008,7 +3009,7 @@
             </p>
 
             <!-- CTA Button -->
-            <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+            <a href="https://calendar.app.google/vHb4tAoS2woqZGe98" target="_blank" rel="noopener" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
               <span class="absolute inset-0 bg-neutral-400"></span>
               <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
                 <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
@@ -3187,7 +3188,7 @@
             </h3>
 
             <!-- Bouton -->
-            <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+            <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
               <span class="absolute inset-0 bg-neutral-400"></span>
               <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
                 <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
@@ -4097,7 +4098,7 @@
         <!-- Bouton + mention centrée dessous (le bloc prend la largeur du bouton) -->
         <div class="flex flex-col items-center gap-4 w-fit">
           <!-- Bouton avec coins coupés via clip-path -->
-          <a href="#contact" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
+          <a href="https://calendar.app.google/o4cRdduAkBbr7hz67" target="_blank" rel="noopener" class="inline-flex relative h-12 w-fit group" style="clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));">
             <span class="absolute inset-0 bg-neutral-400"></span>
             <span class="relative flex items-center gap-[17px] h-[calc(100%-2px)] my-px mx-px pl-[29px] pr-5 bg-neutral-400 group-hover:bg-neutral-200 transition-colors font-mono text-body-sm leading-[1.5] text-neutral-50 group-hover:text-neutral-700" style="clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px));">
               <span class="w-1.5 h-1.5 bg-primary-rouge shrink-0" aria-hidden="true"></span>
