@@ -361,6 +361,12 @@
       #cinq-minutes { padding-bottom: calc(25vw + 8px); }
       #transition-use-cases { bottom: calc(-24px - 6.25vw); }
     }
+  
+    /* Défilement doux vers les sections (liens du menu « Réalisations », « Méthode », « Tarifs » et autres ancres) ;
+       saut instantané si l'utilisateur réduit les animations */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
   </style>
 </head>
 <body class="bg-neutral-700 text-neutral-50 antialiased overflow-x-hidden">
