@@ -1,0 +1,84 @@
+# Déploiement du site sur le serveur à chaque push sur main (donc à chaque merge de PR),
+# ou à la main depuis l'onglet Actions (« Run workflow »).
+#
+# Secrets du dépôt à créer (Settings > Secrets and variables > Actions), jamais dans le code :
+#   DEPLOY_HOST         nom d'hôte ou IP du serveur
+#   DEPLOY_USER         utilisateur SSH
+#   DEPLOY_PATH         dossier servi par le serveur web (chemin absolu), par exemple /var/www/site
+#   DEPLOY_SSH_KEY      clé privée SSH dédiée au déploiement (sa clé publique est autorisée sur le serveur)
+#   DEPLOY_KNOWN_HOSTS  empreinte du serveur, sortie de `ssh-keyscan -p <port> <hôte>`
+#   DEPLOY_PORT         (facultatif) port SSH, 22 par défaut
+
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un seul déploiement à la fois ; un merge pendant un déploiement attend son tour au lieu de l'interrompre.
+concurrency:
+  group: deploiement-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Vérifier les secrets et les fichiers à publier
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          manquants=""
+          for s in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            [ -n "${!s}" ] || manquants="$manquants $s"
+          done
+          if [ -n "$manquants" ]; then
+            echo "::error::Secrets manquants :$manquants (voir l'en-tête de .github/workflows/deploy.yml)"
+            exit 1
+          fi
+          case "$DEPLOY_PATH" in
+            /?*) ;;
+            *) echo "::error::DEPLOY_PATH doit être un chemin absolu, différent de /"; exit 1 ;;
+          esac
+          test -f index.html && test -d assets && test -d fonts
+
+      - name: Préparer la connexion SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # Seuls index.html, assets/ et fonts/ sont envoyés. --delete retire du serveur les fichiers supprimés
+      # de assets/ et fonts/, mais ne touche pas aux autres fichiers à la racine du dossier (.htaccess…).
+      # --checksum : le checkout change les dates des fichiers, on compare donc leur contenu pour n'envoyer
+      # que ce qui a changé. --delay-updates : les fichiers modifiés sont mis en place tous ensemble à la fin.
+      - name: Envoyer le site
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+        run: |
+          rsync -rlz --checksum --delete --delay-updates --chmod=D755,F644 --itemize-changes \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $DEPLOY_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+            index.html assets fonts "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/"
+
+      - name: Supprimer la clé SSH
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
