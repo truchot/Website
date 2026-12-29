@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions légales · Florian Truchot</title>
+  <meta name="description" content="Mentions légales du site truchot.co : éditeur, hébergeur, propriété intellectuelle, données personnelles et droit applicable.">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Tailwind CSS (même configuration que la page d'accueil) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neutral: {
+              50: '#ffffff',
+              100: '#f6f6f6',
+              200: '#717171',
+              300: '#464645',
+              400: '#232323',
+              500: '#161616',
+              600: '#111111',
+              700: '#0e0e0e',
+            },
+            primary: {
+              rouge: '#f64710',
+              bleu: '#1180e1',
+              marine: '#080c53',
+              violet: '#bd86eb',
+              vert: '#22612c',
+            }
+          },
+          fontFamily: {
+            display: ['Boldonse', 'system-ui', 'sans-serif'],
+            body: ['Geist', 'system-ui', 'sans-serif'],
+            mono: ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display': ['clamp(2.25rem, 1.854rem + 1.69vw, 3.375rem)', { lineHeight: '1.5' }],
+            'h3': ['clamp(1.3125rem, 1.16rem + 0.66vw, 1.75rem)', { lineHeight: '1.4' }],
+            'body-lg': ['clamp(0.875rem, 0.5rem + 1vw, 1.125rem)', { lineHeight: '1.4' }],
+            'body-md': ['clamp(0.875rem, 0.5rem + 0.8vw, 1rem)', { lineHeight: '1.5' }],
+            'body-sm': ['0.875rem', { lineHeight: '1.5' }],
+          },
+          spacing: {
+            'fluid-section': 'clamp(1.5rem, -0.7rem + 9.39vw, 7.75rem)',
+            'fluid-nav': 'clamp(1.5rem, 0.18rem + 5.63vw, 5.25rem)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Boldonse';
+      src: url('/fonts/Boldonse/Boldonse-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Geist';
+      src: url('/fonts/Geist/GeistVF.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Geist Mono';
+      src: url('/fonts/Geist_Mono/static/GeistMono-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+</head>
+<body class="bg-neutral-700 text-neutral-50 antialiased overflow-x-hidden">
+
+  <!-- En-tête : logo et retour à l'accueil -->
+  <header>
+    <nav class="flex items-center justify-between gap-6 pl-fluid-nav pr-4 md:pr-6 py-5 md:py-7">
+      <a href="/" class="shrink-0" aria-label="Florian Truchot - Accueil">
+        <img src="/assets/logo-ft.svg" alt="Florian Truchot" class="w-[54px] h-[39px] xl:w-[66px] xl:h-[48px]">
+      </a>
+      <a href="/" class="flex items-center gap-2 h-10 px-2 font-mono text-body-sm hover:text-neutral-200 transition-colors">
+        <span aria-hidden="true">←</span> RETOUR À L'ACCUEIL
+      </a>
+    </nav>
+  </header>
+
+  <main class="max-w-[760px] mx-auto px-6 pt-10 pb-fluid-section">
+
+    <div class="flex flex-col gap-3 mb-14">
+      <p class="flex items-center gap-2 font-mono text-body-sm text-neutral-200"><span class="w-1.5 h-1.5 bg-primary-rouge" aria-hidden="true"></span> MENTIONS LÉGALES</p>
+      <h1 class="font-display text-display">Mentions (pas si) légales</h1>
+      <p class="font-body text-body-lg text-neutral-200">Ici, même les mentions légales ont de la personnalité.</p>
+    </div>
+
+    <div class="flex flex-col gap-12 font-body text-body-md text-neutral-200 [&_strong]:font-medium [&_strong]:text-neutral-50 [&_a]:underline [&_a:hover]:text-neutral-50">
+
+      <section class="flex flex-col gap-4" aria-labelledby="editeur">
+        <h2 id="editeur" class="font-display text-h3 text-neutral-50">1. Qui tient la baraque</h2>
+        <p>Le site truchot.co est édité par :</p>
+        <div class="flex flex-col gap-1 p-6 border border-neutral-400 rounded-3xl">
+          <p><strong>Truchot SARL</strong></p>
+          <p>Société à responsabilité limitée au capital de 1 000,00 € (je préfère investir dans le produit que dans le capital social).</p>
+          <p>Siège social : 36/38 rue Chalopin, 69007 Lyon</p>
+          <p>SIREN : 918 419 946 · RCS : Lyon</p>
+          <p>TVA intracommunautaire : FR70918419946</p>
+        </div>
+        <p>Directeur de la publication : <strong>Florian Truchot</strong><br>Contact : <strong>[adresse e-mail à compléter]</strong></p>
+      </section>
+
+      <section class="flex flex-col gap-4" aria-labelledby="hebergement">
+        <h2 id="hebergement" class="font-display text-h3 text-neutral-50">2. L’hébergement, parce que tout le monde a un toit</h2>
+        <p>Le site vit paisiblement chez <strong>OVH SAS</strong>, 2 rue Kellermann – 59100 Roubaix – France.</p>
+        <p>Oui, j’ai choisi du Frenchy. Et non, le site n’est pas hébergé sous le bureau.</p>
+      </section>
+
+      <section class="flex flex-col gap-4" aria-labelledby="activite">
+        <h2 id="activite" class="font-display text-h3 text-neutral-50">3. On fait quoi exactement ?</h2>
+        <p>Du product engineering à temps partagé pour les startups SaaS : je code, je pilote la tech et je pense produit, sur abonnement mensuel. Les offres sont détaillées sur <a href="/#tarifs">la page d’accueil</a>.</p>
+      </section>
+
+      <section class="flex flex-col gap-4" aria-labelledby="propriete">
+        <h2 id="propriete" class="font-display text-h3 text-neutral-50">4. Propriété intellectuelle, aka « ne pique pas mon boulot »</h2>
+        <p>Tout ce que tu vois ici – textes, images, graphismes, logo, code – appartient à Truchot SARL, sauf si on te dit le contraire. Et justement :</p>
+        <ul class="flex flex-col gap-2 pl-5 list-disc marker:text-primary-rouge">
+          <li>le design du site est signé <a href="https://www.clairepinot.fr/" target="_blank" rel="noopener">Claire Pinot</a> ;</li>
+          <li>les noms, logos et visuels des clients et des projets cités appartiennent à leurs propriétaires respectifs ;</li>
+          <li>les photos et les citations des personnes qui témoignent restent les leurs.</li>
+        </ul>
+        <p><strong>Traduction</strong> : tu peux t’en inspirer, pas le copier-coller.</p>
+        <p>Si tu veux vraiment reprendre quelque chose, envoie-moi un petit mail. Je ne mords pas (sauf quand on me copie sans demander).</p>
+      </section>
+
+      <section class="flex flex-col gap-4" aria-labelledby="donnees-personnelles">
+        <h2 id="donnees-personnelles" class="font-display text-h3 text-neutral-50">5. Données personnelles</h2>
+        <p>Bonne nouvelle : ce site ne collecte presque rien.</p>
+        <ul class="flex flex-col gap-2 pl-5 list-disc marker:text-primary-rouge">
+          <li>Pas de cookie, pas d’outil de statistiques, pas de formulaire.</li>
+          <li>La mise en forme est chargée depuis le service de Tailwind CSS (cdn.tailwindcss.com) : ton navigateur s’y connecte, comme pour n’importe quelle ressource externe.</li>
+          <li>Pour réserver un appel, les boutons t’emmènent sur Google Agenda. Ce que tu y saisis est traité par Google, selon sa propre politique de confidentialité, et me sert uniquement à préparer notre échange.</li>
+          <li>Comme tout hébergeur, OVH enregistre des journaux techniques (adresse IP, pages consultées) pour assurer la sécurité du site.</li>
+        </ul>
+        <p>Tu disposes des droits prévus par le Règlement Général sur la Protection des Données (RGPD) : accès, rectification, effacement et opposition. Pour les exercer, écris-moi à l’adresse indiquée plus haut. Tu peux aussi saisir la <a href="https://www.cnil.fr/" target="_blank" rel="noopener">CNIL</a>.</p>
+      </section>
+
+      <section class="flex flex-col gap-4" aria-labelledby="responsabilite">
+        <h2 id="responsabilite" class="font-display text-h3 text-neutral-50">6. Responsabilité (spoiler : tout n’est pas de ma faute)</h2>
+        <p>Je fais de mon mieux pour garder le site à jour, stable et utile. Mais si Internet décide de planter, je ne peux pas grand-chose.</p>
+        <p>Les liens vers d’autres sites (clients, projets, partenaires) t’emmènent ailleurs : je ne réponds pas de leur contenu.</p>
+        <p>L’utilisation du site se fait sous ta propre responsabilité. (Comme mettre du ketchup dans un milkshake : c’est ton choix, pas le mien.)</p>
+      </section>
+
+      <section class="flex flex-col gap-4" aria-labelledby="droit">
+        <h2 id="droit" class="font-display text-h3 text-neutral-50">7. Droit applicable, le coin des juristes</h2>
+        <p>Tout ça est régi par le droit français 🇫🇷, cocorico.</p>
+        <p>Et si un jour on devait se fâcher (ce que j’espère éviter), ce sera devant les tribunaux de Lyon.</p>
+      </section>
+
+      <p class="pt-6 border-t border-neutral-400">Florian Truchot — le product engineer qui fait avancer ton produit. Les mentions légales, elles, sont bouclées. <a href="/">Retour à l’accueil</a></p>
+    </div>
+  </main>
+
+  <!-- Barre du bas, comme sur la page d'accueil -->
+  <footer class="px-4 sm:px-6 bg-neutral-500 lg:bg-transparent">
+    <hr class="h-px border-0 bg-neutral-400">
+    <div class="flex flex-col items-center gap-4 p-6 text-center font-body text-body-sm text-neutral-300 lg:flex-row lg:items-start lg:gap-6 lg:text-left">
+      <p class="lg:flex-1 lg:min-w-0">©Florian Truchot <span id="annee">2026</span></p>
+      <script>document.getElementById('annee').textContent = new Date().getFullYear();</script>
+      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Informations légales">
+        <a href="/mentions-legales/" aria-current="page" class="text-neutral-50">Mentions légales</a>
+        <a href="#" class="hover:text-neutral-50 transition-colors">Politique de confidentialité</a>
+        <a href="#" class="hover:text-neutral-50 transition-colors">CGU</a>
+      </nav>
+      <p class="lg:flex-1 lg:min-w-0 lg:text-right">Design : <a href="https://www.clairepinot.fr/" target="_blank" rel="noopener" class="hover:text-neutral-50 transition-colors">Claire Pinot</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
