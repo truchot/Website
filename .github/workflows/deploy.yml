@@ -52,7 +52,7 @@ jobs:
             /?*) ;;
             *) echo "::error::DEPLOY_PATH doit être un chemin absolu, différent de /"; exit 1 ;;
           esac
-          test -f index.html && test -d assets && test -d fonts
+          test -f index.html && test -d assets && test -d fonts && test -f mentions-legales/index.html
 
       - name: Préparer la connexion SSH
         env:
@@ -64,8 +64,8 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-      # Seuls index.html, assets/ et fonts/ sont envoyés. --delete retire du serveur les fichiers supprimés
-      # de assets/ et fonts/, mais ne touche pas aux autres fichiers à la racine du dossier (.htaccess…).
+      # Seuls index.html, assets/, fonts/ et mentions-legales/ sont envoyés. --delete retire du serveur les fichiers
+      # supprimés de ces dossiers, mais ne touche pas aux autres fichiers à la racine du dossier (.htaccess…).
       # --checksum : le checkout change les dates des fichiers, on compare donc leur contenu pour n'envoyer
       # que ce qui a changé. --delay-updates : les fichiers modifiés sont mis en place tous ensemble à la fin.
       - name: Envoyer le site
@@ -77,7 +77,7 @@ jobs:
         run: |
           rsync -rlz --checksum --delete --delay-updates --chmod=D755,F644 --itemize-changes \
             -e "ssh -i $HOME/.ssh/deploy_key -p $DEPLOY_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" \
-            index.html assets fonts "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/"
+            index.html assets fonts mentions-legales "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/"
 
       - name: Supprimer la clé SSH
         if: always()
